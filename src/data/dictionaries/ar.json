@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Mallorca as Local — اكتشف مايوركا كأنك من سكانها",
+    "description": "تجارب مختارة وجواهر مخفية وتوصيات من السكان المحليين في مايوركا"
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "explore": "استكشف",
+    "thisWeek": "هذا الأسبوع",
+    "myPlan": "خطتي",
+    "community": "المجتمع"
+  },
+  "hero": {
+    "tagline": "اكتشف مايوركا",
+    "headline": "عِش الجزيرة كأنك من سكانها",
+    "subtitle": "تجارب مختارة وجواهر مخفية وتوصيات من السكان المحليين — أعدّها من يعيشون هنا.",
+    "cta": "ابدأ الاستكشاف",
+    "secondary": "شاهد هذا الأسبوع"
+  },
+  "categories": {
+    "food-drinks": "مأكولات ومشروبات",
+    "beach-clubs": "نوادي الشاطئ",
+    "nightlife": "الحياة الليلية",
+    "experiences": "تجارب",
+    "explore": "استكشف مايوركا",
+    "events": "فعاليات"
+  },
+  "sections": {
+    "featured": "تجارب مميزة",
+    "featuredSubtitle": "اختارها سكان محليون يعرفون الجزيرة أفضل من أي أحد",
+    "categories": "ماذا تبحث عنه؟",
+    "categoriesSubtitle": "استكشف فئاتنا المختارة",
+    "howItWorks": "كيف يعمل",
+    "discover": "اكتشف",
+    "discoverDesc": "تصفح مجموعتنا المختارة من التجارب المحلية والأماكن والجواهر المخفية.",
+    "select": "اختر",
+    "selectDesc": "أضف المفضلات إلى خطتي — مسار رحلتك الشخصي في مايوركا.",
+    "request": "اطلب",
+    "requestDesc": "أرسل خطتك عبر WhatsApp وسنساعدك في ترتيب كل شيء.",
+    "localApproved": "معتمد من السكان المحليين",
+    "localApprovedSubtitle": "كل توصية تم التحقق منها بواسطة فريقنا المحلي"
+  },
+  "venue": {
+    "onRequest": "عند الطلب",
+    "addToPlan": "أضف إلى خطتي",
+    "removeFromPlan": "إزالة من الخطة",
+    "inYourPlan": "في خطتك",
+    "requestViaWhatsapp": "اطلب عبر WhatsApp",
+    "viewDetails": "عرض التفاصيل",
+    "location": "الموقع",
+    "tags": "الوسوم"
+  },
+  "plan": {
+    "title": "خطتي",
+    "empty": "خطتك فارغة",
+    "emptyDesc": "تصفح تجاربنا وأضف المفضلات هنا. عندما تكون جاهزاً، أرسل خطتك عبر WhatsApp.",
+    "startExploring": "ابدأ الاستكشاف",
+    "sendViaWhatsapp": "إرسال الخطة عبر WhatsApp",
+    "disclaimer": "الطلب المرسل عبر WhatsApp لا يُعد حجزاً مؤكداً. سيرد فريقنا بتفاصيل التوافر والمعلومات.",
+    "items": "عناصر",
+    "clear": "مسح الخطة",
+    "note": "أضف ملاحظة..."
+  },
+  "common": {
+    "viewAll": "عرض الكل",
+    "learnMore": "اعرف المزيد",
+    "back": "رجوع",
+    "close": "إغلاق",
+    "loading": "جاري التحميل...",
+    "comingSoon": "قريباً",
+    "share": "مشاركة"
+  },
+  "footer": {
+    "tagline": "دليلك المحلي لأفضل التجارب في مايوركا",
+    "contact": "اتصل بنا",
+    "legal": "قانوني",
+    "terms": "الشروط والأحكام",
+    "privacy": "سياسة الخصوصية",
+    "cookies": "سياسة ملفات تعريف الارتباط",
+    "booking": "شروط الحجز",
+    "disclaimer": "الطلب المرسل عبر WhatsApp لا يُعد حجزاً مؤكداً.",
+    "copyright": "© {year} Mallorca as Local. جميع الحقوق محفوظة."
+  }
+}

@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/*
+  Mallorca as Local — Design System Tokens
+  Derived from the original index.html CSS tokens.
+  Black/gold/cream Mediterranean editorial palette.
+*/
+
+@theme {
+  /* Core palette — dark mode (default) */
+  --color-bg: #050505;
+  --color-bg-elevated: #111111;
+  --color-bg-card: #1a1a1a;
+  --color-bg-card-hover: #222222;
+  --color-surface: #0a0a0a;
+
+  --color-gold: #c9a96e;
+  --color-gold-light: #d4b97e;
+  --color-gold-dark: #a88b4a;
+  --color-gold-muted: rgba(201, 169, 110, 0.15);
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #aaaaaa;
+  --color-text-muted: #666666;
+  --color-text-inverse: #050505;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-gold: rgba(201, 169, 110, 0.3);
+
+  /* Status colors */
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography scale */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+
+  /* Spacing */
+  --gutter: 16px;
+  --gutter-lg: 24px;
+  --section-gap: 64px;
+  --nav-height: 64px;
+  --bottom-nav-height: 72px;
+}
+
+/* Light mode tokens */
+:root[data-theme="light"] {
+  --color-bg: #f7f6f2;
+  --color-bg-elevated: #ffffff;
+  --color-bg-card: #ffffff;
+  --color-bg-card-hover: #f0efe9;
+  --color-surface: #fafaf8;
+
+  --color-gold: #9a7a3c;
+  --color-gold-light: #b8954d;
+  --color-gold-dark: #7d6230;
+  --color-gold-muted: rgba(154, 122, 60, 0.12);
+
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #555555;
+  --color-text-muted: #999999;
+  --color-text-inverse: #ffffff;
+
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-border-gold: rgba(154, 122, 60, 0.3);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --color-bg: #f7f6f2;
+    --color-bg-elevated: #ffffff;
+    --color-bg-card: #ffffff;
+    --color-bg-card-hover: #f0efe9;
+    --color-surface: #fafaf8;
+
+    --color-gold: #9a7a3c;
+    --color-gold-light: #b8954d;
+    --color-gold-dark: #7d6230;
+    --color-gold-muted: rgba(154, 122, 60, 0.12);
+
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #555555;
+    --color-text-muted: #999999;
+    --color-text-inverse: #ffffff;
+
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-border-gold: rgba(154, 122, 60, 0.3);
+  }
+}
+
+/* Base styles */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Headings use display font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s var(--ease-smooth);
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+/* Safe area insets for mobile */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-muted);
+  border-radius: var(--radius-full);
+}
+
+/* Selection */
+::selection {
+  background: var(--color-gold-muted);
+  color: var(--color-gold);
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* PWA standalone mode — hide browser chrome hints */
+@media (display-mode: standalone) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  a, button, input, textarea {
+    -webkit-user-select: auto;
+    user-select: auto;
+  }
+}

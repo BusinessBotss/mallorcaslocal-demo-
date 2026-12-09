@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Mallorca as Local — Découvrez Majorque comme un local",
+    "description": "Expériences sélectionnées, trésors cachés et recommandations de locaux pour Majorque"
+  },
+  "nav": {
+    "home": "Accueil",
+    "explore": "Explorer",
+    "thisWeek": "Cette Semaine",
+    "myPlan": "Mon Plan",
+    "community": "Communauté"
+  },
+  "hero": {
+    "tagline": "Découvrez Majorque",
+    "headline": "Vivez l'Île Comme un Local",
+    "subtitle": "Expériences sélectionnées, trésors cachés et recommandations de locaux — créées par ceux qui vivent ici.",
+    "cta": "Commencer à Explorer",
+    "secondary": "Voir Cette Semaine"
+  },
+  "categories": {
+    "food-drinks": "Gastronomie",
+    "beach-clubs": "Beach Clubs",
+    "nightlife": "Vie Nocturne",
+    "experiences": "Expériences",
+    "explore": "Explorer Majorque",
+    "events": "Événements"
+  },
+  "sections": {
+    "featured": "Expériences en Vedette",
+    "featuredSubtitle": "Sélectionnées par des locaux qui connaissent l'île par cœur",
+    "categories": "Que Recherchez-Vous ?",
+    "categoriesSubtitle": "Explorez nos catégories sélectionnées",
+    "howItWorks": "Comment Ça Marche",
+    "discover": "Découvrir",
+    "discoverDesc": "Parcourez notre sélection d'expériences locales, de lieux et de trésors cachés.",
+    "select": "Sélectionner",
+    "selectDesc": "Ajoutez vos favoris à Mon Plan — votre itinéraire personnel à Majorque.",
+    "request": "Demander",
+    "requestDesc": "Envoyez votre plan par WhatsApp et nous vous aiderons à tout organiser.",
+    "localApproved": "Approuvé par les Locaux",
+    "localApprovedSubtitle": "Chaque recommandation vérifiée par notre équipe locale"
+  },
+  "venue": {
+    "onRequest": "Sur Demande",
+    "addToPlan": "Ajouter à Mon Plan",
+    "removeFromPlan": "Retirer du Plan",
+    "inYourPlan": "Dans Votre Plan",
+    "requestViaWhatsapp": "Demander par WhatsApp",
+    "viewDetails": "Voir les Détails",
+    "location": "Emplacement",
+    "tags": "Tags"
+  },
+  "plan": {
+    "title": "Mon Plan",
+    "empty": "Votre plan est vide",
+    "emptyDesc": "Parcourez nos expériences et ajoutez vos favorites ici. Quand vous êtes prêt, envoyez votre plan par WhatsApp.",
+    "startExploring": "Commencer à Explorer",
+    "sendViaWhatsapp": "Envoyer le Plan par WhatsApp",
+    "disclaimer": "Une demande envoyée par WhatsApp ne constitue pas une réservation confirmée. Notre équipe vous répondra avec les disponibilités et les détails.",
+    "items": "éléments",
+    "clear": "Vider le Plan",
+    "note": "Ajouter une note..."
+  },
+  "common": {
+    "viewAll": "Voir Tout",
+    "learnMore": "En Savoir Plus",
+    "back": "Retour",
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "comingSoon": "Bientôt Disponible",
+    "share": "Partager"
+  },
+  "footer": {
+    "tagline": "Votre guide local pour les meilleures expériences à Majorque",
+    "contact": "Contactez-Nous",
+    "legal": "Mentions Légales",
+    "terms": "Conditions Générales",
+    "privacy": "Politique de Confidentialité",
+    "cookies": "Politique de Cookies",
+    "booking": "Conditions de Réservation",
+    "disclaimer": "Une demande envoyée par WhatsApp ne constitue pas une réservation confirmée.",
+    "copyright": "© {year} Mallorca as Local. Tous droits réservés."
+  }
+}

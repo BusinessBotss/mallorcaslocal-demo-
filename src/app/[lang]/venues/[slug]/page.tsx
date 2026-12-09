@@ -1,0 +1,121 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import type { Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/dictionaries";
+import { getVenueBySlug, venues } from "@/data/venues";
+import { whatsappLink } from "@/lib/constants";
+import { FooterSection } from "@/components/sections/FooterSection";
+
+export async function generateStaticParams() {
+  return venues.map((v) => ({ slug: v.slug }));
+}
+
+export default async function VenuePage({
+  params,
+}: {
+  params: Promise<{ lang: string; slug: string }>;
+}) {
+  const { lang, slug } = await params;
+  const locale = lang as Locale;
+  const dict = await getDictionary(locale);
+  const venue = getVenueBySlug(slug);
+
+  if (!venue) notFound();
+
+  const waMessage = venue.whatsappMessage
+    ? venue.whatsappMessage
+    : `Hi! I'm interested in ${venue.name}. Could you give me more information?`;
+
+  return (
+    <>
+      <div className="pt-[var(--nav-height)] pb-[var(--section-gap)]">
+        {/* Hero image area */}
+        <div className="relative h-[50vh] min-h-[300px] bg-gradient-to-b from-[var(--color-bg-elevated)] to-[var(--color-bg)]">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.1)_0%,_transparent_70%)]" />
+          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent" />
+        </div>
+
+        <div className="px-[var(--gutter)] max-w-4xl mx-auto -mt-20 relative z-10">
+          {/* Back link */}
+          <Link
+            href={`/${locale}/explore`}
+            className="inline-flex items-center gap-1 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors mb-6"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M10 12l-4-4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            {dict.common.back}
+          </Link>
+
+          {/* Venue card */}
+          <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-6 md:p-10">
+            {/* Category & On Request */}
+            <div className="flex items-center gap-3 mb-4">
+              <span className="px-3 py-1 bg-[var(--color-gold-muted)] text-[var(--text-xs)] text-[var(--color-gold)] rounded-[var(--radius-full)] font-medium">
+                {dict.categories[venue.category as keyof typeof dict.categories]}
+              </span>
+              <span className="px-3 py-1 bg-[var(--color-gold)]/10 text-[var(--text-xs)] text-[var(--color-gold)] rounded-[var(--radius-full)] font-medium">
+                {dict.venue.onRequest}
+              </span>
+            </div>
+
+            {/* Name & tagline */}
+            <h1 className="text-[var(--text-3xl)] md:text-[var(--text-4xl)] font-bold font-[var(--font-display)] mb-3">
+              {venue.name}
+            </h1>
+            <p className="text-[var(--text-lg)] text-[var(--color-gold)] mb-6">
+              {venue.tagline[locale]}
+            </p>
+
+            {/* Description */}
+            <p className="text-[var(--text-base)] text-[var(--color-text-secondary)] leading-relaxed mb-8">
+              {venue.description[locale]}
+            </p>
+
+            {/* Location */}
+            <div className="flex items-center gap-2 text-[var(--text-sm)] text-[var(--color-text-muted)] mb-8">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 8.667a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" strokeWidth="1.25" />
+                <path d="M8 14.667S2.667 10.667 2.667 6.667a5.333 5.333 0 0110.666 0c0 4-5.333 8-5.333 8z" stroke="currentColor" strokeWidth="1.25" />
+              </svg>
+              {venue.location} &middot; {venue.area}
+            </div>
+
+            {/* Tags */}
+            <div className="flex flex-wrap gap-2 mb-8">
+              {venue.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 rounded-[var(--radius-full)] bg-[var(--color-bg-elevated)] border border-[var(--color-border)] text-[var(--text-xs)] text-[var(--color-text-secondary)]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* CTA */}
+            <div className="flex flex-col sm:flex-row gap-3">
+              <a
+                href={whatsappLink(waMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#25D366] text-white font-semibold rounded-[var(--radius-full)] text-[var(--text-base)] no-underline hover:bg-[#20bd5a] transition-colors"
+              >
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 0C4.48 0 0 4.48 0 10c0 1.78.46 3.44 1.28 4.88L0 20l5.25-1.38A9.93 9.93 0 0010 20c5.52 0 10-4.48 10-10S15.52 0 10 0zm5.21 14.1c-.22.63-1.31 1.2-1.83 1.28-.48.07-1.07.1-1.73-.11-.4-.13-.92-.3-1.58-.59-2.78-1.2-4.59-4-4.73-4.19-.13-.19-1.07-1.43-1.07-2.74s.68-1.94.92-2.21c.24-.26.52-.33.7-.33h.5c.16 0 .38-.06.59.45.22.52.75 1.84.82 1.97.07.13.12.29.02.46-.1.17-.15.28-.29.43l-.43.5c-.15.14-.3.3-.13.59.17.29.75 1.25 1.62 2.01 1.12 1 2.06 1.3 2.35 1.45.29.15.46.13.63-.07.17-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.82 2.05.97.3.15.5.22.57.35.07.13.07.72-.15 1.37z" />
+                </svg>
+                {dict.venue.requestViaWhatsapp}
+              </a>
+            </div>
+
+            {/* Disclaimer */}
+            <p className="mt-4 text-[var(--text-xs)] text-[var(--color-text-muted)]">
+              {dict.plan.disclaimer}
+            </p>
+          </div>
+        </div>
+      </div>
+      <FooterSection lang={locale} dict={dict} />
+    </>
+  );
+}

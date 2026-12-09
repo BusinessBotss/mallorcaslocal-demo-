@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Mallorca as Local — Scopri Maiorca come un Locale",
+    "description": "Esperienze selezionate, gemme nascoste e raccomandazioni degli abitanti per Maiorca"
+  },
+  "nav": {
+    "home": "Home",
+    "explore": "Esplora",
+    "thisWeek": "Questa Settimana",
+    "myPlan": "Il Mio Piano",
+    "community": "Comunità"
+  },
+  "hero": {
+    "tagline": "Scopri Maiorca",
+    "headline": "Vivi l'Isola Come un Locale",
+    "subtitle": "Esperienze selezionate, gemme nascoste e raccomandazioni degli abitanti — create da chi vive qui.",
+    "cta": "Inizia a Esplorare",
+    "secondary": "Vedi Questa Settimana"
+  },
+  "categories": {
+    "food-drinks": "Cibo e Bevande",
+    "beach-clubs": "Beach Club",
+    "nightlife": "Vita Notturna",
+    "experiences": "Esperienze",
+    "explore": "Esplora Maiorca",
+    "events": "Eventi"
+  },
+  "sections": {
+    "featured": "Esperienze in Evidenza",
+    "featuredSubtitle": "Selezionate da locali che conoscono l'isola alla perfezione",
+    "categories": "Cosa Stai Cercando?",
+    "categoriesSubtitle": "Esplora le nostre categorie curate",
+    "howItWorks": "Come Funziona",
+    "discover": "Scopri",
+    "discoverDesc": "Esplora la nostra selezione di esperienze locali, locali e gemme nascoste.",
+    "select": "Seleziona",
+    "selectDesc": "Aggiungi i tuoi preferiti a Il Mio Piano — il tuo itinerario personale a Maiorca.",
+    "request": "Richiedi",
+    "requestDesc": "Invia il tuo piano tramite WhatsApp e ti aiuteremo a organizzare tutto.",
+    "localApproved": "Approvato dai Locali",
+    "localApprovedSubtitle": "Ogni raccomandazione verificata dal nostro team locale"
+  },
+  "venue": {
+    "onRequest": "Su Richiesta",
+    "addToPlan": "Aggiungi al Mio Piano",
+    "removeFromPlan": "Rimuovi dal Piano",
+    "inYourPlan": "Nel Tuo Piano",
+    "requestViaWhatsapp": "Richiedi tramite WhatsApp",
+    "viewDetails": "Vedi Dettagli",
+    "location": "Posizione",
+    "tags": "Tag"
+  },
+  "plan": {
+    "title": "Il Mio Piano",
+    "empty": "Il tuo piano è vuoto",
+    "emptyDesc": "Esplora le nostre esperienze e aggiungi le tue preferite qui. Quando sei pronto, invia il tuo piano tramite WhatsApp.",
+    "startExploring": "Inizia a Esplorare",
+    "sendViaWhatsapp": "Invia Piano tramite WhatsApp",
+    "disclaimer": "Una richiesta inviata tramite WhatsApp non costituisce una prenotazione confermata. Il nostro team risponderà con disponibilità e dettagli.",
+    "items": "elementi",
+    "clear": "Svuota Piano",
+    "note": "Aggiungi una nota..."
+  },
+  "common": {
+    "viewAll": "Vedi Tutto",
+    "learnMore": "Scopri di Più",
+    "back": "Indietro",
+    "close": "Chiudi",
+    "loading": "Caricamento...",
+    "comingSoon": "In Arrivo",
+    "share": "Condividi"
+  },
+  "footer": {
+    "tagline": "La tua guida locale per le migliori esperienze a Maiorca",
+    "contact": "Contattaci",
+    "legal": "Legale",
+    "terms": "Termini e Condizioni",
+    "privacy": "Informativa sulla Privacy",
+    "cookies": "Politica sui Cookie",
+    "booking": "Condizioni di Prenotazione",
+    "disclaimer": "Una richiesta inviata tramite WhatsApp non costituisce una prenotazione confermata.",
+    "copyright": "© {year} Mallorca as Local. Tutti i diritti riservati."
+  }
+}

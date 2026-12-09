@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "title": "Mallorca as Local — Descubre Mallorca Como un Local",
+    "description": "Experiencias seleccionadas, joyas ocultas y recomendaciones de locales para Mallorca"
+  },
+  "nav": {
+    "home": "Inicio",
+    "explore": "Explorar",
+    "thisWeek": "Esta Semana",
+    "myPlan": "Mi Plan",
+    "community": "Comunidad"
+  },
+  "hero": {
+    "tagline": "Descubre Mallorca",
+    "headline": "Vive la Isla Como un Local",
+    "subtitle": "Experiencias seleccionadas, joyas ocultas y recomendaciones de locales — creadas por quienes viven aquí.",
+    "cta": "Empezar a Explorar",
+    "secondary": "Ver Esta Semana"
+  },
+  "categories": {
+    "food-drinks": "Gastronomía",
+    "beach-clubs": "Beach Clubs",
+    "nightlife": "Vida Nocturna",
+    "experiences": "Experiencias",
+    "explore": "Explorar Mallorca",
+    "events": "Eventos"
+  },
+  "sections": {
+    "featured": "Experiencias Destacadas",
+    "featuredSubtitle": "Seleccionadas por locales que conocen la isla",
+    "categories": "¿Qué Buscas?",
+    "categoriesSubtitle": "Explora nuestras categorías",
+    "howItWorks": "Cómo Funciona",
+    "discover": "Descubre",
+    "discoverDesc": "Explora nuestra selección de experiencias locales, locales y joyas ocultas.",
+    "select": "Selecciona",
+    "selectDesc": "Añade tus favoritos a Mi Plan — tu itinerario personal en Mallorca.",
+    "request": "Solicita",
+    "requestDesc": "Envía tu plan por WhatsApp y te ayudaremos a organizar todo.",
+    "localApproved": "Aprobado por Locales",
+    "localApprovedSubtitle": "Cada recomendación verificada por nuestro equipo local"
+  },
+  "venue": {
+    "onRequest": "Bajo Consulta",
+    "addToPlan": "Añadir a Mi Plan",
+    "removeFromPlan": "Quitar del Plan",
+    "inYourPlan": "En Tu Plan",
+    "requestViaWhatsapp": "Solicitar por WhatsApp",
+    "viewDetails": "Ver Detalles",
+    "location": "Ubicación",
+    "tags": "Etiquetas"
+  },
+  "plan": {
+    "title": "Mi Plan",
+    "empty": "Tu plan está vacío",
+    "emptyDesc": "Explora nuestras experiencias y añade tus favoritas aquí. Cuando estés listo, envía tu plan por WhatsApp.",
+    "startExploring": "Empezar a Explorar",
+    "sendViaWhatsapp": "Enviar Plan por WhatsApp",
+    "disclaimer": "Una solicitud enviada por WhatsApp no constituye una reserva confirmada. Nuestro equipo responderá con disponibilidad y detalles.",
+    "items": "elementos",
+    "clear": "Vaciar Plan",
+    "note": "Añadir una nota..."
+  },
+  "common": {
+    "viewAll": "Ver Todo",
+    "learnMore": "Saber Más",
+    "back": "Volver",
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "comingSoon": "Próximamente",
+    "share": "Compartir"
+  },
+  "footer": {
+    "tagline": "Tu guía local para las mejores experiencias en Mallorca",
+    "contact": "Contáctanos",
+    "legal": "Legal",
+    "terms": "Términos y Condiciones",
+    "privacy": "Política de Privacidad",
+    "cookies": "Política de Cookies",
+    "booking": "Condiciones de Reserva",
+    "disclaimer": "Una solicitud enviada por WhatsApp no constituye una reserva confirmada.",
+    "copyright": "© {year} Mallorca as Local. Todos los derechos reservados."
+  }
+}
