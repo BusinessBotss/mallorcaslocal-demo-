@@ -56,7 +56,7 @@ export default async function LangLayout({
       <body className="safe-bottom">
         <PlanProvider>
           <Header lang={locale} dict={dict} />
-          <main className="min-h-dvh">{children}</main>
+          <main className="min-h-dvh pb-20 md:pb-0">{children}</main>
           <BottomNav lang={locale} dict={dict} />
           <ServiceWorkerRegistration />
         </PlanProvider>

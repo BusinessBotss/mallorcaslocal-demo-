@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { venues, categories } from "@/data/venues";
+import { venues, categories, CLOUDINARY_BASE } from "@/data/venues";
 import { FooterSection } from "@/components/sections/FooterSection";
 
 export default async function ExplorePage({
@@ -50,19 +51,26 @@ export default async function ExplorePage({
                 href={`/${locale}/venues/${venue.slug}`}
                 className="group no-underline"
               >
-                <article className="overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
-                  {/* Image placeholder */}
-                  <div className="relative aspect-[16/10] bg-gradient-to-br from-[var(--color-bg-card)] to-[var(--color-bg-elevated)]">
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.08)_0%,_transparent_70%)]" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-[var(--color-bg)]/70 backdrop-blur-sm text-[10px] text-[var(--color-gold)] rounded-[var(--radius-full)] border border-[var(--color-border-gold)]">
+                <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
+                  {/* Venue image */}
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <Image
+                      src={`${CLOUDINARY_BASE}/w_640,h_480,c_fill,q_auto,f_auto/${venue.image}`}
+                      alt={venue.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm text-[10px] text-white rounded-[var(--radius-full)] border border-white/20">
                       {dict.categories[venue.category as keyof typeof dict.categories]}
                     </span>
-                    <span className="absolute top-3 right-3 px-2.5 py-1 bg-[var(--color-gold)]/10 backdrop-blur-sm text-[10px] text-[var(--color-gold)] rounded-[var(--radius-full)] font-medium">
+                    <span className="absolute top-3 right-3 px-2.5 py-1 bg-[var(--color-gold)]/90 backdrop-blur-sm text-[10px] text-black rounded-[var(--radius-full)] font-medium">
                       {dict.venue.onRequest}
                     </span>
                   </div>
 
-                  <div className="p-4">
+                  <div className="p-4 bg-[var(--color-bg-card)]">
                     <h3 className="text-[var(--text-base)] font-semibold text-[var(--color-text-primary)] mb-1 group-hover:text-[var(--color-gold)] transition-colors">
                       {venue.name}
                     </h3>
