@@ -1,5 +1,8 @@
 import type { Venue, CategoryInfo } from "@/types";
 
+export const HERO_IMAGE_ID = "v1774300396/28_dwfybr.png";
+export const CLOUDINARY_BASE = "https://res.cloudinary.com/dxhef6dju/image/upload";
+
 export const categories: CategoryInfo[] = [
   {
     key: "food-drinks",
@@ -160,7 +163,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/jet-ski-hero",
+    image: "v1774107976/5_d0638s.png",
     tags: ["water-sports", "adventure", "outdoor"],
     featured: true,
   },
@@ -188,7 +191,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/boat-rental-hero",
+    image: "v1774300395/8_gf0yft.png",
     tags: ["water-sports", "rental", "outdoor"],
     featured: true,
   },
@@ -216,7 +219,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/barbuda-beach",
+    image: "v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png",
     tags: ["beachfront", "dining", "cocktails"],
     featured: true,
   },
@@ -244,7 +247,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/folies-beach",
+    image: "v1774300401/15_rvbkq8.png",
     tags: ["premium", "music", "cocktails"],
   },
   {
@@ -271,7 +274,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/bcm-club",
+    image: "v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png",
     tags: ["club", "dj", "nightlife"],
     featured: true,
   },
@@ -299,7 +302,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/social-club",
+    image: "v1774107977/4_ykfzz0.png",
     tags: ["bar", "social", "cocktails"],
   },
   {
@@ -326,7 +329,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/panama-jack",
+    image: "v1774372179/1-scaled.jpg_ag1v3h.webp",
     tags: ["restaurant", "cocktails", "casual"],
   },
   {
@@ -353,7 +356,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/red-lion",
+    image: "v1774372174/IMG_5686_i8hxqh.jpg",
     tags: ["pub", "sports", "food"],
   },
   {
@@ -380,7 +383,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/gringos-bingos",
+    image: "v1774372793/e1_wytmwc.webp",
     tags: ["entertainment", "shows", "nightlife"],
   },
   {
@@ -407,7 +410,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/massimo-pizza",
+    image: "v1774107978/9_l7ileb.png",
     tags: ["restaurant", "pizza", "italian"],
   },
   {
@@ -434,7 +437,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/sunset-boat",
+    image: "v1774107981/6_iivrjt.png",
     tags: ["boat", "sunset", "party"],
     featured: true,
   },
@@ -462,7 +465,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/tabana",
+    image: "v1774300400/13_ztcm3p.png",
     tags: ["club", "premium", "nightlife"],
   },
   {
@@ -489,7 +492,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/shisha-lounge",
+    image: "v1774107980/10_gojczo.png",
     tags: ["lounge", "shisha", "cocktails"],
   },
   {
@@ -516,7 +519,7 @@ export const venues: Venue[] = [
     },
     location: "Magaluf",
     area: "Southwest Mallorca",
-    image: "mallorca/mcp-pass",
+    image: "v1774365725/IMG_5725_hssktr.jpg",
     tags: ["pass", "nightlife", "all-access"],
   },
 ];

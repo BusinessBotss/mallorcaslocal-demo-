@@ -5,6 +5,7 @@ import { CategoriesSection } from "@/components/sections/CategoriesSection";
 import { FeaturedSection } from "@/components/sections/FeaturedSection";
 import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
 import { FooterSection } from "@/components/sections/FooterSection";
+import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export default async function HomePage({
   params,
@@ -18,8 +19,11 @@ export default async function HomePage({
   return (
     <>
       <HeroSection lang={locale} dict={dict} />
+      <SectionDivider />
       <CategoriesSection lang={locale} dict={dict} />
+      <SectionDivider />
       <FeaturedSection lang={locale} dict={dict} />
+      <SectionDivider />
       <HowItWorksSection lang={locale} dict={dict} />
       <FooterSection lang={locale} dict={dict} />
     </>

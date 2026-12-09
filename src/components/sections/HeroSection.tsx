@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { HERO_IMAGE_ID, CLOUDINARY_BASE } from "@/data/venues";
 
 interface HeroSectionProps {
   lang: Locale;
@@ -10,9 +12,18 @@ interface HeroSectionProps {
 export function HeroSection({ lang, dict }: HeroSectionProps) {
   return (
     <section className="relative min-h-dvh flex items-center justify-center overflow-hidden">
-      {/* Background gradient — will be replaced with hero image/video */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-bg)] via-[#0a0908] to-[var(--color-bg)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.08)_0%,_transparent_70%)]" />
+      {/* Background image */}
+      <Image
+        src={`${CLOUDINARY_BASE}/w_1400,q_auto,f_auto/${HERO_IMAGE_ID}`}
+        alt="Mallorca"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[var(--color-bg)]" />
 
       {/* Decorative gold line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-transparent via-[var(--color-gold)] to-transparent opacity-30" />
@@ -25,7 +36,7 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
 
         {/* Main headline */}
         <h1 className="text-[var(--text-4xl)] md:text-[var(--text-6xl)] font-bold leading-[1.1] mb-6 font-[var(--font-display)]">
-          <span className="block text-[var(--color-text-primary)]">
+          <span className="block text-white">
             {dict.hero.headline.split(" ").slice(0, -2).join(" ")}
           </span>
           <span className="block bg-gradient-to-r from-[var(--color-gold)] to-[var(--color-gold-light)] bg-clip-text text-transparent">
@@ -34,7 +45,7 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-[var(--text-lg)] md:text-[var(--text-xl)] text-[var(--color-text-secondary)] mb-10 leading-relaxed max-w-xl mx-auto">
+        <p className="text-[var(--text-lg)] md:text-[var(--text-xl)] text-white/80 mb-10 leading-relaxed max-w-xl mx-auto">
           {dict.hero.subtitle}
         </p>
 
@@ -48,7 +59,7 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
           </Link>
           <Link
             href={`/${lang}/this-week`}
-            className="inline-flex items-center justify-center px-8 py-4 border border-[var(--color-border-gold)] text-[var(--color-gold)] font-semibold rounded-[var(--radius-full)] text-[var(--text-base)] no-underline hover:bg-[var(--color-gold-muted)] transition-all duration-300"
+            className="inline-flex items-center justify-center px-8 py-4 border border-white/30 text-white font-semibold rounded-[var(--radius-full)] text-[var(--text-base)] no-underline hover:bg-white/10 transition-all duration-300"
           >
             {dict.hero.secondary}
           </Link>
@@ -60,8 +71,8 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-        <div className="w-5 h-8 rounded-full border border-[var(--color-gold)] flex items-start justify-center p-1">
-          <div className="w-1 h-2 rounded-full bg-[var(--color-gold)] animate-bounce" />
+        <div className="w-5 h-8 rounded-full border border-white/50 flex items-start justify-center p-1">
+          <div className="w-1 h-2 rounded-full bg-white animate-bounce" />
         </div>
       </div>
     </section>

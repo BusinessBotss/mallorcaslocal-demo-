@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { getVenueBySlug, venues } from "@/data/venues";
+import { getVenueBySlug, venues, CLOUDINARY_BASE } from "@/data/venues";
 import { whatsappLink } from "@/lib/constants";
 import { AddToPlanButton } from "@/components/ui/AddToPlanButton";
 import { FooterSection } from "@/components/sections/FooterSection";
@@ -29,18 +30,25 @@ export default async function VenuePage({
 
   return (
     <>
-      <div className="pt-[var(--nav-height)] pb-[var(--section-gap)]">
+      <div className="pb-[var(--section-gap)]">
         {/* Hero image area */}
-        <div className="relative h-[50vh] min-h-[300px] bg-gradient-to-b from-[var(--color-bg-elevated)] to-[var(--color-bg)]">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(201,169,110,0.1)_0%,_transparent_70%)]" />
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent" />
+        <div className="relative h-[50vh] min-h-[300px]">
+          <Image
+            src={`${CLOUDINARY_BASE}/w_1200,h_800,c_fill,q_auto,f_auto/${venue.image}`}
+            alt={venue.name}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[var(--color-bg)]" />
         </div>
 
         <div className="px-[var(--gutter)] max-w-4xl mx-auto -mt-20 relative z-10">
           {/* Back link */}
           <Link
             href={`/${locale}/explore`}
-            className="inline-flex items-center gap-1 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors mb-6"
+            className="inline-flex items-center gap-1 text-[var(--text-sm)] text-white/80 no-underline hover:text-[var(--color-gold)] transition-colors mb-6"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <path d="M10 12l-4-4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

@@ -1,5 +1,8 @@
+"use client";
+
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { FadeIn } from "@/components/ui/FadeIn";
 
 interface HowItWorksSectionProps {
   lang: Locale;
@@ -48,16 +51,19 @@ export function HowItWorksSection({ dict }: HowItWorksSectionProps) {
     <section className="py-[var(--section-gap)] px-[var(--gutter)] bg-[var(--color-surface)]">
       <div className="max-w-5xl mx-auto">
         {/* Section header */}
-        <div className="text-center mb-16">
-          <h2 className="text-[var(--text-3xl)] md:text-[var(--text-4xl)] font-bold font-[var(--font-display)] mb-3">
-            {dict.sections.howItWorks}
-          </h2>
-        </div>
+        <FadeIn>
+          <div className="text-center mb-16">
+            <h2 className="text-[var(--text-3xl)] md:text-[var(--text-4xl)] font-bold font-[var(--font-display)] mb-3">
+              {dict.sections.howItWorks}
+            </h2>
+          </div>
+        </FadeIn>
 
         {/* Steps */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {steps.map((step, i) => (
-            <div key={step.key} className="text-center relative">
+            <FadeIn key={step.key} delay={i * 150}>
+            <div className="text-center relative">
               {/* Connecting line (desktop only) */}
               {i < steps.length - 1 && (
                 <div className="hidden md:block absolute top-10 left-[60%] w-[80%] h-px bg-gradient-to-r from-[var(--color-gold)] to-transparent opacity-20" />
@@ -83,6 +89,7 @@ export function HowItWorksSection({ dict }: HowItWorksSectionProps) {
                 {dict.sections[step.descKey]}
               </p>
             </div>
+            </FadeIn>
           ))}
         </div>
       </div>
