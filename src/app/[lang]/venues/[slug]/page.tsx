@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getVenueBySlug, venues } from "@/data/venues";
 import { whatsappLink } from "@/lib/constants";
+import { AddToPlanButton } from "@/components/ui/AddToPlanButton";
 import { FooterSection } from "@/components/sections/FooterSection";
 
 export async function generateStaticParams() {
@@ -95,6 +96,7 @@ export default async function VenuePage({
 
             {/* CTA */}
             <div className="flex flex-col sm:flex-row gap-3">
+              <AddToPlanButton slug={slug} dict={dict} />
               <a
                 href={whatsappLink(waMessage)}
                 target="_blank"

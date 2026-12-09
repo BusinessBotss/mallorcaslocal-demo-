@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { locales, isRtl, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
+import { PlanProvider } from "@/lib/plan-context";
 import { Header } from "@/components/layout/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
 import "@/styles/globals.css";
 
 export async function generateStaticParams() {
@@ -52,9 +54,12 @@ export default async function LangLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="safe-bottom">
-        <Header lang={locale} dict={dict} />
-        <main className="min-h-dvh">{children}</main>
-        <BottomNav lang={locale} dict={dict} />
+        <PlanProvider>
+          <Header lang={locale} dict={dict} />
+          <main className="min-h-dvh">{children}</main>
+          <BottomNav lang={locale} dict={dict} />
+          <ServiceWorkerRegistration />
+        </PlanProvider>
       </body>
     </html>
   );

@@ -1,22 +1,9 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { defaultLocale, isValidLocale, locales } from "./config";
+import { defaultLocale, isValidLocale } from "./config";
 
-function getPreferredLocale(request: NextRequest): string {
-  const acceptLang = request.headers.get("accept-language");
-  if (!acceptLang) return defaultLocale;
-
-  const preferred = acceptLang
-    .split(",")
-    .map((part) => {
-      const [lang, q] = part.trim().split(";q=");
-      return { lang: lang.split("-")[0].toLowerCase(), q: q ? parseFloat(q) : 1 };
-    })
-    .sort((a, b) => b.q - a.q);
-
-  for (const { lang } of preferred) {
-    if (isValidLocale(lang)) return lang;
-  }
-
+function getPreferredLocale(_request: NextRequest): string {
+  // Priority: 1) explicit URL locale, 2) saved preference (cookie, future), 3) English
+  // Browser accept-language detection intentionally disabled — English is always the default.
   return defaultLocale;
 }
 

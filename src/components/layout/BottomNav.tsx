@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { usePlan } from "@/lib/plan-context";
 
 interface BottomNavProps {
   lang: Locale;
@@ -90,7 +91,7 @@ const navItems = [
   },
   {
     key: "community" as const,
-    href: "#",
+    href: "/communities",
     icon: (active: boolean) => (
       <svg
         width="24"
@@ -113,6 +114,7 @@ const navItems = [
 
 export function BottomNav({ lang, dict }: BottomNavProps) {
   const pathname = usePathname();
+  const { itemCount } = usePlan();
 
   function isActive(href: string): boolean {
     const fullPath = `/${lang}${href}`;
@@ -128,10 +130,7 @@ export function BottomNav({ lang, dict }: BottomNavProps) {
       >
         {navItems.map((item) => {
           const active = isActive(item.href);
-          const href =
-            item.href === "#"
-              ? "#"
-              : `/${lang}${item.href}`;
+          const href = `/${lang}${item.href}`;
 
           return (
             <Link
@@ -144,7 +143,14 @@ export function BottomNav({ lang, dict }: BottomNavProps) {
               }`}
               aria-current={active ? "page" : undefined}
             >
-              {item.icon(active)}
+              <span className="relative">
+                {item.icon(active)}
+                {item.key === "myPlan" && itemCount > 0 && (
+                  <span className="absolute -top-1.5 -right-2.5 flex items-center justify-center min-w-[16px] h-4 px-1 rounded-full bg-[var(--color-gold)] text-[var(--color-text-inverse)] text-[10px] font-bold leading-none">
+                    {itemCount > 9 ? "9+" : itemCount}
+                  </span>
+                )}
+              </span>
               <span className="text-[10px] font-medium leading-tight">
                 {dict.nav[item.key]}
               </span>

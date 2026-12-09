@@ -68,18 +68,18 @@ export function FooterSection({ lang, dict }: FooterSectionProps) {
               {dict.footer.legal}
             </h4>
             <nav className="flex flex-col gap-2.5">
-              <span className="text-[var(--text-sm)] text-[var(--color-text-muted)]">
+              <Link href={`/${lang}/legal/terms`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors">
                 {dict.footer.terms}
-              </span>
-              <span className="text-[var(--text-sm)] text-[var(--color-text-muted)]">
+              </Link>
+              <Link href={`/${lang}/legal/privacy`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors">
                 {dict.footer.privacy}
-              </span>
-              <span className="text-[var(--text-sm)] text-[var(--color-text-muted)]">
+              </Link>
+              <Link href={`/${lang}/legal/cookies`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors">
                 {dict.footer.cookies}
-              </span>
-              <span className="text-[var(--text-sm)] text-[var(--color-text-muted)]">
+              </Link>
+              <Link href={`/${lang}/legal/booking`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-gold)] transition-colors">
                 {dict.footer.booking}
-              </span>
+              </Link>
             </nav>
           </div>
         </div>
