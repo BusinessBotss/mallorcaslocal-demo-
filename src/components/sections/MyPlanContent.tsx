@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePlan } from "@/lib/plan-context";
-import { venues } from "@/data/venues";
+import { venues, CLOUDINARY_BASE } from "@/data/venues";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -94,10 +95,19 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               key={item.venueSlug}
               className="flex items-start gap-4 p-4 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-lg)] group"
             >
-              {/* Number */}
-              <span className="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-[var(--color-gold-muted)] text-[var(--color-gold)] text-[var(--text-sm)] font-bold">
-                {idx + 1}
-              </span>
+              {/* Thumbnail */}
+              <div className="flex-shrink-0 relative w-14 h-14 rounded-[var(--radius-md)] overflow-hidden">
+                <Image
+                  src={`${CLOUDINARY_BASE}/w_112,h_112,c_fill,q_auto,f_auto/${venue.image}`}
+                  alt={venue.name}
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
+                <span className="absolute bottom-0.5 right-0.5 flex items-center justify-center w-5 h-5 rounded-full bg-black/70 text-white text-[10px] font-bold">
+                  {idx + 1}
+                </span>
+              </div>
 
               {/* Info */}
               <div className="flex-1 min-w-0">
