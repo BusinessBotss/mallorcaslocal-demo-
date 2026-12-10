@@ -32,7 +32,7 @@ export default async function VenuePage({
     <>
       <div className="pb-[var(--section-gap)]">
         {/* Hero image area */}
-        <div className="relative h-[50vh] min-h-[300px]">
+        <div className="relative h-[50vh] min-h-[300px] pointer-events-none" aria-hidden="true">
           <Image
             src={`${CLOUDINARY_BASE}/w_1200,h_800,c_fill,q_auto,f_auto/${venue.image}`}
             alt={venue.name}
