@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { getFeaturedVenues, CLOUDINARY_BASE } from "@/data/venues";
+import { VenueImage } from "@/components/ui/VenueImage";
 
 interface FeaturedSectionProps {
   lang: Locale;
@@ -53,10 +53,9 @@ export function FeaturedSection({ lang, dict }: FeaturedSectionProps) {
               <article className="relative overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
                 {/* Image with overlay */}
                 <div className="relative aspect-[4/5] overflow-hidden">
-                  <Image
+                  <VenueImage
                     src={`${CLOUDINARY_BASE}/w_640,h_800,c_fill,q_auto,f_auto/${venue.image}`}
                     alt={venue.name}
-                    fill
                     sizes="(max-width: 768px) 280px, 320px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getVenuesByCategory, CLOUDINARY_BASE } from "@/data/venues";
+import { VenueImage } from "@/components/ui/VenueImage";
 import { FooterSection } from "@/components/sections/FooterSection";
 
 export default async function NightlifePage({
@@ -37,10 +37,9 @@ export default async function NightlifePage({
               >
                 <article className="overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-card)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
                   <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
+                    <VenueImage
                       src={`${CLOUDINARY_BASE}/w_640,h_400,c_fill,q_auto,f_auto/${venue.image}`}
                       alt={venue.name}
-                      fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />

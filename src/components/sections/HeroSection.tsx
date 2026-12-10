@@ -1,8 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { HERO_IMAGE_ID, CLOUDINARY_BASE } from "@/data/venues";
+import { VenueImage } from "@/components/ui/VenueImage";
 
 interface HeroSectionProps {
   lang: Locale;
@@ -13,10 +13,9 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
   return (
     <section className="relative min-h-dvh flex items-center justify-center overflow-hidden">
       {/* Background image */}
-      <Image
+      <VenueImage
         src={`${CLOUDINARY_BASE}/w_1400,q_auto,f_auto/${HERO_IMAGE_ID}`}
         alt="Mallorca"
-        fill
         priority
         sizes="100vw"
         className="object-cover"

@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePlan } from "@/lib/plan-context";
 import { venues, CLOUDINARY_BASE } from "@/data/venues";
+import { VenueImage } from "@/components/ui/VenueImage";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -97,10 +97,9 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
             >
               {/* Thumbnail */}
               <div className="flex-shrink-0 relative w-14 h-14 rounded-[var(--radius-md)] overflow-hidden">
-                <Image
+                <VenueImage
                   src={`${CLOUDINARY_BASE}/w_112,h_112,c_fill,q_auto,f_auto/${venue.image}`}
                   alt={venue.name}
-                  fill
                   sizes="56px"
                   className="object-cover"
                 />

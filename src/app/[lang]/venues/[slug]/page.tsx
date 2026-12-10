@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { getVenueBySlug, venues, CLOUDINARY_BASE } from "@/data/venues";
 import { whatsappLink } from "@/lib/constants";
+import { VenueImage } from "@/components/ui/VenueImage";
 import { AddToPlanButton } from "@/components/ui/AddToPlanButton";
 import { FooterSection } from "@/components/sections/FooterSection";
 
@@ -33,10 +33,9 @@ export default async function VenuePage({
       <div className="pb-[var(--section-gap)]">
         {/* Hero image area */}
         <div className="relative h-[50vh] min-h-[300px] pointer-events-none" aria-hidden="true">
-          <Image
+          <VenueImage
             src={`${CLOUDINARY_BASE}/w_1200,h_800,c_fill,q_auto,f_auto/${venue.image}`}
             alt={venue.name}
-            fill
             priority
             sizes="100vw"
             className="object-cover"

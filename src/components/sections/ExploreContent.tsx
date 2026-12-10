@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Venue, CategoryInfo } from "@/types";
 import { CLOUDINARY_BASE } from "@/data/venues";
+import { VenueImage } from "@/components/ui/VenueImage";
 
 interface ExploreContentProps {
   lang: Locale;
@@ -116,10 +116,9 @@ export function ExploreContent({
             >
               <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
                 <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-bg-elevated)]">
-                  <Image
+                  <VenueImage
                     src={`${CLOUDINARY_BASE}/w_640,h_480,c_fill,q_auto,f_auto/${venue.image}`}
                     alt={venue.name}
-                    fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
