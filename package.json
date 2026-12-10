@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "npx playwright test",
+    "test:ci": "npx playwright test --reporter=list"
   },
   "dependencies": {
     "next": "^15.3.3",
