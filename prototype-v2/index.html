@@ -204,6 +204,59 @@ input:focus,select:focus{border-color:var(--accent)}
 .step-dot{width:8px;height:8px;border-radius:50%;background:var(--fg-muted);transition:all var(--dur-nav) var(--ease)}
 .step-dot.active{background:var(--accent);width:24px;border-radius:4px}
 
+/* --- ROTATING TEXT --- */
+.text-rotate{display:inline-block;position:relative;height:1.12em;overflow:hidden;vertical-align:bottom}
+.text-rotate-track{display:flex;flex-direction:column;animation:rotWords 10s var(--ease) infinite}
+.text-rotate-track span{display:block;height:1.12em;line-height:1.12}
+@keyframes rotWords{
+  0%,16%{transform:translateY(0)}
+  20%,36%{transform:translateY(-1.12em)}
+  40%,56%{transform:translateY(-2.24em)}
+  60%,76%{transform:translateY(-3.36em)}
+  80%,96%{transform:translateY(-4.48em)}
+  100%{transform:translateY(0)}
+}
+
+/* --- SCROLL STACK --- */
+.scroll-stack{position:relative;padding:0 4px}
+.ss-item{position:sticky;top:80px;border-radius:var(--radius);overflow:hidden;margin-bottom:16px;transition:transform 0.6s var(--ease-out),opacity 0.6s var(--ease)}
+.ss-item:nth-child(2){top:96px}
+.ss-item:nth-child(3){top:112px}
+
+/* --- MASONRY --- */
+.masonry{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.masonry .pc:nth-child(3n+1){grid-row:span 2;aspect-ratio:auto;height:auto;min-height:280px}
+.masonry .pc:nth-child(3n+2){aspect-ratio:1}
+.masonry .pc:nth-child(3n){aspect-ratio:3/2}
+.masonry .pc{aspect-ratio:3/4}
+
+/* --- EDITORIAL SPREAD --- */
+.spread{padding:48px 4px;position:relative}
+.spread-divider{width:48px;height:1px;background:var(--accent);opacity:0.4;margin:0 0 16px}
+
+/* --- FAB CONCIERGE --- */
+.fab-concierge{position:fixed;bottom:80px;right:max(20px,env(safe-area-inset-right,0px));width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--bg);border:none;display:flex;align-items:center;justify-content:center;z-index:40;box-shadow:0 4px 24px rgba(201,169,110,0.35);cursor:pointer;transition:transform var(--dur-nav) var(--ease),box-shadow var(--dur-nav) var(--ease)}
+.fab-concierge:active{transform:scale(0.9)}
+.fab-concierge svg{width:24px;height:24px}
+
+/* --- PREMIUM GROUP HERO --- */
+.grp-hero{position:relative;height:380px;margin:0 -16px;overflow:hidden}
+.grp-hero img{width:100%;height:100%;object-fit:cover}
+.grp-hero-ov{position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(5,5,5,0.5) 40%,rgba(5,5,5,0.3) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 32px}
+.grp-hero-ov h1{font-size:38px;font-weight:200;line-height:1.05;letter-spacing:-0.04em}
+.grp-hero-ov h1 strong{font-weight:900}
+
+/* --- PREMIUM EDITORIAL PAIR --- */
+.ed-pair{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+.ed-feature{position:relative;border-radius:var(--radius);overflow:hidden;height:320px;cursor:pointer}
+.ed-feature img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+.ed-feature:active img{transform:scale(1.03)}
+.ed-feature-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.95) 0%,rgba(0,0,0,0.5) 40%,rgba(0,0,0,0.1) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px}
+.ed-feature-ov .label{margin-bottom:10px}
+.ed-feature-ov h2{font-size:28px;font-weight:900;line-height:1.08;margin-bottom:6px}
+.ed-feature-ov p{font-size:13px;color:var(--fg-secondary);line-height:1.4}
+.ed-feature-ov .btn{margin-top:16px;align-self:flex-start}
+
 /* --- RESPONSIVE --- */
 @media(min-width:768px){.app{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}.kin-word{transform:none!important;opacity:1!important}.sr,.blur-in,.img-reveal{opacity:1!important;transform:none!important;filter:none!important}}
@@ -226,11 +279,11 @@ input:focus,select:focus{border-color:var(--accent)}
 </div>
 <div style="position:absolute;bottom:36px;left:20px;right:20px">
 <p class="label label-accent blur-in" style="margin-bottom:12px" data-delay="200">Wednesday, Dec 10</p>
-<h1 style="font-size:40px;font-weight:200;line-height:1.05;letter-spacing:-0.04em">
-<span class="kin-line"><span class="kin-word" data-delay="0">What</span> <span class="kin-word" data-delay="80">can</span> <span class="kin-word" data-delay="160">we</span></span>
-<span class="kin-line"><span class="kin-word" data-delay="240" style="font-weight:800">discover</span> <span class="kin-word" data-delay="320" style="font-weight:800">today?</span></span>
+<h1 style="font-size:42px;font-weight:200;line-height:1.05;letter-spacing:-0.04em">
+<span class="kin-line"><span class="kin-word" data-delay="0">What</span> <span class="kin-word" data-delay="80">shall</span> <span class="kin-word" data-delay="160">we</span></span>
+<span class="kin-line"><span class="kin-word" data-delay="240" style="font-weight:800"><span class="text-rotate"><span class="text-rotate-track"><span>discover</span><span>explore</span><span>experience</span><span>celebrate</span><span>discover</span></span></span></span> <span class="kin-word" data-delay="320" style="font-weight:800">today?</span></span>
 </h1>
-<p class="blur-in" style="font-size:14px;color:var(--fg-secondary);margin-top:12px;font-weight:400" data-delay="500">Magaluf &middot; 18&deg;C &middot; Golden hour at 17:42</p>
+<p class="blur-in" style="font-size:13px;color:var(--fg-secondary);margin-top:14px;font-weight:400;letter-spacing:0.02em" data-delay="500">Magaluf &middot; 18&deg;C &middot; Golden hour at 17:42</p>
 </div>
 </div>
 
@@ -267,77 +320,113 @@ input:focus,select:focus{border-color:var(--accent)}
 </div>
 </div>
 
-<!-- TONIGHT — EDITORIAL -->
-<div class="sec sr" style="padding-top:4px;padding-left:4px;padding-right:4px">
-<div class="sec-head"><h2>Tonight</h2></div>
-<div class="ed-card" style="height:280px;margin-bottom:12px" onclick="openV('bcm-nightlife')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_560,c_fill,q_auto,f_auto/v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png" alt="BCM Nightlife legendary mega-club" loading="lazy" class="img-reveal">
+<!-- TONIGHT — EDITORIAL SPREAD -->
+<div class="spread sr">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">Tonight in Mallorca</p>
+<h2 style="font-size:32px;font-weight:200;letter-spacing:-0.03em;margin-bottom:28px;line-height:1.1">Where the<br><span style="font-weight:900">night begins</span></h2>
+<div class="ed-card" style="height:320px;margin-bottom:16px" onclick="openV('bcm-nightlife')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_640,c_fill,q_auto,f_auto/v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png" alt="BCM Nightlife legendary mega-club" loading="lazy" class="img-reveal">
 <div class="ed-card-ov">
-<span class="label label-accent">Tonight</span>
-<h3>BCM<br>Nightlife</h3>
+<span class="reel-badge" style="margin-bottom:10px">On Request</span>
+<h3 style="font-size:28px;font-weight:900">BCM Nightlife</h3>
 <p>Legendary mega-club experience</p>
 </div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div class="pc" style="aspect-ratio:3/4" onclick="openV('social-club')">
 <img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774107977/4_ykfzz0.png" alt="Social Club venue" loading="lazy" class="img-reveal">
-<div class="pc-ov"><h3>Social Club</h3><p>Where locals meet</p></div>
+<div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3>Social Club</h3><p>Where locals meet</p></div>
 </div>
 <div class="pc" style="aspect-ratio:3/4" onclick="openV('shisha-lounge')">
 <img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774107980/10_gojczo.png" alt="Shisha Lounge relaxed atmosphere" loading="lazy" class="img-reveal">
-<div class="pc-ov"><h3>Shisha Lounge</h3><p>Relaxed atmosphere</p></div>
+<div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3>Shisha Lounge</h3><p>Relaxed atmosphere</p></div>
 </div>
 </div>
 </div>
 
-<!-- GROUP CTA — EDITORIAL -->
-<div class="sec sr" style="padding:20px 4px">
-<div class="ed-card" style="height:240px" onclick="go(3)">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group experiences on Mediterranean boat" loading="lazy">
+<!-- EDITOR'S PICKS — SCROLL STACK -->
+<div class="spread sr">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">The Mediterranean Edit</p>
+<h2 style="font-size:28px;font-weight:200;letter-spacing:-0.03em;margin-bottom:24px;line-height:1.1">Staff <span style="font-weight:900">picks</span></h2>
+<div class="scroll-stack">
+<div class="ss-item ed-card" style="height:240px" onclick="openV('nikki-beach')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774300396/28_dwfybr.png" alt="Nikki Beach" loading="lazy">
+<div class="ed-card-ov"><span class="reel-badge" style="margin-bottom:8px">On Request</span><h3 style="font-size:22px">Nikki Beach</h3><p>World-famous beach club</p></div>
+</div>
+<div class="ss-item ed-card" style="height:240px" onclick="openV('pirates-adventure')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774107979/3_wbnvtf.png" alt="Pirates Adventure" loading="lazy">
+<div class="ed-card-ov"><span class="reel-badge" style="margin-bottom:8px">On Request</span><h3 style="font-size:22px">Pirates Adventure</h3><p>Swashbuckling dinner show</p></div>
+</div>
+<div class="ss-item ed-card" style="height:240px" onclick="openV('panama-jack')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774372179/1-scaled.jpg_ag1v3h.webp" alt="Panama Jack" loading="lazy">
+<div class="ed-card-ov"><span class="reel-badge" style="margin-bottom:8px">On Request</span><h3 style="font-size:22px">Panama Jack</h3><p>Tropical flavors, relaxed setting</p></div>
+</div>
+</div>
+</div>
+
+<!-- GROUP CTA — EDITORIAL SPREAD -->
+<div class="spread sr">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">Group Experiences</p>
+<h2 style="font-size:32px;font-weight:200;letter-spacing:-0.03em;margin-bottom:8px;line-height:1.1">Plan your<br><span style="font-weight:900">perfect weekend</span></h2>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px;line-height:1.5">Stag, hen, birthdays and private celebrations</p>
+<div class="ed-card" style="height:280px;margin-bottom:16px" onclick="go(3)">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_560,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group experiences on Mediterranean boat" loading="lazy" class="img-reveal">
 <div class="ed-card-ov">
-<span class="label label-accent">Group Experiences</span>
-<h3 style="font-size:28px;font-weight:200;letter-spacing:-0.03em">Plan your<br><span style="font-weight:800">perfect weekend</span></h3>
-<p>Stag, hen, birthdays and private groups</p>
+<span class="reel-badge" style="margin-bottom:10px">On Request</span>
+<h3 style="font-size:22px;font-weight:800">Boat Parties &amp; Celebrations</h3>
+<p>Groups of 6, 8, 16, 20+ guests</p>
 </div>
 </div>
+<button class="btn btn-ghost btn-block" onclick="go(3)" style="margin-bottom:8px">Explore Group Packages</button>
 </div>
 
-<!-- DISCOVER -->
-<div class="sec sr" style="padding-top:0;padding-left:4px;padding-right:4px">
-<div class="sec-head"><h2>Discover</h2></div>
-<div class="pc" style="height:220px;margin-bottom:12px" onclick="openV('panama-jack')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_440,c_fill,q_auto,f_auto/v1774372179/1-scaled.jpg_ag1v3h.webp" alt="Panama Jack tropical dining" loading="lazy" class="img-reveal">
-<div class="pc-ov"><h3>Panama Jack</h3><p>Tropical flavors, relaxed setting</p></div>
+<!-- DISCOVER — EDITORIAL -->
+<div class="spread sr">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">Discover</p>
+<h2 style="font-size:28px;font-weight:200;letter-spacing:-0.03em;margin-bottom:24px;line-height:1.1">Eat, drink,<br><span style="font-weight:900">repeat</span></h2>
+<div class="pc" style="height:240px;margin-bottom:12px" onclick="openV('panama-jack')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774372179/1-scaled.jpg_ag1v3h.webp" alt="Panama Jack tropical dining" loading="lazy" class="img-reveal">
+<div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3>Panama Jack</h3><p>Tropical flavors, relaxed setting</p></div>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
 <div class="pc" style="aspect-ratio:1" onclick="openV('massimo-pizza')">
 <img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107978/9_l7ileb.png" alt="Massimo Pizza authentic Italian" loading="lazy" class="img-reveal">
-<div class="pc-ov"><h3 style="font-size:14px">Massimo Pizza</h3></div>
+<div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3 style="font-size:14px">Massimo Pizza</h3></div>
 </div>
 <div class="pc" style="aspect-ratio:1" onclick="openV('la-paloma')">
 <img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png" alt="La Paloma Mediterranean terrace" loading="lazy" class="img-reveal">
-<div class="pc-ov"><h3 style="font-size:14px">La Paloma</h3></div>
+<div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3 style="font-size:14px">La Paloma</h3></div>
 </div>
 </div>
+<button class="btn btn-ghost btn-block" onclick="go(1)" style="margin-top:20px">See All Venues</button>
 </div>
-<div style="height:24px"></div>
+<div style="height:32px"></div>
 </div>
 
 <!-- ======== EXPLORE ======== -->
 <div class="screen" id="s-explore">
-<div style="padding:20px 4px 0">
-<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:20px"><span style="font-weight:800">Explore</span> Mallorca</h1>
+<div style="padding:24px 4px 0">
+<p class="label label-accent" style="margin-bottom:12px">Venues &amp; Experiences</p>
+<h1 style="font-size:36px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px;line-height:1.08"><span style="font-weight:900">Explore</span> Mallorca</h1>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:20px">Curated experiences, all on request</p>
 <div class="chips" id="filterChips"></div>
 </div>
 <div style="padding:16px 4px 24px">
-<div id="venueGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+<div id="venueGrid" class="masonry"></div>
 </div>
 </div>
 
 <!-- ======== MY TRIP ======== -->
 <div class="screen" id="s-trip">
-<div style="padding:20px 4px 0;display:flex;align-items:center;justify-content:space-between">
-<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em"><span style="font-weight:800">My</span> Trip</h1>
+<div style="padding:24px 4px 0;display:flex;align-items:center;justify-content:space-between">
+<div>
+<p class="label label-accent" style="margin-bottom:8px">Itinerary</p>
+<h1 style="font-size:36px;font-weight:200;letter-spacing:-0.04em;line-height:1.08"><span style="font-weight:900">My</span> Trip</h1>
+</div>
 <div style="display:flex;gap:8px">
 <button class="btn btn-ghost btn-sm" onclick="shareTrip()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> Share</button>
 <button class="btn btn-ghost btn-sm" onclick="clearTrip()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
@@ -348,52 +437,93 @@ input:focus,select:focus{border-color:var(--accent)}
 
 <!-- ======== GROUPS ======== -->
 <div class="screen" id="s-groups">
-<div style="padding:20px 4px 0">
-<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Group</span> Experiences</h1>
-<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px">Stag, hen, birthdays and private celebrations in Mallorca</p>
+
+<!-- CINEMATIC GROUP HERO -->
+<div class="grp-hero">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_900,h_760,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group celebrations on Mediterranean boat" loading="eager">
+<div class="grp-hero-ov">
+<p class="label label-accent blur-in" style="margin-bottom:12px" data-delay="100">Group Experiences</p>
+<h1><span class="kin-line"><span class="kin-word" data-delay="0">Your</span> <span class="kin-word" data-delay="80" style="font-weight:900">perfect</span></span><br><span class="kin-line"><span class="kin-word" data-delay="160" style="font-weight:900">weekend</span> <span class="kin-word" data-delay="240">starts</span> <span class="kin-word" data-delay="320">here</span></span></h1>
 </div>
+</div>
+
 <div style="padding:0 4px">
 
-<!-- Group types -->
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px">
-<div class="gtype sr" onclick="toast('Stag parties coming soon')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107976/5_d0638s.png" alt="Stag parties in Mallorca" loading="lazy">
-<div class="gtype-ov"><h4>Stag Parties</h4><p>Legendary weekends</p></div>
+<!-- PREMIUM STAG & HEN EDITORIAL -->
+<div class="spread sr" style="padding-top:32px">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">Stag &amp; Hen Parties</p>
+<h2 style="font-size:30px;font-weight:200;letter-spacing:-0.03em;margin-bottom:8px;line-height:1.1">Unforgettable<br><span style="font-weight:900">celebrations</span></h2>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:28px;line-height:1.5">Legendary weekends in Mallorca for groups of every size</p>
+
+<div class="ed-pair">
+<div class="ed-feature sr" onclick="toast('Stag parties - On Request')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_640,c_fill,q_auto,f_auto/v1774107976/5_d0638s.png" alt="Stag parties in Mallorca" loading="lazy">
+<div class="ed-feature-ov">
+<span class="label label-accent">Stag Parties</span>
+<h2>The Ultimate<br>Stag Weekend</h2>
+<p>Jet skis, boat parties, nightlife and more</p>
+<span class="btn btn-primary btn-sm">Request Info</span>
 </div>
-<div class="gtype sr" data-delay="80" onclick="toast('Hen parties coming soon')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png" alt="Hen parties in Mallorca" loading="lazy">
-<div class="gtype-ov"><h4>Hen Parties</h4><p>Unforgettable celebrations</p></div>
 </div>
-<div class="gtype sr" data-delay="160" onclick="toast('Group experiences coming soon')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group experiences" loading="lazy">
-<div class="gtype-ov"><h4>Group Trips</h4><p>6, 8, 16, 20+ guests</p></div>
+<div class="ed-feature sr" data-delay="100" onclick="toast('Hen parties - On Request')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_640,c_fill,q_auto,f_auto/v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png" alt="Hen parties in Mallorca" loading="lazy">
+<div class="ed-feature-ov">
+<span class="label label-accent">Hen Parties</span>
+<h2>The Perfect<br>Hen Weekend</h2>
+<p>Beach clubs, brunch, cocktail masterclasses</p>
+<span class="btn btn-primary btn-sm">Request Info</span>
 </div>
-<div class="gtype sr" data-delay="240" onclick="toast('Private celebrations coming soon')">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png" alt="Private celebrations" loading="lazy">
-<div class="gtype-ov"><h4>Celebrations</h4><p>Birthdays and private events</p></div>
 </div>
 </div>
 
-<!-- Activities -->
-<div class="sec-head"><h2>Activities</h2></div>
-<div class="hscroll" id="groupActs" style="margin-bottom:28px"></div>
-
-<!-- Build Your Weekend -->
-<div class="card card-premium sr" style="text-align:center;padding:28px 20px;margin-bottom:28px">
-<h3 style="font-size:22px;font-weight:200;margin-bottom:6px;letter-spacing:-0.02em">Build Your <span style="font-weight:800">Weekend</span></h3>
-<p style="font-size:13px;color:var(--fg-secondary);margin-bottom:18px;line-height:1.5">Select activities, organize days, share with your group and request via WhatsApp</p>
-<button class="btn btn-primary" onclick="go(2);toast('Start by adding venues to My Trip')">Start Planning</button>
+<!-- GROUP SIZE -->
+<div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-bottom:32px;padding-bottom:4px" class="sr" data-delay="200">
+<div class="card" style="text-align:center;padding:16px 20px;flex-shrink:0"><p style="font-size:24px;font-weight:900;font-family:var(--font-d);color:var(--accent)">6</p><p style="font-size:10px;color:var(--fg-secondary);font-family:var(--font-d);font-weight:600;letter-spacing:0.06em;margin-top:2px">GUESTS</p></div>
+<div class="card" style="text-align:center;padding:16px 20px;flex-shrink:0"><p style="font-size:24px;font-weight:900;font-family:var(--font-d);color:var(--accent)">8</p><p style="font-size:10px;color:var(--fg-secondary);font-family:var(--font-d);font-weight:600;letter-spacing:0.06em;margin-top:2px">GUESTS</p></div>
+<div class="card" style="text-align:center;padding:16px 20px;flex-shrink:0"><p style="font-size:24px;font-weight:900;font-family:var(--font-d);color:var(--accent)">16</p><p style="font-size:10px;color:var(--fg-secondary);font-family:var(--font-d);font-weight:600;letter-spacing:0.06em;margin-top:2px">GUESTS</p></div>
+<div class="card" style="text-align:center;padding:16px 20px;flex-shrink:0"><p style="font-size:24px;font-weight:900;font-family:var(--font-d);color:var(--accent)">20+</p><p style="font-size:10px;color:var(--fg-secondary);font-family:var(--font-d);font-weight:600;letter-spacing:0.06em;margin-top:2px">GUESTS</p></div>
+</div>
 </div>
 
-<!-- How It Works -->
-<div class="sr">
-<p class="label" style="margin-bottom:16px">How Group Booking Works</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">1</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Discover</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Browse activities</p></div>
-<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">2</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Select</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Build your plan</p></div>
-<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">3</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Share</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Send to friends</p></div>
-<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">4</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Request</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">WhatsApp quote</p></div>
+<!-- ACTIVITIES -->
+<div class="spread sr" style="padding-top:0">
+<div class="spread-divider"></div>
+<p class="label label-accent" style="margin-bottom:20px">Activities</p>
+<h2 style="font-size:26px;font-weight:200;letter-spacing:-0.03em;margin-bottom:24px;line-height:1.1">Build your <span style="font-weight:900">itinerary</span></h2>
+<div class="hscroll" id="groupActs" style="margin-bottom:0"></div>
 </div>
+
+<!-- BUILD YOUR WEEKEND -->
+<div class="spread sr">
+<div class="card card-premium" style="padding:36px 24px;text-align:center">
+<p class="label label-accent" style="margin-bottom:16px">Multi-Activity Planner</p>
+<h3 style="font-size:28px;font-weight:200;margin-bottom:8px;letter-spacing:-0.02em">Build Your <span style="font-weight:900">Weekend</span></h3>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px;line-height:1.6;max-width:280px;margin-left:auto;margin-right:auto">Select activities, organize by day, share with your group and request availability via WhatsApp</p>
+<div style="display:flex;gap:8px;justify-content:center;margin-bottom:24px">
+<div style="width:8px;height:8px;border-radius:50%;background:var(--accent)"></div>
+<div style="width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0.5"></div>
+<div style="width:8px;height:8px;border-radius:50%;background:var(--accent);opacity:0.25"></div>
+</div>
+<button class="btn btn-primary btn-block" onclick="go(2);toast('Start adding venues to build your plan')">Start Planning</button>
+</div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="spread sr" style="padding-top:0;padding-bottom:16px">
+<p class="label" style="margin-bottom:20px">How it works</p>
+<div style="display:flex;flex-direction:column;gap:0">
+<div style="display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-d);font-size:12px;font-weight:800;color:var(--bg)">1</div><div><p style="font-size:13px;font-weight:700;font-family:var(--font-d)">Discover</p><p style="font-size:12px;color:var(--fg-secondary);margin-top:2px">Browse activities and venues</p></div></div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-d);font-size:12px;font-weight:800;color:var(--bg)">2</div><div><p style="font-size:13px;font-weight:700;font-family:var(--font-d)">Select</p><p style="font-size:12px;color:var(--fg-secondary);margin-top:2px">Build your multi-day plan</p></div></div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--border)"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-d);font-size:12px;font-weight:800;color:var(--bg)">3</div><div><p style="font-size:13px;font-weight:700;font-family:var(--font-d)">Share</p><p style="font-size:12px;color:var(--fg-secondary);margin-top:2px">Send the itinerary to your group</p></div></div>
+<div style="display:flex;align-items:flex-start;gap:16px;padding:14px 0"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-d);font-size:12px;font-weight:800;color:var(--bg)">4</div><div><p style="font-size:13px;font-weight:700;font-family:var(--font-d)">Request</p><p style="font-size:12px;color:var(--fg-secondary);margin-top:2px">Get a WhatsApp quote</p></div></div>
+</div>
+</div>
+
+<!-- WHATSAPP GROUP CTA -->
+<div style="padding:0 4px 8px" class="sr">
+<a class="btn btn-primary btn-block" href="https://wa.me/34644075065?text=Hi!%20I'm%20planning%20a%20group%20trip%20to%20Mallorca.%20Can%20you%20help%20with%20activities%20and%20availability?" target="_blank" rel="noopener" style="gap:10px;padding:16px 24px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Request Group Package</a>
+<p style="text-align:center;font-size:11px;color:var(--fg-muted);margin-top:10px">Availability and pricing confirmed upon response. This is not a confirmed booking.</p>
 </div>
 
 </div>
@@ -402,8 +532,9 @@ input:focus,select:focus{border-color:var(--accent)}
 
 <!-- ======== FRIENDS ======== -->
 <div class="screen" id="s-friends">
-<div style="padding:20px 4px 0">
-<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Friends</span> &amp; Expenses</h1>
+<div style="padding:24px 4px 0">
+<p class="label label-accent" style="margin-bottom:8px">Shared Expenses</p>
+<h1 style="font-size:36px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px;line-height:1.08"><span style="font-weight:900">Friends</span> &amp; Expenses</h1>
 <p style="font-size:14px;color:var(--fg-secondary);margin-bottom:20px">Track shared expenses and split the bill</p>
 </div>
 <div style="padding:0 4px 24px">
@@ -429,9 +560,10 @@ input:focus,select:focus{border-color:var(--accent)}
 
 <!-- ======== CONCIERGE ======== -->
 <div class="screen" id="s-concierge">
-<div style="padding:20px 4px 0">
-<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Concierge</span></h1>
-<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px">Your personal Mallorca guide via WhatsApp</p>
+<div style="padding:24px 4px 0">
+<p class="label label-accent" style="margin-bottom:8px">WhatsApp</p>
+<h1 style="font-size:36px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px;line-height:1.08"><span style="font-weight:900">Concierge</span></h1>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px">Your personal Mallorca guide</p>
 </div>
 <div style="padding:0 4px 24px">
 <div class="card card-premium sr" style="text-align:center;padding:32px 20px;margin-bottom:20px">
@@ -468,6 +600,11 @@ input:focus,select:focus{border-color:var(--accent)}
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- FLOATING CONCIERGE FAB -->
+<button class="fab-concierge" onclick="go(5)" aria-label="Open WhatsApp concierge" id="fabConcierge">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+</button>
 </div>
 
 <script>
@@ -519,8 +656,11 @@ function go(i){
   var navs=document.querySelectorAll('.bnav-item');
   for(var s=0;s<screens.length;s++){screens[s].classList.toggle('active',s===i);if(s===i)screens[s].scrollTop=0}
   for(var n=0;n<navs.length;n++)navs[n].classList.toggle('active',n===i);
+  var fab=document.getElementById('fabConcierge');
+  if(fab)fab.style.display=i===5?'none':'flex';
   if(i===1)renderExplore();
   if(i===2)renderTrip();
+  if(i===3){initKineticText();initScrollReveal()}
   if(i===4)renderExpenses();
   if(i===5)renderConcierge();
   initScrollReveal();
@@ -576,10 +716,13 @@ function renderExplore(){
   });
   var fv=curFilter==='all'?VENUES:VENUES.filter(function(v){return v.cat===curFilter});
   fv.forEach(function(v,i){
-    var d=document.createElement('div');d.className='pc sr';d.style.cssText='aspect-ratio:3/4';
-    d.setAttribute('data-delay',String(i*60));
+    var d=document.createElement('div');d.className='pc sr';
+    var ar=i%5===0?'aspect-ratio:auto;min-height:280px;grid-column:span 2':(i%3===0?'aspect-ratio:1':'aspect-ratio:3/4');
+    d.style.cssText=ar;
+    d.setAttribute('data-delay',String(Math.min(i*50,300)));
     d.onclick=function(){openV(v.id)};
-    d.innerHTML='<img src="'+CLD+'/w_400,h_530,c_fill,q_auto,f_auto/'+v.img+'" alt="'+v.name+'" loading="lazy"><div class="pc-ov"><span class="reel-badge" style="margin-bottom:6px">On Request</span><h3>'+v.name+'</h3><p>'+v.desc+'</p></div>';
+    var iw=i%5===0?800:400;var ih=i%5===0?560:(i%3===0?400:530);
+    d.innerHTML='<img src="'+CLD+'/w_'+iw+',h_'+ih+',c_fill,q_auto,f_auto/'+v.img+'" alt="'+v.name+'" loading="lazy" class="img-reveal"><div class="pc-ov"><span class="reel-badge" style="font-size:8px;margin-bottom:6px">On Request</span><h3>'+v.name+'</h3><p>'+v.desc+'</p></div>';
     vg.appendChild(d);
   });
   initScrollReveal();
