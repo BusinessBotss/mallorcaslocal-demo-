@@ -1,6 +1,19 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/config";
-import { PlanProvider } from "@/lib/plan-context";
+
+function HideParentNav() {
+  return (
+    <style>{`
+      header.fixed.top-0,
+      nav.fixed.bottom-0 {
+        display: none !important;
+      }
+      main.min-h-dvh {
+        padding-bottom: 0 !important;
+      }
+    `}</style>
+  );
+}
 
 export default async function PreviewLayout({
   children,
@@ -13,7 +26,8 @@ export default async function PreviewLayout({
   const locale = lang as Locale;
 
   return (
-    <PlanProvider>
+    <>
+      <HideParentNav />
       <div
         className="min-h-dvh overflow-x-hidden"
         style={{
@@ -24,6 +38,6 @@ export default async function PreviewLayout({
       >
         {children}
       </div>
-    </PlanProvider>
+    </>
   );
 }
