@@ -14,11 +14,16 @@ export default async function MyPlanPage({
 
   return (
     <>
-      <div className="pt-[calc(var(--nav-height)+24px)] pb-[var(--section-gap)] px-[var(--gutter)]">
+      <div className="pt-[calc(var(--nav-height)+32px)] pb-[var(--section-gap)] px-[var(--gutter)]">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-bold font-[var(--font-display)] mb-8">
-            {dict.plan.title}
-          </h1>
+          <div className="mb-10">
+            <p className="text-[var(--text-xs)] tracking-[0.2em] uppercase text-[var(--color-gold)] mb-3 font-medium">
+              Your selection
+            </p>
+            <h1 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-bold font-[var(--font-display)]">
+              {dict.plan.title}
+            </h1>
+          </div>
           <MyPlanContent lang={locale} dict={dict} />
         </div>
       </div>

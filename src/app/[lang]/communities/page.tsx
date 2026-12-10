@@ -51,7 +51,7 @@ export default async function CommunitiesPage({
             {locales.map((l) => (
               <div
                 key={l}
-                className="relative overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-bg-card)] border border-[var(--color-border)] p-6"
+                className="relative overflow-hidden rounded-[var(--radius-xl)] bg-[var(--glass-bg)] border border-[var(--glass-border)] p-6"
               >
                 <div className="flex items-center gap-4">
                   <span className="text-3xl" role="img" aria-label={localeNames[l]}>
@@ -74,7 +74,7 @@ export default async function CommunitiesPage({
           </div>
 
           {/* Community rules */}
-          <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-6 md:p-8 mb-8">
+          <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-6 md:p-8 mb-8">
             {/* i18n TODO: add community rules translations */}
             <h2 className="text-[var(--text-xl)] font-bold font-[var(--font-display)] mb-6">
               Community Guidelines

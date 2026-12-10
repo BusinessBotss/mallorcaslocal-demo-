@@ -35,7 +35,7 @@ export function ExploreContent({
     <>
       {/* Category filter chips */}
       <div
-        className="flex gap-2 overflow-x-auto pb-4 mb-8 -mx-[var(--gutter)] px-[var(--gutter)] snap-x"
+        className="flex gap-2 overflow-x-auto pb-4 mb-8 -mx-[var(--gutter)] px-[var(--gutter)] snap-x scroll-smooth"
         role="tablist"
         aria-label={dict.sections.categories}
       >
@@ -43,10 +43,10 @@ export function ExploreContent({
           role="tab"
           aria-selected={activeCategory === null}
           onClick={() => setActiveCategory(null)}
-          className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
+          className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-all duration-300 ${
             activeCategory === null
               ? "bg-[var(--color-gold)] text-[var(--color-text-inverse)] border-transparent"
-              : "bg-transparent border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)]"
+              : "bg-[var(--glass-bg)] border-[var(--glass-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
           }`}
         >
           {dict.common.viewAll?.replace(" →", "") || "All"}
@@ -59,10 +59,10 @@ export function ExploreContent({
             onClick={() =>
               setActiveCategory(activeCategory === cat.key ? null : cat.key)
             }
-            className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
+            className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-all duration-300 ${
               activeCategory === cat.key
                 ? "bg-[var(--color-gold)] text-[var(--color-text-inverse)] border-transparent"
-                : "bg-transparent border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)]"
+                : "bg-[var(--glass-bg)] border-[var(--glass-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-primary)]"
             }`}
           >
             {cat.icon} {cat.label[lang]}
@@ -80,8 +80,8 @@ export function ExploreContent({
 
       {/* Venue grid */}
       {filteredVenues.length === 0 ? (
-        <div className="text-center py-20 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)]">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-gold-muted)] text-[var(--color-gold)] mb-4">
+        <div className="text-center py-20 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)]">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-[var(--radius-lg)] bg-[var(--color-gold-muted)] text-[var(--color-gold)] mb-4">
             <svg
               width="24"
               height="24"
@@ -101,45 +101,45 @@ export function ExploreContent({
           </p>
           <button
             onClick={() => setActiveCategory(null)}
-            className="text-[var(--text-sm)] text-[var(--color-gold)] bg-transparent border-none cursor-pointer hover:underline"
+            className="text-[var(--text-sm)] text-[var(--color-gold)] bg-transparent border-none cursor-pointer hover:underline underline-offset-4"
           >
             {dict.common.viewAll?.replace(" →", "") || "View all"}
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredVenues.map((venue) => (
             <Link
               key={venue.slug}
               href={`/${lang}/venues/${venue.slug}`}
               className="group no-underline"
             >
-              <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] hover:border-[var(--color-border-gold)] transition-all duration-300">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-bg-elevated)]">
+              <article className="overflow-hidden rounded-[var(--radius-xl)] border border-[var(--glass-border)] bg-[var(--glass-bg)] transition-all duration-500 ease-[var(--ease-spring)] hover:-translate-y-1 hover:shadow-[var(--shadow-hover)] hover:border-[var(--color-border-hover)]">
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <VenueImage
                     src={`${CLOUDINARY_BASE}/w_640,h_480,c_fill,q_auto,f_auto/${venue.image}`}
                     alt={venue.name}
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[var(--ease-spring)] group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm text-[10px] text-white rounded-[var(--radius-full)] border border-white/20">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-black/40 backdrop-blur-xl text-[10px] text-white/90 rounded-[var(--radius-full)] border border-white/10">
                     {
                       dict.categories[
                         venue.category as keyof typeof dict.categories
                       ]
                     }
                   </span>
-                  <span className="absolute top-3 right-3 px-2.5 py-1 bg-[var(--color-gold)]/90 backdrop-blur-sm text-[10px] text-black rounded-[var(--radius-full)] font-medium">
+                  <span className="absolute top-3 right-3 px-2.5 py-1 bg-[var(--color-gold)]/80 backdrop-blur-xl text-[10px] text-black rounded-[var(--radius-full)] font-medium">
                     {dict.venue.onRequest}
                   </span>
                 </div>
 
-                <div className="p-4 bg-[var(--color-bg-card)]">
-                  <h3 className="text-[var(--text-base)] font-semibold text-[var(--color-text-primary)] mb-1 group-hover:text-[var(--color-gold)] transition-colors">
+                <div className="p-5">
+                  <h3 className="text-[var(--text-base)] font-semibold text-[var(--color-text-primary)] mb-1 font-[var(--font-display)] transition-colors duration-300 group-hover:text-[var(--color-gold)]">
                     {venue.name}
                   </h3>
-                  <p className="text-[var(--text-sm)] text-[var(--color-text-secondary)] mb-2 line-clamp-1">
+                  <p className="text-[var(--text-sm)] text-[var(--color-text-secondary)] mb-2.5 line-clamp-1 leading-relaxed">
                     {venue.tagline[lang]}
                   </p>
                   <div className="flex items-center gap-1 text-[var(--text-xs)] text-[var(--color-text-muted)]">

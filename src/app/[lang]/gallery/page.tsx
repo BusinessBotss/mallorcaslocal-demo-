@@ -15,9 +15,12 @@ export default async function GalleryPage({
 
   return (
     <>
-      <div className="pt-[calc(var(--nav-height)+24px)] pb-[var(--section-gap)] px-[var(--gutter)]">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-10">
+      <div className="pt-[calc(var(--nav-height)+32px)] pb-[var(--section-gap)] px-[var(--gutter)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-12">
+            <p className="text-[var(--text-xs)] tracking-[0.2em] uppercase text-[var(--color-gold)] mb-3 font-medium">
+              Visual collection
+            </p>
             <h1 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-bold font-[var(--font-display)] mb-3">
               Gallery
             </h1>

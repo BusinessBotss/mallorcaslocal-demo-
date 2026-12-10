@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -10,8 +13,19 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ lang, dict }: HeroSectionProps) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const t = setTimeout(() => setMounted(true), 100);
+    return () => clearTimeout(t);
+  }, []);
+
+  const words = dict.hero.headline.split(" ");
+  const mainWords = words.slice(0, -2).join(" ");
+  const accentWords = words.slice(-2).join(" ");
+
   return (
-    <section className="relative min-h-dvh flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-dvh flex items-end overflow-hidden">
       {/* Background image */}
       <VenueImage
         src={`${CLOUDINARY_BASE}/w_1400,q_auto,f_auto/${HERO_IMAGE_ID}`}
@@ -21,57 +35,93 @@ export function HeroSection({ lang, dict }: HeroSectionProps) {
         className="object-cover"
       />
 
-      {/* Dark overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-[var(--color-bg)]" />
+      {/* Soft gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-bg)]/30 via-transparent to-[var(--color-bg)]" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)] via-[var(--color-bg)]/60 to-transparent" />
 
-      {/* Decorative gold line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-px h-32 bg-gradient-to-b from-transparent via-[var(--color-gold)] to-transparent opacity-30" />
-
-      <div className="relative z-10 text-center px-[var(--gutter)] max-w-3xl mx-auto pt-[var(--nav-height)]">
+      <div className="relative z-10 w-full px-[var(--gutter)] max-w-4xl mx-auto pb-28 md:pb-36 pt-[var(--nav-height)]">
         {/* Tagline */}
-        <p className="text-[var(--text-sm)] tracking-[0.3em] uppercase text-[var(--color-gold)] mb-6 font-medium">
+        <p
+          className="text-[var(--text-xs)] tracking-[0.25em] uppercase text-[var(--color-gold)] mb-5 font-medium"
+          style={{
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "none" : "translateY(12px)",
+            transition: "opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 200ms, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 200ms",
+          }}
+        >
           {dict.hero.tagline}
         </p>
 
-        {/* Main headline */}
-        <h1 className="text-[var(--text-4xl)] md:text-[var(--text-6xl)] font-bold leading-[1.1] mb-6 font-[var(--font-display)]">
-          <span className="block text-white">
-            {dict.hero.headline.split(" ").slice(0, -2).join(" ")}
+        {/* Main headline — large, clean */}
+        <h1 className="text-[var(--text-4xl)] md:text-[var(--text-6xl)] font-bold leading-[1.05] mb-5 font-[var(--font-display)]">
+          <span
+            className="block text-[var(--color-text-primary)]"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? "none" : "translateY(16px)",
+              transition: "opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 350ms, transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 350ms",
+            }}
+          >
+            {mainWords}
           </span>
-          <span className="block bg-gradient-to-r from-[var(--color-gold)] to-[var(--color-gold-light)] bg-clip-text text-transparent">
-            {dict.hero.headline.split(" ").slice(-2).join(" ")}
+          <span
+            className="block text-[var(--color-gold)]"
+            style={{
+              opacity: mounted ? 1 : 0,
+              transform: mounted ? "none" : "translateY(16px)",
+              transition: "opacity 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 500ms, transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94) 500ms",
+            }}
+          >
+            {accentWords}
           </span>
         </h1>
 
         {/* Subtitle */}
-        <p className="text-[var(--text-lg)] md:text-[var(--text-xl)] text-white/80 mb-10 leading-relaxed max-w-xl mx-auto">
+        <p
+          className="text-[var(--text-lg)] md:text-[var(--text-xl)] text-[var(--color-text-secondary)] mb-10 leading-relaxed max-w-lg"
+          style={{
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "none" : "translateY(12px)",
+            transition: "opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 650ms, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 650ms",
+          }}
+        >
           {dict.hero.subtitle}
         </p>
 
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        {/* CTAs — pill shape, soft hover */}
+        <div
+          className="flex flex-col sm:flex-row gap-3"
+          style={{
+            opacity: mounted ? 1 : 0,
+            transform: mounted ? "none" : "translateY(12px)",
+            transition: "opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 800ms, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94) 800ms",
+          }}
+        >
           <Link
             href={`/${lang}/explore`}
-            className="inline-flex items-center justify-center px-8 py-4 bg-[var(--color-gold)] text-[var(--color-text-inverse)] font-semibold rounded-[var(--radius-full)] text-[var(--text-base)] no-underline hover:bg-[var(--color-gold-light)] transition-all duration-300 hover:shadow-[0_0_30px_rgba(201,169,110,0.3)]"
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-[var(--color-gold)] text-[var(--color-text-inverse)] font-semibold rounded-[var(--radius-full)] text-[var(--text-sm)] no-underline transition-all duration-500 hover:shadow-[var(--shadow-glow)] hover:brightness-110 active:scale-[0.98]"
           >
             {dict.hero.cta}
           </Link>
           <Link
             href={`/${lang}/this-week`}
-            className="inline-flex items-center justify-center px-8 py-4 border border-white/30 text-white font-semibold rounded-[var(--radius-full)] text-[var(--text-base)] no-underline hover:bg-white/10 transition-all duration-300"
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-[var(--glass-bg)] backdrop-blur-md border border-[var(--glass-border)] text-[var(--color-text-primary)] font-semibold rounded-[var(--radius-full)] text-[var(--text-sm)] no-underline transition-all duration-500 hover:bg-[var(--glass-bg-hover)] hover:border-[var(--color-border-hover)] active:scale-[0.98]"
           >
             {dict.hero.secondary}
           </Link>
         </div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[var(--color-bg)] to-transparent" />
-
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
-        <div className="w-5 h-8 rounded-full border border-white/50 flex items-start justify-center p-1">
-          <div className="w-1 h-2 rounded-full bg-white animate-bounce" />
+      <div
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        style={{
+          opacity: mounted ? 0.4 : 0,
+          transition: "opacity 1.2s cubic-bezier(0.25,0.46,0.45,0.94) 1200ms",
+        }}
+      >
+        <div className="w-5 h-8 rounded-full border border-[var(--color-text-muted)] flex items-start justify-center p-1.5">
+          <div className="w-1 h-1.5 rounded-full bg-[var(--color-text-muted)] animate-bounce" />
         </div>
       </div>
     </section>

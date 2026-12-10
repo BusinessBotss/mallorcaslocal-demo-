@@ -39,7 +39,7 @@ function EpisodeSection({
         <h2 className="text-[var(--text-2xl)] font-bold font-[var(--font-display)] mb-6">
           {dict.weekly.featuredEpisode}
         </h2>
-        <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-8 text-center">
+        <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-8 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-gold-muted)] text-[var(--color-gold)] mb-4">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <polygon points="5 3 19 12 5 21 5 3" />
@@ -63,7 +63,7 @@ function EpisodeSection({
       <h2 className="text-[var(--text-2xl)] font-bold font-[var(--font-display)] mb-6">
         {dict.weekly.featuredEpisode}
       </h2>
-      <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] overflow-hidden">
+      <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] overflow-hidden">
         <div className="relative aspect-video bg-black">
           {episode.posterImage ? (
             <VenueImage
@@ -143,7 +143,7 @@ function HighlightsSection({
         <h2 className="text-[var(--text-2xl)] font-bold font-[var(--font-display)] mb-6">
           {dict.weekly.highlights}
         </h2>
-        <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-8 text-center">
+        <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-8 text-center">
           <p className="text-[var(--text-base)] text-[var(--color-text-secondary)]">
             {dict.weekly.noHighlights}
           </p>
@@ -165,7 +165,7 @@ function HighlightsSection({
           return (
             <div
               key={h.id}
-              className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] overflow-hidden"
+              className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] overflow-hidden"
             >
               {h.image && (
                 <div className="relative aspect-[16/9] overflow-hidden">
@@ -197,7 +197,7 @@ function HighlightsSection({
                       {!inPlan && (
                         <button
                           onClick={() => addItem(h.venueSlug!)}
-                          className="text-[var(--text-xs)] text-[var(--color-text-muted)] bg-transparent border border-[var(--color-border)] rounded-[var(--radius-full)] px-3 py-1 cursor-pointer hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)] transition-colors"
+                          className="text-[var(--text-xs)] text-[var(--color-text-muted)] bg-transparent border border-[var(--color-border)] rounded-[var(--radius-full)] px-3 py-1 cursor-pointer hover:border-[var(--color-border-hover)] hover:text-[var(--color-gold)] transition-colors"
                         >
                           + {dict.weekly.addToPlan}
                         </button>
@@ -229,7 +229,7 @@ function EventsSection({
         <h2 className="text-[var(--text-2xl)] font-bold font-[var(--font-display)] mb-6">
           {dict.weekly.whatsOn}
         </h2>
-        <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-8 text-center">
+        <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-8 text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--color-gold-muted)] text-[var(--color-gold)] mb-4">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -258,7 +258,7 @@ function EventsSection({
         {events.map((e) => (
           <div
             key={e.id}
-            className="flex gap-4 p-4 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-lg)]"
+            className="flex gap-4 p-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-lg)]"
           >
             <div className="flex-shrink-0 w-14 text-center">
               <p className="text-[var(--text-2xl)] font-bold text-[var(--color-gold)] leading-none">
@@ -293,7 +293,7 @@ function PlanCTA({ lang, dict }: { lang: Locale; dict: Dictionary }) {
 
   return (
     <section className="mb-12">
-      <div className="bg-gradient-to-r from-[var(--color-gold-muted)] to-[var(--color-bg-card)] border border-[var(--color-border-gold)] rounded-[var(--radius-xl)] p-6 flex flex-col sm:flex-row items-center gap-4">
+      <div className="bg-gradient-to-r from-[var(--color-gold-muted)] to-[var(--glass-bg)] border border-[var(--color-border-gold)] rounded-[var(--radius-xl)] p-6 flex flex-col sm:flex-row items-center gap-4">
         <div className="flex-1">
           <h3 className="text-[var(--text-lg)] font-bold mb-1">{dict.weekly.buildPlan}</h3>
           <p className="text-[var(--text-sm)] text-[var(--color-text-secondary)]">
@@ -331,7 +331,7 @@ function ArchiveSection({
         <h2 className="text-[var(--text-2xl)] font-bold font-[var(--font-display)] mb-6">
           {dict.weekly.previousEpisodes}
         </h2>
-        <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-8 text-center">
+        <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-8 text-center">
           <p className="text-[var(--text-base)] text-[var(--color-text-secondary)]">
             {dict.weekly.noPreviousEpisodes}
           </p>
@@ -348,7 +348,7 @@ function ArchiveSection({
       <div className="flex gap-4 overflow-x-auto pb-4 -mx-[var(--gutter)] px-[var(--gutter)] snap-x">
         {episodes.map((ep) => (
           <div key={ep.id} className="flex-shrink-0 w-[280px] snap-start">
-            <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] overflow-hidden">
+            <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] overflow-hidden">
               <div className="relative aspect-video">
                 {ep.posterImage ? (
                   <VenueImage src={ep.posterImage} alt={ep.title[lang]} sizes="280px" />
@@ -404,7 +404,7 @@ export function WeeklyContent({
                 href={c.whatsappUrl || "#"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-lg)] no-underline hover:border-[var(--color-border-gold)] transition-colors"
+                className="flex items-center gap-3 p-3 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-lg)] no-underline hover:border-[var(--color-border-hover)] transition-colors"
               >
                 <span className="text-[var(--text-sm)] font-medium text-[var(--color-text-primary)]">
                   {c.name[lang]}

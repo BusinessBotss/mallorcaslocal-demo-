@@ -22,7 +22,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
   if (itemCount === 0) {
     return (
       <>
-        <div className="text-center py-20 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)]">
+        <div className="text-center py-20 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)]">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--color-gold-muted)] text-[var(--color-gold)] mb-6">
             <svg
               width="32"
@@ -93,7 +93,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
           return (
             <div
               key={item.venueSlug}
-              className="flex items-start gap-4 p-4 bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-lg)] group"
+              className="flex items-start gap-4 p-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-lg)] group"
             >
               {/* Thumbnail */}
               <div className="flex-shrink-0 relative w-14 h-14 rounded-[var(--radius-md)] overflow-hidden">
@@ -164,7 +164,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
       </div>
 
       {/* Preferences */}
-      <div className="bg-[var(--color-bg-card)] border border-[var(--color-border)] rounded-[var(--radius-xl)] p-5 mb-8">
+      <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-5 mb-8">
         <h3 className="text-[var(--text-base)] font-semibold mb-4">
           Preferences
         </h3>
