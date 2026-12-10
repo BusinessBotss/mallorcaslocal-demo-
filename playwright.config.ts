@@ -7,6 +7,11 @@ const config: PlaywrightTestConfig = {
   use: {
     baseURL: "http://localhost:3002",
     trace: "off",
+    launchOptions: {
+      executablePath: process.env.CI
+        ? undefined
+        : "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+    },
   },
   projects: [
     {
