@@ -80,5 +80,29 @@
     "booking": "شروط الحجز",
     "disclaimer": "الطلب المرسل عبر WhatsApp لا يُعد حجزاً مؤكداً.",
     "copyright": "© {year} Mallorca as Local. جميع الحقوق محفوظة."
+  },
+  "weekly": {
+    "title": "Mallorca Weekly",
+    "subtitle": "دليلك الأسبوعي لما يحدث في الجزيرة",
+    "featuredEpisode": "الحلقة المميزة",
+    "noEpisode": "لا توجد حلقة هذا الأسبوع بعد",
+    "noEpisodeDesc": "فريقنا يعمل على إعداد توصيات هذا الأسبوع. تحقق مرة أخرى قريباً.",
+    "highlights": "أبرز أحداث الأسبوع",
+    "noHighlights": "الأحداث البارزة قريباً",
+    "whatsOn": "ماذا يحدث",
+    "noEvents": "لا توجد فعاليات مجدولة هذا الأسبوع",
+    "noEventsDesc": "يتم اختيار الفعاليات والتحقق منها أسبوعياً من قبل فريقنا المحلي.",
+    "addToPlan": "أضف إلى الخطة",
+    "watchNow": "شاهد الآن",
+    "previousEpisodes": "الحلقات السابقة",
+    "noPreviousEpisodes": "لا توجد حلقات سابقة متاحة بعد",
+    "filmingLocation": "صُوِّر في",
+    "duration": "المدة",
+    "communities": "انضم إلى مجتمعك",
+    "communitiesDesc": "تواصل مع زوار يتحدثون لغتك",
+    "buildPlan": "ابنِ خطة مايوركا الخاصة بك",
+    "buildPlanDesc": "احفظ الأنشطة التي تكتشفها هنا في خطتك الشخصية",
+    "viewPlan": "عرض خطتي",
+    "min": "دقيقة"
   }
 }

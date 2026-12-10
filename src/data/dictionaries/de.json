@@ -80,5 +80,29 @@
     "booking": "Buchungsbedingungen",
     "disclaimer": "Eine per WhatsApp gesendete Anfrage stellt keine bestätigte Buchung dar.",
     "copyright": "© {year} Mallorca as Local. Alle Rechte vorbehalten."
+  },
+  "weekly": {
+    "title": "Mallorca Weekly",
+    "subtitle": "Dein wöchentlicher Guide für die Insel",
+    "featuredEpisode": "Aktuelle Folge",
+    "noEpisode": "Diese Woche noch keine Folge",
+    "noEpisodeDesc": "Unser Team bereitet die Empfehlungen dieser Woche vor. Schau bald wieder vorbei.",
+    "highlights": "Highlights der Woche",
+    "noHighlights": "Highlights folgen bald",
+    "whatsOn": "Was ist los",
+    "noEvents": "Keine Events diese Woche geplant",
+    "noEventsDesc": "Events werden wöchentlich von unserem lokalen Team kuratiert und verifiziert.",
+    "addToPlan": "Zum Plan hinzufügen",
+    "watchNow": "Jetzt ansehen",
+    "previousEpisodes": "Frühere Folgen",
+    "noPreviousEpisodes": "Noch keine früheren Folgen verfügbar",
+    "filmingLocation": "Gedreht in",
+    "duration": "Dauer",
+    "communities": "Tritt deiner Community bei",
+    "communitiesDesc": "Verbinde dich mit Besuchern die deine Sprache sprechen",
+    "buildPlan": "Erstelle deinen Mallorca Plan",
+    "buildPlanDesc": "Speichere Aktivitäten die du hier entdeckst in deinem persönlichen Plan",
+    "viewPlan": "Meinen Plan ansehen",
+    "min": "Min"
   }
 }
