@@ -3,382 +3,467 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#050505">
 <title>Mallorca as Local</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Mallorca as Local Prototype V2. Premium Mediterranean lifestyle app with 6 screens: Today, Explore, My Trip, Groups (Stag and Hen parties, group experiences), Friends (expense splitting), Concierge (WhatsApp booking). Mediterranean Dusk theme with Raleway and Montserrat typography, real Cloudinary photography, zero emojis.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#050505">
+<meta name="claude:search" content="Mallorca as Local — Mediterranean in Motion. Premium lifestyle app prototype V3 with cinematic hero, kinetic typography, interactive photo galleries, editorial discovery, group booking, expense splitting, WhatsApp concierge.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
 :root {
-  --bg: #0a0a0a;
-  --bg-elevated: #141414;
-  --bg-card: #1a1a1a;
-  --fg: #f5f0e8;
-  --fg-secondary: #8e8e93;
-  --fg-muted: #48484a;
+  --bg: #050505;
+  --bg-elevated: #0e0e0e;
+  --bg-card: #141414;
+  --bg-surface: #1a1a1a;
+  --fg: #f0ebe3;
+  --fg-secondary: #8a8a8f;
+  --fg-muted: #454547;
   --accent: #c9a96e;
-  --accent-secondary: #d4a053;
-  --accent-dim: rgba(201,169,110,0.12);
-  --border: rgba(255,255,255,0.08);
-  --border-active: rgba(201,169,110,0.4);
+  --accent-warm: #d4a053;
+  --accent-dim: rgba(201,169,110,0.10);
+  --accent-glow: rgba(201,169,110,0.25);
+  --border: rgba(255,255,255,0.06);
+  --border-active: rgba(201,169,110,0.35);
   --danger: #ff453a;
   --success: #30d158;
-  --radius: 14px;
-  --radius-sm: 8px;
+  --radius: 16px;
+  --radius-sm: 10px;
   --radius-pill: 9999px;
+  --font-d: 'Raleway', system-ui, sans-serif;
+  --font-b: 'Montserrat', system-ui, sans-serif;
+  /* Motion tokens */
   --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  --font-display: 'Raleway', system-ui, sans-serif;
-  --font-body: 'Montserrat', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 150ms;
+  --dur-nav: 220ms;
+  --dur-card: 350ms;
+  --dur-reveal: 600ms;
+  --dur-hero: 900ms;
+  --stagger: 60ms;
   color-scheme: dark;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{height:100%;background:var(--bg)}
 body{
-  font-family:var(--font-body);background:var(--bg);color:var(--fg);
+  font-family:var(--font-b);background:var(--bg);color:var(--fg);
   height:100%;overflow:hidden;-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));
   padding-right:max(16px,env(safe-area-inset-right,0px));
 }
-h1,h2,h3,h4{font-family:var(--font-display);letter-spacing:-0.02em;line-height:1.1;font-weight:700}
+h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-0.03em;line-height:1.08;font-weight:700}
+img{background:linear-gradient(135deg,#111 0%,#0a1520 50%,#0f1a2a 100%)}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-d);cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,select,textarea{font-family:var(--font-b)}
+
+/* App shell */
 .app{height:100%;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative}
 .screens{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .screens::-webkit-scrollbar{display:none}
 .screen{display:none;min-height:100%}
 .screen.active{display:block}
-/* Bottom Nav */
-.bnav{display:flex;align-items:center;justify-content:space-around;height:68px;background:rgba(10,10,10,0.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px);flex-shrink:0;z-index:50}
-.bnav-item{display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:none;color:var(--fg-muted);font-family:var(--font-display);font-size:9px;font-weight:600;letter-spacing:0.04em;cursor:pointer;padding:6px 8px;transition:color 0.3s var(--ease);-webkit-tap-highlight-color:transparent;position:relative}
+
+/* --- KINETIC TYPOGRAPHY --- */
+.kin-line{overflow:hidden;display:block}
+.kin-word{display:inline-block;transform:translateY(110%);opacity:0;transition:transform var(--dur-reveal) var(--ease-out),opacity var(--dur-reveal) var(--ease)}
+.kin-word.visible{transform:translateY(0);opacity:1}
+
+/* Scroll reveal */
+.sr{opacity:0;transform:translateY(32px);transition:opacity var(--dur-reveal) var(--ease),transform var(--dur-reveal) var(--ease-out)}
+.sr.visible{opacity:1;transform:translateY(0)}
+
+/* Blur text reveal */
+.blur-in{opacity:0;filter:blur(12px);transform:translateY(16px);transition:all var(--dur-hero) var(--ease-out)}
+.blur-in.visible{opacity:1;filter:blur(0);transform:translateY(0)}
+
+/* Scale reveal for images */
+.img-reveal{opacity:0;transform:scale(1.08);transition:opacity var(--dur-card) var(--ease),transform 1.2s var(--ease-out)}
+.img-reveal.visible{opacity:1;transform:scale(1)}
+
+/* --- BOTTOM NAV --- */
+.bnav{display:flex;align-items:center;justify-content:space-around;height:64px;background:rgba(5,5,5,0.92);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom,0px);flex-shrink:0;z-index:50}
+.bnav-item{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;color:var(--fg-muted);font-family:var(--font-d);font-size:9px;font-weight:600;letter-spacing:0.06em;padding:6px 10px;transition:color var(--dur-nav) var(--ease);position:relative}
 .bnav-item.active{color:var(--accent)}
 .bnav-item svg{width:22px;height:22px}
-.bnav-badge{position:absolute;top:2px;right:2px;width:7px;height:7px;background:var(--accent);border-radius:50%;display:none}
-/* Label */
-.label{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--fg-secondary)}
+.bnav-item::after{content:'';position:absolute;top:2px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:0;transition:opacity var(--dur-nav)}
+.bnav-item.has-badge::after{opacity:1}
+
+/* --- LABEL --- */
+.label{font-family:var(--font-d);font-size:10px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--fg-secondary)}
 .label-accent{color:var(--accent)}
-/* Photo Card */
-.pc{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;background:var(--bg-card)}
-.pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.6s var(--ease)}
-.pc img[alt]::after{content:attr(alt);display:flex;align-items:flex-end;padding:14px;position:absolute;inset:0;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:var(--fg-secondary);font-size:11px;font-family:var(--font-body)}
-.pc:active img{transform:scale(1.03)}
-.pc-ov{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.35) 65%,transparent 100%)}
-.pc-ov h3{font-family:var(--font-display);font-size:15px;font-weight:700;color:#fff;margin-bottom:2px}
-.pc-ov p{font-size:12px;color:var(--fg-secondary);font-family:var(--font-body)}
-/* Badge */
-.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--radius-pill);font-size:10px;font-weight:600;font-family:var(--font-display);letter-spacing:0.02em}
-.badge-accent{background:var(--accent);color:var(--bg)}
-.badge-outline{border:1px solid var(--border);color:var(--fg-secondary)}
-.badge-ghost{background:rgba(255,255,255,0.08);color:var(--fg)}
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:var(--radius-pill);font-family:var(--font-display);font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all 0.3s var(--ease);-webkit-tap-highlight-color:transparent;text-decoration:none}
-.btn:active{transform:scale(0.97)}
-.btn-primary{background:var(--accent);color:var(--bg)}
-.btn-secondary{background:var(--bg-card);color:var(--fg);border:1px solid var(--border)}
-.btn-sm{padding:8px 16px;font-size:12px}
-.btn-block{width:100%}
-/* Scroll strip */
-.hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+
+/* --- SECTION --- */
+.sec{padding:28px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.sec-head h2{font-size:22px;font-weight:800}
+.sec-head a{font-size:12px;color:var(--accent);font-weight:600;font-family:var(--font-d);letter-spacing:0.02em}
+
+/* --- HORIZONTAL SCROLL --- */
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .hscroll::-webkit-scrollbar{display:none}
 .hscroll>*{scroll-snap-align:start;flex-shrink:0}
-/* Section */
-.sec{padding:24px 0}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-.sec-head h2{font-size:20px;font-weight:800}
-.sec-head a{font-size:13px;color:var(--accent);text-decoration:none;font-weight:500;font-family:var(--font-display)}
-/* Filter chips */
+
+/* --- REEL GALLERY --- */
+.reel{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel-item{scroll-snap-align:center;flex-shrink:0;width:85vw;max-width:400px;position:relative;margin-right:12px}
+.reel-item:last-child{margin-right:0}
+.reel-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--radius);display:block}
+.reel-ov{position:absolute;bottom:0;left:0;right:0;padding:20px;border-radius:0 0 var(--radius) var(--radius);background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.4) 60%,transparent 100%)}
+.reel-ov h3{font-size:18px;font-weight:800;color:#fff;margin-bottom:3px}
+.reel-ov p{font-size:12px;color:var(--fg-secondary)}
+.reel-badge{display:inline-flex;padding:4px 10px;border-radius:var(--radius-pill);font-size:9px;font-weight:700;font-family:var(--font-d);letter-spacing:0.06em;background:var(--accent);color:var(--bg);margin-bottom:8px}
+
+/* --- PHOTO CARD --- */
+.pc{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;background:var(--bg-card)}
+.pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s var(--ease-out)}
+.pc:active img{transform:scale(1.04)}
+.pc-ov{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.3) 70%,transparent 100%)}
+.pc-ov h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:2px}
+.pc-ov p{font-size:11px;color:var(--fg-secondary)}
+
+/* --- EDITORIAL CARD --- */
+.ed-card{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.ed-card img{width:100%;height:100%;object-fit:cover;display:block}
+.ed-card-ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px;background:linear-gradient(to top,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.5) 40%,rgba(0,0,0,0.15) 100%)}
+.ed-card-ov .label{margin-bottom:8px}
+.ed-card-ov h3{font-size:24px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.ed-card-ov p{font-size:13px;color:var(--fg-secondary);line-height:1.4}
+
+/* --- CHIPS --- */
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{padding:8px 16px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;font-family:var(--font-display);border:1px solid var(--border);background:transparent;color:var(--fg-secondary);cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0}
+.chip{padding:9px 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;font-family:var(--font-d);border:1px solid var(--border);background:transparent;color:var(--fg-secondary);cursor:pointer;white-space:nowrap;transition:all var(--dur-nav) var(--ease);flex-shrink:0}
 .chip.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-/* Card */
-.card{background:var(--bg-card);border-radius:var(--radius);padding:16px;border:1px solid var(--border)}
-.card-premium{border-color:var(--border-active);background:linear-gradient(135deg,rgba(201,169,110,0.06) 0%,var(--bg-card) 100%)}
-/* Day card */
-.day-card{background:var(--bg-card);border-radius:var(--radius);padding:16px;margin-bottom:10px;border:1px solid var(--border)}
-.day-card h3{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--accent);font-family:var(--font-display)}
-.trip-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+
+/* --- BUTTON --- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:var(--radius-pill);font-family:var(--font-d);font-size:14px;font-weight:600;border:none;cursor:pointer;transition:all var(--dur-nav) var(--ease);-webkit-tap-highlight-color:transparent;text-decoration:none}
+.btn:active{transform:scale(0.96)}
+.btn-primary{background:var(--accent);color:var(--bg)}
+.btn-ghost{background:rgba(255,255,255,0.06);color:var(--fg);border:1px solid var(--border)}
+.btn-sm{padding:9px 18px;font-size:12px}
+.btn-block{width:100%}
+
+/* --- CARD --- */
+.card{background:var(--bg-card);border-radius:var(--radius);padding:18px;border:1px solid var(--border)}
+.card-premium{border-color:var(--border-active);background:linear-gradient(135deg,rgba(201,169,110,0.05) 0%,var(--bg-card) 100%)}
+
+/* --- GROUP TYPE --- */
+.gtype{position:relative;border-radius:var(--radius);overflow:hidden;height:200px;cursor:pointer}
+.gtype img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s var(--ease-out)}
+.gtype:active img{transform:scale(1.05)}
+.gtype-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.3) 50%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.gtype-ov h4{font-family:var(--font-d);font-size:16px;font-weight:800;color:#fff}
+.gtype-ov p{font-size:11px;color:var(--fg-secondary);margin-top:3px}
+
+/* --- TRIP ITEM --- */
+.trip-item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
 .trip-item:last-child{border-bottom:none}
-.trip-item-img{width:50px;height:50px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0}
+.trip-item-img{width:52px;height:52px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0}
 .trip-item-img img{width:100%;height:100%;object-fit:cover}
 .trip-item-info{flex:1;min-width:0}
-.trip-item-info h4{font-size:13px;font-weight:600;font-family:var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trip-item-info p{font-size:11px;color:var(--fg-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip-item-info h4{font-size:13px;font-weight:600;font-family:var(--font-d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trip-item-info p{font-size:11px;color:var(--fg-secondary)}
 .trip-rm{background:none;border:none;color:var(--fg-muted);cursor:pointer;padding:4px}
 .trip-rm svg{width:16px;height:16px}
-/* Modal */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100;display:none;align-items:flex-end;justify-content:center}
-.modal-overlay.open{display:flex}
-.modal-sheet{width:100%;max-width:480px;max-height:85vh;background:var(--bg-elevated);border-radius:20px 20px 0 0;overflow-y:auto;animation:slideUp 0.4s var(--ease)}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-/* Forms */
-input,select,textarea{font-family:var(--font-body);font-size:14px;color:var(--fg);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;width:100%;outline:none;transition:border-color 0.2s}
-input:focus,select:focus{border-color:var(--accent)}
-/* Expense */
+
+/* --- DAY CARD --- */
+.day-card{background:var(--bg-card);border-radius:var(--radius);padding:18px;margin-bottom:12px;border:1px solid var(--border)}
+.day-card h3{font-size:13px;font-weight:700;color:var(--accent);font-family:var(--font-d);margin-bottom:12px}
+
+/* --- EXPENSE --- */
 .exp-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
 .exp-row:last-child{border-bottom:none}
 .bal-pos{color:var(--success)}
 .bal-neg{color:var(--danger)}
-/* Empty state */
-.empty{text-align:center;padding:48px 20px}
-.empty svg{margin-bottom:16px;opacity:0.25}
-.empty h3{font-size:18px;font-family:var(--font-display);margin-bottom:8px}
-.empty p{font-size:14px;color:var(--fg-secondary);line-height:1.5}
-/* Group category card */
-.gcat{width:150px;height:190px;position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;flex-shrink:0}
-.gcat img{width:100%;height:100%;object-fit:cover}
-img{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%)}
-.gcat-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.3) 50%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
-.gcat-ov h4{font-family:var(--font-display);font-size:13px;font-weight:700;color:#fff}
-.gcat-ov p{font-size:10px;color:var(--fg-secondary);margin-top:2px}
-/* Group type card */
-.gtype{background:var(--bg-card);border:1px solid var(--border-active);border-radius:var(--radius);padding:20px 14px;text-align:center;cursor:pointer;transition:background 0.2s}
-.gtype:active{background:rgba(201,169,110,0.08)}
-.gtype svg{width:28px;height:28px;color:var(--accent);margin-bottom:8px}
-.gtype h4{font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:2px}
-.gtype p{font-size:10px;color:var(--fg-secondary)}
-/* Toast */
-.toast{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:200;background:var(--bg-card);color:var(--fg);padding:10px 20px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;font-family:var(--font-display);border:1px solid var(--border);pointer-events:none;opacity:0;transition:opacity 0.3s}
+
+/* --- MODAL BOTTOM SHEET --- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-sheet{width:100%;max-width:480px;max-height:88vh;background:var(--bg-elevated);border-radius:22px 22px 0 0;overflow-y:auto;animation:sheetUp 0.5s var(--ease-out)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:36px;height:4px;background:rgba(255,255,255,0.15);border-radius:4px;margin:10px auto 0}
+
+/* --- TOAST --- */
+.toast{position:fixed;top:52px;left:50%;transform:translateX(-50%);z-index:200;background:var(--bg-card);color:var(--fg);padding:10px 22px;border-radius:var(--radius-pill);font-size:13px;font-weight:600;font-family:var(--font-d);border:1px solid var(--border);pointer-events:none;opacity:0;transition:opacity 0.3s}
 .toast.show{opacity:1}
-/* Desktop */
+
+/* --- FORMS --- */
+input,select,textarea{font-size:14px;color:var(--fg);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 16px;width:100%;outline:none;transition:border-color 0.2s}
+input:focus,select:focus{border-color:var(--accent)}
+
+/* --- EMPTY STATE --- */
+.empty{text-align:center;padding:56px 24px}
+.empty svg{margin-bottom:18px;opacity:0.2}
+.empty h3{font-size:20px;font-family:var(--font-d);font-weight:700;margin-bottom:8px}
+.empty p{font-size:14px;color:var(--fg-secondary);line-height:1.5}
+
+/* --- STEP INDICATOR --- */
+.steps{display:flex;gap:6px;margin:20px 0}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--fg-muted);transition:all var(--dur-nav) var(--ease)}
+.step-dot.active{background:var(--accent);width:24px;border-radius:4px}
+
+/* --- RESPONSIVE --- */
 @media(min-width:768px){.app{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}.kin-word{transform:none!important;opacity:1!important}.sr,.blur-in,.img-reveal{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 
 <div class="app" id="app">
 <div class="screens" id="screens">
 
-<!-- TODAY -->
+<!-- ======== TODAY ======== -->
 <div class="screen active" id="s-today">
-<div style="position:relative;height:400px;margin:0 -16px;overflow:hidden">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,q_auto,f_auto/v1774300396/28_dwfybr.png" alt="Mallorca Mediterranean coastline at golden hour" style="width:100%;height:100%;object-fit:cover" loading="lazy">
-<div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(10,10,10,0.25) 45%,rgba(10,10,10,0.5) 100%)"></div>
-<div style="position:absolute;bottom:28px;left:20px;right:20px">
-<p class="label label-accent" style="margin-bottom:8px">Today in Mallorca</p>
-<h1 style="font-size:28px;font-weight:800;line-height:1.15;margin-bottom:10px">What can we<br>do today?</h1>
-<p style="font-size:14px;color:var(--fg-secondary);font-family:var(--font-body)">Wednesday, Dec 10 · Magaluf · 18 C</p>
+<!-- CINEMATIC HERO -->
+<div style="position:relative;height:520px;margin:0 -16px;overflow:hidden" id="heroWrap">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_900,q_auto,f_auto/v1774300396/28_dwfybr.png" alt="Mediterranean golden hour coastline in Mallorca" style="width:100%;height:100%;object-fit:cover;transform:scale(1.05)" id="heroImg" loading="eager">
+<div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(5,5,5,0.4) 35%,rgba(5,5,5,0.2) 60%,rgba(5,5,5,0.5) 100%)"></div>
+<div style="position:absolute;top:env(safe-area-inset-top,16px);left:20px;right:20px;padding-top:16px;display:flex;justify-content:space-between;align-items:center">
+<div>
+<p style="font-family:var(--font-d);font-size:11px;font-weight:300;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);opacity:0.9">Mallorca as Local</p>
 </div>
+<button class="btn-ghost btn-sm" onclick="go(5)" style="font-size:11px;padding:7px 14px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.08);border:1px solid var(--border);color:var(--fg);font-family:var(--font-d);font-weight:600;letter-spacing:0.02em;cursor:pointer">Concierge</button>
 </div>
-<div style="padding:0 4px">
-<div class="sec" style="padding-top:20px;padding-bottom:8px">
-<div class="hscroll">
-<button class="btn btn-secondary btn-sm" onclick="go(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v8M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 00-8 0"/></svg> This Morning</button>
-<button class="btn btn-secondary btn-sm" onclick="go(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg> This Afternoon</button>
-<button class="btn btn-secondary btn-sm" onclick="go(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg> Tonight</button>
-<button class="btn btn-secondary btn-sm" onclick="go(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> This Weekend</button>
-</div>
-</div>
-
-<div class="sec" style="padding-top:8px">
-<div class="sec-head"><h2>Featured Today</h2><a href="#" onclick="go(1);return false">See all</a></div>
-<div class="hscroll">
-<div class="pc" style="width:270px;height:190px" onclick="openV('sunsets-heatwave-boat')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_420,c_fill,q_auto,f_auto/v1774107981/6_iivrjt.png" alt="Sunsets Heatwave Boat party on Mediterranean waters" loading="lazy"><div class="pc-ov"><span class="badge badge-accent" style="margin-bottom:6px">On Request</span><h3>Sunsets Heatwave Boat</h3><p>Sunset boat parties on the Mediterranean</p></div></div>
-<div class="pc" style="width:270px;height:190px" onclick="openV('barbuda-beach')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_420,c_fill,q_auto,f_auto/v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png" alt="Barbuda Beach Mediterranean beachfront" loading="lazy"><div class="pc-ov"><span class="badge badge-accent" style="margin-bottom:6px">On Request</span><h3>Barbuda Beach</h3><p>Mediterranean beachfront dining and vibes</p></div></div>
-<div class="pc" style="width:270px;height:190px" onclick="openV('jet-ski-tour')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_420,c_fill,q_auto,f_auto/v1774107976/5_d0638s.png" alt="Jet Ski Tour riding Mediterranean waves" loading="lazy"><div class="pc-ov"><span class="badge badge-accent" style="margin-bottom:6px">On Request</span><h3>Jet Ski Tour</h3><p>Ride the Mediterranean waves</p></div></div>
-<div class="pc" style="width:270px;height:190px" onclick="openV('boat-rental')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_420,c_fill,q_auto,f_auto/v1774300395/8_gf0yft.png" alt="Private boat rental on Mallorca coast" loading="lazy"><div class="pc-ov"><span class="badge badge-accent" style="margin-bottom:6px">On Request</span><h3>Boat Rental</h3><p>Your own private boat adventure</p></div></div>
+<div style="position:absolute;bottom:36px;left:20px;right:20px">
+<p class="label label-accent blur-in" style="margin-bottom:12px" data-delay="200">Wednesday, Dec 10</p>
+<h1 style="font-size:40px;font-weight:200;line-height:1.05;letter-spacing:-0.04em">
+<span class="kin-line"><span class="kin-word" data-delay="0">What</span> <span class="kin-word" data-delay="80">can</span> <span class="kin-word" data-delay="160">we</span></span>
+<span class="kin-line"><span class="kin-word" data-delay="240" style="font-weight:800">discover</span> <span class="kin-word" data-delay="320" style="font-weight:800">today?</span></span>
+</h1>
+<p class="blur-in" style="font-size:14px;color:var(--fg-secondary);margin-top:12px;font-weight:400" data-delay="500">Magaluf &middot; 18&deg;C &middot; Golden hour at 17:42</p>
 </div>
 </div>
 
-<div class="sec" style="padding-top:0">
+<!-- TIME PILLS -->
+<div style="padding:20px 4px 0">
+<div class="hscroll">
+<button class="chip active" onclick="go(1)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>Now</button>
+<button class="chip" onclick="go(1)">This Afternoon</button>
+<button class="chip" onclick="go(1)">Tonight</button>
+<button class="chip" onclick="go(1)">This Weekend</button>
+</div>
+</div>
+
+<!-- FEATURED — REEL GALLERY -->
+<div class="sec sr" style="padding:28px 0 12px">
+<div class="sec-head" style="padding:0 4px"><h2>Featured</h2><a href="#" onclick="go(1);return false">See all</a></div>
+<div class="reel" style="padding-left:4px">
+<div class="reel-item" onclick="openV('sunsets-heatwave-boat')">
+<img class="reel-img img-reveal" src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_800,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Sunsets Heatwave Boat party on Mediterranean waters" loading="lazy">
+<div class="reel-ov"><span class="reel-badge">On Request</span><h3>Sunsets Heatwave Boat</h3><p>Sunset sessions on the Mediterranean</p></div>
+</div>
+<div class="reel-item" onclick="openV('barbuda-beach')">
+<img class="reel-img img-reveal" src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_800,c_fill,q_auto,f_auto/v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png" alt="Barbuda Beach Mediterranean beachfront dining" loading="lazy">
+<div class="reel-ov"><span class="reel-badge">On Request</span><h3>Barbuda Beach</h3><p>Beachfront dining and Mediterranean vibes</p></div>
+</div>
+<div class="reel-item" onclick="openV('jet-ski-tour')">
+<img class="reel-img img-reveal" src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_800,c_fill,q_auto,f_auto/v1774107976/5_d0638s.png" alt="Jet Ski Tour riding Mediterranean waves" loading="lazy">
+<div class="reel-ov"><span class="reel-badge">On Request</span><h3>Jet Ski Tour</h3><p>Ride the Mediterranean waves</p></div>
+</div>
+<div class="reel-item" onclick="openV('boat-rental')">
+<img class="reel-img img-reveal" src="https://res.cloudinary.com/dxhef6dju/image/upload/w_600,h_800,c_fill,q_auto,f_auto/v1774300395/8_gf0yft.png" alt="Private boat rental on Mallorca coast" loading="lazy">
+<div class="reel-ov"><span class="reel-badge">On Request</span><h3>Private Boat Rental</h3><p>Your own Mediterranean adventure</p></div>
+</div>
+</div>
+</div>
+
+<!-- TONIGHT — EDITORIAL -->
+<div class="sec sr" style="padding-top:4px;padding-left:4px;padding-right:4px">
 <div class="sec-head"><h2>Tonight</h2></div>
+<div class="ed-card" style="height:280px;margin-bottom:12px" onclick="openV('bcm-nightlife')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_560,c_fill,q_auto,f_auto/v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png" alt="BCM Nightlife legendary mega-club" loading="lazy" class="img-reveal">
+<div class="ed-card-ov">
+<span class="label label-accent">Tonight</span>
+<h3>BCM<br>Nightlife</h3>
+<p>Legendary mega-club experience</p>
+</div>
+</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="pc" style="aspect-ratio:3/4" onclick="openV('bcm-nightlife')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png" alt="BCM Nightlife legendary mega-club interior" loading="lazy"><div class="pc-ov"><h3>BCM Nightlife</h3><p>Legendary mega-club</p></div></div>
-<div class="pc" style="aspect-ratio:3/4" onclick="openV('social-club')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774107977/4_ykfzz0.png" alt="Social Club venue where locals meet" loading="lazy"><div class="pc-ov"><h3>Social Club</h3><p>Where locals meet</p></div></div>
+<div class="pc" style="aspect-ratio:3/4" onclick="openV('social-club')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774107977/4_ykfzz0.png" alt="Social Club venue" loading="lazy" class="img-reveal">
+<div class="pc-ov"><h3>Social Club</h3><p>Where locals meet</p></div>
 </div>
+<div class="pc" style="aspect-ratio:3/4" onclick="openV('shisha-lounge')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_530,c_fill,q_auto,f_auto/v1774107980/10_gojczo.png" alt="Shisha Lounge relaxed atmosphere" loading="lazy" class="img-reveal">
+<div class="pc-ov"><h3>Shisha Lounge</h3><p>Relaxed atmosphere</p></div>
 </div>
-
-<div class="sec" style="padding-top:0">
-<div class="card card-premium" style="display:flex;align-items:center;gap:14px;cursor:pointer" onclick="go(3)">
-<div style="width:48px;height:48px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 00-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M22 13l-1.34-.45a2.9 2.9 0 00-3.12 1.96c-.23.69-1.03.98-1.65.56l-.32-.21a1.78 1.78 0 00-2.05.08l-.25.19a1.78 1.78 0 01-2.44-.37L10 13.76"/></svg></div>
-<div style="flex:1;min-width:0"><h3 style="font-size:15px;font-weight:700;margin-bottom:2px">Planning a group trip?</h3><p style="font-size:12px;color:var(--fg-secondary)">Stag, hen, birthdays and more</p></div>
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
 </div>
 </div>
 
-<div class="sec" style="padding-top:0">
+<!-- GROUP CTA — EDITORIAL -->
+<div class="sec sr" style="padding:20px 4px">
+<div class="ed-card" style="height:240px" onclick="go(3)">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_480,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group experiences on Mediterranean boat" loading="lazy">
+<div class="ed-card-ov">
+<span class="label label-accent">Group Experiences</span>
+<h3 style="font-size:28px;font-weight:200;letter-spacing:-0.03em">Plan your<br><span style="font-weight:800">perfect weekend</span></h3>
+<p>Stag, hen, birthdays and private groups</p>
+</div>
+</div>
+</div>
+
+<!-- DISCOVER -->
+<div class="sec sr" style="padding-top:0;padding-left:4px;padding-right:4px">
 <div class="sec-head"><h2>Discover</h2></div>
-<div class="pc" style="height:220px;margin-bottom:10px" onclick="openV('panama-jack')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_440,c_fill,q_auto,f_auto/v1774372179/1-scaled.jpg_ag1v3h.webp" alt="Panama Jack tropical dining setting" loading="lazy"><div class="pc-ov"><h3>Panama Jack</h3><p>Tropical flavors in a relaxed setting</p></div></div>
+<div class="pc" style="height:220px;margin-bottom:12px" onclick="openV('panama-jack')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_440,c_fill,q_auto,f_auto/v1774372179/1-scaled.jpg_ag1v3h.webp" alt="Panama Jack tropical dining" loading="lazy" class="img-reveal">
+<div class="pc-ov"><h3>Panama Jack</h3><p>Tropical flavors, relaxed setting</p></div>
+</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="pc" style="aspect-ratio:1" onclick="openV('massimo-pizza')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107978/9_l7ileb.png" alt="Massimo Pizza authentic Italian" loading="lazy"><div class="pc-ov"><h3 style="font-size:14px">Massimo Pizza</h3></div></div>
-<div class="pc" style="aspect-ratio:1" onclick="openV('shisha-lounge')"><img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107980/10_gojczo.png" alt="Shisha Lounge relaxed atmosphere" loading="lazy"><div class="pc-ov"><h3 style="font-size:14px">Shisha Lounge</h3></div></div>
+<div class="pc" style="aspect-ratio:1" onclick="openV('massimo-pizza')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107978/9_l7ileb.png" alt="Massimo Pizza authentic Italian" loading="lazy" class="img-reveal">
+<div class="pc-ov"><h3 style="font-size:14px">Massimo Pizza</h3></div>
+</div>
+<div class="pc" style="aspect-ratio:1" onclick="openV('la-paloma')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png" alt="La Paloma Mediterranean terrace" loading="lazy" class="img-reveal">
+<div class="pc-ov"><h3 style="font-size:14px">La Paloma</h3></div>
 </div>
 </div>
-<div style="height:20px"></div>
 </div>
+<div style="height:24px"></div>
 </div>
 
-<!-- EXPLORE -->
+<!-- ======== EXPLORE ======== -->
 <div class="screen" id="s-explore">
-<div style="padding:16px 4px 0">
-<h1 style="font-size:26px;font-weight:800;margin-bottom:16px">Explore</h1>
+<div style="padding:20px 4px 0">
+<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:20px"><span style="font-weight:800">Explore</span> Mallorca</h1>
 <div class="chips" id="filterChips"></div>
 </div>
-<div style="padding:14px 4px 20px">
+<div style="padding:16px 4px 24px">
 <div id="venueGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
 </div>
 </div>
 
-<!-- MY TRIP -->
+<!-- ======== MY TRIP ======== -->
 <div class="screen" id="s-trip">
-<div style="padding:16px 4px 0;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-<div><h1 style="font-size:26px;font-weight:800">My Trip</h1><p style="font-size:13px;color:var(--fg-secondary);margin-top:4px" id="tripCount">0 activities</p></div>
-<button class="btn btn-secondary btn-sm" onclick="shareTrip()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> Share</button>
-</div>
-<div id="tripContent" style="padding:0 4px"></div>
-<div style="height:100px"></div>
-</div>
-
-<!-- GROUPS -->
-<div class="screen" id="s-groups">
-<div style="position:relative;height:340px;margin:0 -16px;overflow:hidden">
-<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_800,h_680,c_fill,q_auto,f_auto/v1774107981/6_iivrjt.png" alt="Sunset boat party group experience in Mallorca" loading="lazy" style="width:100%;height:100%;object-fit:cover">
-<div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 0%,rgba(10,10,10,0.35) 50%,rgba(10,10,10,0.6) 100%)"></div>
-<div style="position:absolute;bottom:28px;left:20px;right:20px">
-<p class="label label-accent" style="margin-bottom:8px">Group Experiences</p>
-<h1 style="font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px">Plan your<br>perfect group trip</h1>
-<p style="font-size:14px;color:var(--fg-secondary)">Stag, hen, birthdays and group holidays in Mallorca</p>
-</div>
-</div>
-<div style="padding:0 4px">
-
-<div class="sec" style="padding-top:20px;padding-bottom:12px">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-<div class="gtype" onclick="filterGroup('stag')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 16h14v4H5z"/></svg><h4>Stag Parties</h4><p>Epic send-offs</p></div>
-<div class="gtype" onclick="filterGroup('hen')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 008.5 14.063l-6.135-1.582a.5.5 0 010-.962L8.5 9.936A2 2 0 009.937 8.5l1.582-6.135a.5.5 0 01.962 0L14.063 8.5A2 2 0 0015.5 9.937l6.135 1.582a.5.5 0 010 .962L15.5 14.063a2 2 0 00-1.437 1.437l-1.582 6.135a.5.5 0 01-.962 0z"/><path d="M20 3v4M22 5h-4"/></svg><h4>Hen Parties</h4><p>Celebrate in style</p></div>
-<div class="gtype" onclick="filterGroup('group')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><h4>Group Experiences</h4><p>6 to 50+ guests</p></div>
-<div class="gtype" onclick="filterGroup('celebration')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 00-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M22 13l-1.34-.45a2.9 2.9 0 00-3.12 1.96c-.23.69-1.03.98-1.65.56l-.32-.21a1.78 1.78 0 00-2.05.08l-.25.19a1.78 1.78 0 01-2.44-.37L10 13.76"/></svg><h4>Celebrations</h4><p>Birthdays and special occasions</p></div>
-</div>
-</div>
-
-<div class="sec" style="padding-top:0">
-<div class="sec-head"><h2>Activities</h2></div>
-<div class="hscroll" id="groupActivities"></div>
-</div>
-
-<div class="sec" style="padding-top:0">
-<div class="card card-premium">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-<h3 style="font-size:17px;font-weight:800">Build Your Weekend</h3>
-</div>
-<p style="font-size:13px;color:var(--fg-secondary);line-height:1.6;margin-bottom:16px">Select activities, organize them day by day, share with your group and send one consolidated request via WhatsApp.</p>
+<div style="padding:20px 4px 0;display:flex;align-items:center;justify-content:space-between">
+<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em"><span style="font-weight:800">My</span> Trip</h1>
 <div style="display:flex;gap:8px">
-<button class="btn btn-primary" style="flex:1" onclick="go(1)">Start Planning</button>
-<button class="btn btn-secondary" onclick="go(4)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></button>
+<button class="btn btn-ghost btn-sm" onclick="shareTrip()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> Share</button>
+<button class="btn btn-ghost btn-sm" onclick="clearTrip()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
 </div>
+</div>
+<div id="tripContent" style="padding:16px 4px 24px"></div>
+</div>
+
+<!-- ======== GROUPS ======== -->
+<div class="screen" id="s-groups">
+<div style="padding:20px 4px 0">
+<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Group</span> Experiences</h1>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px">Stag, hen, birthdays and private celebrations in Mallorca</p>
+</div>
+<div style="padding:0 4px">
+
+<!-- Group types -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px">
+<div class="gtype sr" onclick="toast('Stag parties coming soon')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107976/5_d0638s.png" alt="Stag parties in Mallorca" loading="lazy">
+<div class="gtype-ov"><h4>Stag Parties</h4><p>Legendary weekends</p></div>
+</div>
+<div class="gtype sr" data-delay="80" onclick="toast('Hen parties coming soon')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png" alt="Hen parties in Mallorca" loading="lazy">
+<div class="gtype-ov"><h4>Hen Parties</h4><p>Unforgettable celebrations</p></div>
+</div>
+<div class="gtype sr" data-delay="160" onclick="toast('Group experiences coming soon')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774107981/6_iivRjt.png" alt="Group experiences" loading="lazy">
+<div class="gtype-ov"><h4>Group Trips</h4><p>6, 8, 16, 20+ guests</p></div>
+</div>
+<div class="gtype sr" data-delay="240" onclick="toast('Private celebrations coming soon')">
+<img src="https://res.cloudinary.com/dxhef6dju/image/upload/w_400,h_400,c_fill,q_auto,f_auto/v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png" alt="Private celebrations" loading="lazy">
+<div class="gtype-ov"><h4>Celebrations</h4><p>Birthdays and private events</p></div>
 </div>
 </div>
 
-<div class="sec" style="padding-top:0">
-<div class="card">
-<h3 style="font-size:17px;font-weight:800;margin-bottom:16px">How Group Booking Works</h3>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">1</span></div><div><p style="font-size:14px;font-weight:600">Choose your activities</p><p style="font-size:12px;color:var(--fg-secondary)">Browse experiences suited to your group</p></div></div>
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">2</span></div><div><p style="font-size:14px;font-weight:600">Build your weekend</p><p style="font-size:12px;color:var(--fg-secondary)">Organize activities by day for your group</p></div></div>
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">3</span></div><div><p style="font-size:14px;font-weight:600">Share with your group</p><p style="font-size:12px;color:var(--fg-secondary)">Send the itinerary to friends for input</p></div></div>
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">4</span></div><div><p style="font-size:14px;font-weight:600">Send one request</p><p style="font-size:12px;color:var(--fg-secondary)">Our concierge handles all arrangements</p></div></div>
+<!-- Activities -->
+<div class="sec-head"><h2>Activities</h2></div>
+<div class="hscroll" id="groupActs" style="margin-bottom:28px"></div>
+
+<!-- Build Your Weekend -->
+<div class="card card-premium sr" style="text-align:center;padding:28px 20px;margin-bottom:28px">
+<h3 style="font-size:22px;font-weight:200;margin-bottom:6px;letter-spacing:-0.02em">Build Your <span style="font-weight:800">Weekend</span></h3>
+<p style="font-size:13px;color:var(--fg-secondary);margin-bottom:18px;line-height:1.5">Select activities, organize days, share with your group and request via WhatsApp</p>
+<button class="btn btn-primary" onclick="go(2);toast('Start by adding venues to My Trip')">Start Planning</button>
 </div>
+
+<!-- How It Works -->
+<div class="sr">
+<p class="label" style="margin-bottom:16px">How Group Booking Works</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">1</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Discover</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Browse activities</p></div>
+<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">2</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Select</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Build your plan</p></div>
+<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">3</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Share</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">Send to friends</p></div>
+<div class="card" style="text-align:center;padding:20px 12px"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:var(--font-d);font-size:14px;font-weight:700;color:var(--accent)">4</div><p style="font-size:12px;font-weight:600;font-family:var(--font-d)">Request</p><p style="font-size:10px;color:var(--fg-secondary);margin-top:4px">WhatsApp quote</p></div>
 </div>
 </div>
 
-<div class="sec" style="padding-top:0">
-<a href="https://wa.me/34644075065?text=Hi!%20I'm%20organizing%20a%20group%20trip%20to%20Mallorca%20and%20would%20like%20to%20discuss%20available%20activities%20and%20get%20a%20group%20quote.%20Thank%20you!" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="text-decoration:none">
-<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-Get a Group Quote
-</a>
 </div>
-<div style="height:20px"></div>
-</div>
+<div style="height:24px"></div>
 </div>
 
-<!-- FRIENDS -->
+<!-- ======== FRIENDS ======== -->
 <div class="screen" id="s-friends">
-<div style="padding:16px 4px 0;margin-bottom:20px">
-<h1 style="font-size:26px;font-weight:800;margin-bottom:4px">With Friends</h1>
-<p style="font-size:14px;color:var(--fg-secondary)">Plan together, split costs easily</p>
+<div style="padding:20px 4px 0">
+<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Friends</span> &amp; Expenses</h1>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:20px">Track shared expenses and split the bill</p>
 </div>
-<div style="padding:0 4px">
-<div class="card" style="margin-bottom:20px">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
-<h3 style="font-size:15px;font-weight:700">Share Your Trip</h3>
+<div style="padding:0 4px 24px">
+<div class="card sr" style="margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:15px;font-weight:700">Members</h3><button class="btn btn-ghost btn-sm" onclick="addMember()">Add</button></div>
+<div id="memberList"></div>
 </div>
-<p style="font-size:13px;color:var(--fg-secondary);line-height:1.5;margin-bottom:14px">Share your itinerary with friends so they can see what you have planned and copy activities to their own trip.</p>
-<button class="btn btn-primary btn-sm btn-block" onclick="shareTrip()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> Share Trip Link</button>
+<div class="card sr" data-delay="100" style="margin-bottom:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:15px;font-weight:700">Add Expense</h3></div>
+<input type="text" placeholder="Description" id="expDesc" style="margin-bottom:10px">
+<div style="display:flex;gap:10px;margin-bottom:10px">
+<input type="number" placeholder="Amount" id="expAmt" style="flex:1" inputmode="decimal" step="0.01" min="0">
+<select id="expPayer" style="flex:1"></select>
 </div>
-
-<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-<h2 style="font-size:20px;font-weight:800">Expenses</h2>
-<button class="btn btn-secondary btn-sm" onclick="showAddExpense()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add</button>
+<button class="btn btn-primary btn-block" onclick="addExpense()">Add Expense</button>
 </div>
-
-<div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap" id="memberChips"></div>
-<div id="expensesList"></div>
-<div id="balancesSection" style="display:none">
-<h3 style="font-size:16px;font-weight:800;margin:20px 0 12px;font-family:var(--font-display)">Balances</h3>
-<div id="balancesList"></div>
+<div class="card sr" data-delay="200">
+<h3 style="font-size:15px;font-weight:700;margin-bottom:14px">Balances</h3>
+<div id="balances"></div>
 </div>
 </div>
-<div style="height:100px"></div>
 </div>
 
-<!-- CONCIERGE -->
+<!-- ======== CONCIERGE ======== -->
 <div class="screen" id="s-concierge">
-<div style="padding:16px 4px 0;margin-bottom:20px">
-<h1 style="font-size:26px;font-weight:800;margin-bottom:4px">Concierge</h1>
-<p style="font-size:14px;color:var(--fg-secondary)">Request your selected experiences via WhatsApp</p>
+<div style="padding:20px 4px 0">
+<h1 style="font-size:32px;font-weight:200;letter-spacing:-0.04em;margin-bottom:6px"><span style="font-weight:800">Concierge</span></h1>
+<p style="font-size:14px;color:var(--fg-secondary);margin-bottom:24px">Your personal Mallorca guide via WhatsApp</p>
 </div>
-<div id="conciergeContent" style="padding:0 4px"></div>
-<div style="padding:0 4px">
-<div class="card" style="margin-top:16px">
-<p class="label" style="margin-bottom:12px">How it works</p>
-<div style="display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">1</span></div><div><p style="font-size:14px;font-weight:600">Add activities to your trip</p><p style="font-size:12px;color:var(--fg-secondary)">Browse and select what interests you</p></div></div>
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">2</span></div><div><p style="font-size:14px;font-weight:600">Send your request</p><p style="font-size:12px;color:var(--fg-secondary)">Tap the button to open WhatsApp</p></div></div>
-<div style="display:flex;gap:12px;align-items:flex-start"><div style="width:28px;height:28px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--accent)">3</span></div><div><p style="font-size:14px;font-weight:600">We arrange everything</p><p style="font-size:12px;color:var(--fg-secondary)">Our team confirms availability and details</p></div></div>
+<div style="padding:0 4px 24px">
+<div class="card card-premium sr" style="text-align:center;padding:32px 20px;margin-bottom:20px">
+<div style="width:56px;height:56px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 16px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
+<h3 style="font-size:20px;font-weight:700;margin-bottom:8px">Ask Anything</h3>
+<p style="font-size:14px;color:var(--fg-secondary);line-height:1.5;margin-bottom:20px">Restaurant bookings, activity requests, local tips and group planning</p>
+<div id="conciergeBtn"></div>
+<p style="font-size:11px;color:var(--fg-muted);margin-top:12px">WhatsApp messaging. This is not a confirmed booking. Availability and pricing confirmed upon response.</p>
+</div>
+<div class="sr" data-delay="100">
+<p class="label" style="margin-bottom:12px">Quick Requests</p>
+<div style="display:flex;flex-direction:column;gap:8px" id="quickReqs"></div>
 </div>
 </div>
-<p style="font-size:11px;color:var(--fg-muted);text-align:center;margin-top:16px;line-height:1.5">A request sent via WhatsApp does not constitute a confirmed booking. Our team will respond with availability and details.</p>
-</div>
-<div style="height:100px"></div>
-</div>
-
 </div>
 
-<!-- Bottom Nav -->
+</div><!-- /screens -->
+
+<!-- BOTTOM NAV -->
 <nav class="bnav" id="bnav">
-<button class="bnav-item active" onclick="go(0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg><span>Today</span></button>
-<button class="bnav-item" onclick="go(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span></button>
-<button class="bnav-item" onclick="go(2)" style="position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>My Trip</span><span class="bnav-badge" id="tripBadge"></span></button>
-<button class="bnav-item" onclick="go(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.8 11.3L2 22l10.7-3.79M4 3h.01M22 8h.01M15 2h.01M22 20h.01M22 2l-2.24.75a2.9 2.9 0 00-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"/><path d="M22 13l-1.34-.45a2.9 2.9 0 00-3.12 1.96c-.23.69-1.03.98-1.65.56l-.32-.21a1.78 1.78 0 00-2.05.08l-.25.19a1.78 1.78 0 01-2.44-.37L10 13.76"/></svg><span>Groups</span></button>
-<button class="bnav-item" onclick="go(4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span>Friends</span></button>
-<button class="bnav-item" onclick="go(5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>Concierge</span></button>
+<button class="bnav-item active" onclick="go(0)" data-screen="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg><span>Today</span></button>
+<button class="bnav-item" onclick="go(1)" data-screen="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>Explore</span></button>
+<button class="bnav-item" onclick="go(2)" data-screen="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg><span>My Trip</span></button>
+<button class="bnav-item" onclick="go(3)" data-screen="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg><span>Groups</span></button>
+<button class="bnav-item" onclick="go(4)" data-screen="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span>Friends</span></button>
 </nav>
 
-<!-- Venue Modal -->
+<!-- VENUE MODAL -->
 <div class="modal-overlay" id="venueModal" onclick="if(event.target===this)closeV()">
-<div class="modal-sheet" id="venueSheet"></div>
-</div>
-
-<!-- Expense Modal -->
-<div class="modal-overlay" id="expModal" onclick="if(event.target===this)closeExp()">
-<div class="modal-sheet" style="padding:20px">
-<div style="width:36px;height:4px;background:var(--fg-muted);border-radius:2px;margin:0 auto 16px"></div>
-<h2 style="font-size:20px;font-weight:800;font-family:var(--font-display);margin-bottom:20px">Add Expense</h2>
-<form id="expForm" onsubmit="submitExp(event)" style="display:flex;flex-direction:column;gap:12px">
-<input type="text" id="expDesc" placeholder="What was it for?" required>
-<input type="number" id="expAmt" placeholder="Amount (EUR)" step="0.01" min="0.01" required>
-<select id="expPaidBy" required><option value="">Who paid?</option></select>
-<div><p style="font-size:13px;color:var(--fg-secondary);margin-bottom:8px">Split between:</p><div id="expParts" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
-<button type="submit" class="btn btn-primary btn-block" style="margin-top:4px">Add Expense</button>
-</form>
-</div>
-</div>
-
-<!-- Member Modal -->
-<div class="modal-overlay" id="memModal" onclick="if(event.target===this)closeMem()">
-<div class="modal-sheet" style="padding:20px">
-<div style="width:36px;height:4px;background:var(--fg-muted);border-radius:2px;margin:0 auto 16px"></div>
-<h2 style="font-size:20px;font-weight:800;font-family:var(--font-display);margin-bottom:20px">Add Person</h2>
-<input type="text" id="memName" placeholder="Name" style="margin-bottom:12px">
-<button class="btn btn-primary btn-block" onclick="submitMem()">Add</button>
+<div class="modal-sheet" id="venueSheet">
+<div class="modal-handle"></div>
+<div id="venueDetail" style="padding:0 20px 32px"></div>
 </div>
 </div>
 
@@ -386,217 +471,248 @@ Get a Group Quote
 </div>
 
 <script>
-var CL='https://res.cloudinary.com/dxhef6dju/image/upload';
-var IMG_ERR=function(e){e.target.style.objectFit='contain';e.target.style.padding='16px';e.target.style.opacity='0.4'};document.addEventListener('error',function(e){if(e.target.tagName==='IMG')IMG_ERR(e)},true);
-var WA='34644075065';
-var V=[
-{s:'jet-ski-tour',c:'experiences',n:'Jet Ski Tour',t:'Ride the Mediterranean waves',d:'Experience the thrill of jet skiing along Mallorca\'s stunning coastline. Multiple routes from beginner-friendly to advanced adventures.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774107976/5_d0638s.png',f:1,g:1,gt:['stag','hen','group'],mn:2,mx:20},
-{s:'boat-rental',c:'experiences',n:'Boat Rental',t:'Your own private boat adventure',d:'Rent a boat and explore Mallorca\'s hidden coves, crystal-clear waters, and dramatic coastline at your own pace.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774300395/8_gf0yft.png',f:1,g:1,gt:['stag','hen','group','celebration'],mn:2,mx:12},
-{s:'barbuda-beach',c:'beach-clubs',n:'Barbuda Beach',t:'Mediterranean beachfront dining and vibes',d:'A stunning beachfront venue offering Mediterranean cuisine with panoramic sea views. Perfect for sunset cocktails and long lunches.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png',f:1,g:1,gt:['hen','group','celebration'],mn:6,mx:30},
-{s:'beach-club-folies',c:'beach-clubs',n:'Beach Club Folies',t:'Premium beach club experience',d:'An exclusive beach club offering premium service, curated music, and an unbeatable beachfront atmosphere.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774300401/15_rvbkq8.png',g:1,gt:['hen','group'],mn:4,mx:20},
-{s:'bcm-nightlife',c:'nightlife',n:'BCM Nightlife',t:'Mallorca\'s legendary mega-club',d:'One of Europe\'s largest nightclubs, BCM has been the heart of Magaluf nightlife for decades with world-class DJs.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png',f:1,g:1,gt:['stag','hen','group'],mn:2,mx:50},
-{s:'social-club',c:'nightlife',n:'Social Club',t:'Where locals meet and the night begins',d:'A vibrant social hub with great cocktails, live events, and a welcoming atmosphere.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774107977/4_ykfzz0.png',g:1,gt:['stag','hen','group'],mn:2,mx:30},
-{s:'panama-jack',c:'food-drinks',n:'Panama Jack',t:'Tropical flavors in a relaxed setting',d:'A laid-back venue serving tropical-inspired cuisine and creative cocktails.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774372179/1-scaled.jpg_ag1v3h.webp'},
-{s:'red-lion',c:'food-drinks',n:'Red Lion',t:'Classic pub atmosphere with a Mallorca twist',d:'A well-loved local meeting point combining classic pub comfort with live sports and great food.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774372174/IMG_5686_i8hxqh.jpg'},
-{s:'gringos-bingos',c:'nightlife',n:'Gringos Bingos',t:'The wildest night out in Magaluf',d:'An iconic entertainment experience with live shows, games, and an electric party atmosphere.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774372793/e1_wytmwc.webp',g:1,gt:['stag','hen','group'],mn:4,mx:40},
-{s:'massimo-pizza',c:'food-drinks',n:'Massimo Pizza',t:'Authentic Italian pizza in Mallorca',d:'Hand-crafted Italian pizza made with traditional recipes and the freshest ingredients.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774107978/9_l7ileb.png'},
-{s:'sunsets-heatwave-boat',c:'experiences',n:'Sunsets Heatwave Boat',t:'Sunset boat parties on the Mediterranean',d:'The ultimate sunset experience — cruise along Mallorca\'s coastline with music, drinks, and unforgettable views.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774107981/6_iivrjt.png',f:1,g:1,gt:['stag','hen','group','celebration'],mn:2,mx:30},
-{s:'tabana',c:'nightlife',n:'Tabana',t:'Upscale nightlife in the heart of Magaluf',d:'A premium nightlife venue offering a sophisticated atmosphere, top DJs, and an exclusive experience.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774300400/13_ztcm3p.png',g:1,gt:['stag','hen','group'],mn:4,mx:30},
-{s:'shisha-lounge',c:'food-drinks',n:'Shisha Lounge',t:'Relax with premium shisha and cocktails',d:'A relaxed, atmospheric lounge offering premium shisha, creative cocktails, and a chill Mediterranean vibe.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774107980/10_gojczo.png'},
-{s:'mcp-club-pass',c:'nightlife',n:'MCP Club Pass',t:'Your all-access pass to Magaluf nightlife',d:'An all-inclusive nightlife pass providing access to multiple venues and exclusive deals.',l:'Magaluf',a:'Southwest Mallorca',i:'v1774365725/IMG_5725_hssktr.jpg',g:1,gt:['stag','hen','group'],mn:2,mx:50}
+// --- DATA ---
+var CLD='https://res.cloudinary.com/dxhef6dju/image/upload';
+var VENUES=[
+{id:'sunsets-heatwave-boat',name:'Sunsets Heatwave Boat',cat:'experiences',desc:'Sunset boat parties on the Mediterranean',img:'v1774107981/6_iivRjt.png',loc:'Magaluf Port'},
+{id:'barbuda-beach',name:'Barbuda Beach',cat:'beach-clubs',desc:'Mediterranean beachfront dining and vibes',img:'v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png',loc:'Magaluf'},
+{id:'jet-ski-tour',name:'Jet Ski Tour',cat:'experiences',desc:'Ride the Mediterranean waves',img:'v1774107976/5_d0638s.png',loc:'Various locations'},
+{id:'boat-rental',name:'Private Boat Rental',cat:'experiences',desc:'Your own Mediterranean adventure',img:'v1774300395/8_gf0yft.png',loc:'Magaluf Port'},
+{id:'bcm-nightlife',name:'BCM Nightlife',cat:'nightlife',desc:'Legendary mega-club experience',img:'v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png',loc:'Magaluf Strip'},
+{id:'social-club',name:'Social Club',cat:'nightlife',desc:'Where locals meet and vibes begin',img:'v1774107977/4_ykfzz0.png',loc:'Magaluf'},
+{id:'panama-jack',name:'Panama Jack',cat:'food-drinks',desc:'Tropical flavors in a relaxed setting',img:'v1774372179/1-scaled.jpg_ag1v3h.webp',loc:'Palmanova'},
+{id:'massimo-pizza',name:'Massimo Pizza',cat:'food-drinks',desc:'Authentic Italian wood-fired pizza',img:'v1774107978/9_l7ileb.png',loc:'Magaluf'},
+{id:'shisha-lounge',name:'Shisha Lounge',cat:'experiences',desc:'Relaxed shisha and cocktail atmosphere',img:'v1774107980/10_gojczo.png',loc:'Magaluf'},
+{id:'la-paloma',name:'La Paloma',cat:'food-drinks',desc:'Mediterranean terrace dining',img:'v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png',loc:'Palmanova'},
+{id:'pirates-adventure',name:'Pirates Adventure',cat:'experiences',desc:'Swashbuckling dinner show spectacular',img:'v1774107979/3_wbnvtf.png',loc:'Magaluf'},
+{id:'nikki-beach',name:'Nikki Beach',cat:'beach-clubs',desc:'World-famous beach club experience',img:'v1774300396/28_dwfybr.png',loc:'Magaluf'},
+{id:'el-toro-port',name:'El Toro Port',cat:'explore',desc:'Charming fishing port and marina',img:'v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png',loc:'El Toro'},
+{id:'kathmandu-park',name:'Kathmandu Park',cat:'experiences',desc:'Theme park thrills for all ages',img:'v1774107979/3_wbnvtf.png',loc:'Magaluf'}
 ];
-var CATS=[{k:'all',l:'All'},{k:'experiences',l:'Experiences'},{k:'beach-clubs',l:'Beach Clubs'},{k:'nightlife',l:'Nightlife'},{k:'food-drinks',l:'Food & Drinks'}];
-var GCATS=[
-{n:'Cocktail Masterclasses',i:'v1774107980/10_gojczo.png',d:'Learn to craft signature cocktails',gt:['hen','group','celebration']},
-{n:'Brunch Experiences',i:'v1774372179/1-scaled.jpg_ag1v3h.webp',d:'Long lazy brunches with views',gt:['hen','group','celebration']},
-{n:'BBQ Experiences',i:'v1774372174/IMG_5686_i8hxqh.jpg',d:'Outdoor grills and good vibes',gt:['stag','group','celebration']},
-{n:'Private Boat Rental',i:'v1774300395/8_gf0yft.png',d:'Your own boat, your own pace',gt:['stag','hen','group','celebration']},
-{n:'Boat Parties',i:'v1774107981/6_iivrjt.png',d:'Music, sun and open water',gt:['stag','hen','group']},
-{n:'Jet Ski Adventures',i:'v1774107976/5_d0638s.png',d:'High-speed Mediterranean rides',gt:['stag','group']},
-{n:'Beach Clubs',i:'v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png',d:'Premium beachfront experiences',gt:['hen','group','celebration']},
-{n:'Nightlife',i:'v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png',d:'Mallorca\'s legendary clubs',gt:['stag','hen','group']},
-{n:'VIP Experiences',i:'v1774300400/13_ztcm3p.png',d:'Exclusive access and premium service',gt:['stag','hen','celebration']},
-{n:'Group Entertainment',i:'v1774372793/e1_wytmwc.webp',d:'Shows, games and unforgettable nights',gt:['stag','hen','group']}
+var CATS=[
+{id:'all',label:'All'},{id:'food-drinks',label:'Food & Drinks'},{id:'beach-clubs',label:'Beach Clubs'},
+{id:'nightlife',label:'Nightlife'},{id:'experiences',label:'Experiences'},{id:'explore',label:'Explore'}
 ];
+var GRPACTS=[
+{name:'Cocktail Masterclass',img:'v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png',desc:'Learn to mix like a pro'},
+{name:'Bottomless Brunch',img:'v1774372179/1-scaled.jpg_ag1v3h.webp',desc:'All-you-can-eat and drink'},
+{name:'BBQ Experience',img:'v1774302303/Screenshot_2026-03-23_at_22.44.34_a65qny.png',desc:'Private beachside grill'},
+{name:'Boat Party',img:'v1774107981/6_iivRjt.png',desc:'Mediterranean boat sessions'},
+{name:'Private Boat',img:'v1774300395/8_gf0yft.png',desc:'Charter your own vessel'},
+{name:'Jet Ski',img:'v1774107976/5_d0638s.png',desc:'High-speed wave riding'},
+{name:'Beach Club',img:'v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png',desc:'VIP poolside experience'},
+{name:'Nightlife',img:'v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png',desc:'Clubs and bars crawl'},
+{name:'VIP Experience',img:'v1774107977/4_ykfzz0.png',desc:'Exclusive tables and service'},
+{name:'Entertainment',img:'v1774107979/3_wbnvtf.png',desc:'Shows, parks and fun'}
+];
+var QUICK_REQS=['Restaurant reservation','Activity booking','Group package','Airport transfer','VIP table','Custom request'];
 
-var trip=[],expenses=[],members=['You'],curFilter='all',curGroupFilter='all';
-function ld(k,fb){try{var v=localStorage.getItem(k);return v?JSON.parse(v):fb}catch(e){return fb}}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-trip=ld('mal-v2-trip',[]);expenses=ld('mal-v2-exp',[]);members=ld('mal-v2-mem',['You']);
+// --- STATE ---
+var curScreen=0,curFilter='all',trip=[],members=['You'],expenses=[];
+try{trip=JSON.parse(localStorage.getItem('mal-v3-trip'))||[]}catch(e){}
+try{var sd=JSON.parse(localStorage.getItem('mal-v3-exp'));if(sd){members=sd.m||['You'];expenses=sd.e||[]}}catch(e){}
 
-function img(id,w,h){return CL+'/'+(h?'w_'+w+',h_'+h+',c_fill,q_auto,f_auto':'w_'+w+',q_auto,f_auto')+'/'+id}
-function findV(s){return V.find(function(v){return v.s===s})}
-function catLabel(k){var c=CATS.find(function(x){return x.k===k});return c?c.l:k}
-
-// Navigation
-var SCREENS=['s-today','s-explore','s-trip','s-groups','s-friends','s-concierge'];
-function go(idx){
-  SCREENS.forEach(function(id,i){document.getElementById(id).classList.toggle('active',i===idx)});
-  var btns=document.querySelectorAll('.bnav-item');
-  btns.forEach(function(b,i){b.classList.toggle('active',i===idx)});
-  document.getElementById('screens').scrollTop=0;
-  if(idx===1)renderExplore();
-  if(idx===2)renderTrip();
-  if(idx===3)renderGroupActs();
-  if(idx===4)renderFriends();
-  if(idx===5)renderConcierge();
+// --- NAVIGATION ---
+function go(i){
+  curScreen=i;
+  var screens=document.querySelectorAll('.screen');
+  var navs=document.querySelectorAll('.bnav-item');
+  for(var s=0;s<screens.length;s++){screens[s].classList.toggle('active',s===i);if(s===i)screens[s].scrollTop=0}
+  for(var n=0;n<navs.length;n++)navs[n].classList.toggle('active',n===i);
+  if(i===1)renderExplore();
+  if(i===2)renderTrip();
+  if(i===4)renderExpenses();
+  if(i===5)renderConcierge();
+  initScrollReveal();
 }
 
-// Explore
+// --- SCROLL REVEAL ---
+function initScrollReveal(){
+  var els=document.querySelectorAll('.sr:not(.visible),.img-reveal:not(.visible),.blur-in:not(.visible)');
+  if(!('IntersectionObserver' in window)){for(var i=0;i<els.length;i++)els[i].classList.add('visible');return}
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        var d=parseInt(e.target.getAttribute('data-delay'))||0;
+        setTimeout(function(){e.target.classList.add('visible')},d);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:0.15,rootMargin:'0px 0px -40px 0px'});
+  for(var i=0;i<els.length;i++)obs.observe(els[i]);
+}
+
+// --- KINETIC TYPOGRAPHY ---
+function initKineticText(){
+  var words=document.querySelectorAll('.kin-word');
+  for(var i=0;i<words.length;i++){
+    (function(w){
+      var d=parseInt(w.getAttribute('data-delay'))||0;
+      setTimeout(function(){w.classList.add('visible')},400+d);
+    })(words[i]);
+  }
+}
+
+// --- HERO PARALLAX ---
+function initHeroParallax(){
+  var sc=document.getElementById('screens');
+  var img=document.getElementById('heroImg');
+  if(!sc||!img)return;
+  sc.addEventListener('scroll',function(){
+    if(curScreen!==0)return;
+    var y=sc.scrollTop;
+    if(y<600)img.style.transform='scale('+(1.05+y*0.0002)+') translateY('+y*0.15+'px)';
+  },{passive:true});
+}
+
+// --- EXPLORE ---
 function renderExplore(){
-  var el=document.getElementById('filterChips');
-  el.innerHTML=CATS.map(function(c){return '<button class="chip'+(c.k===curFilter?' active':'')+'" onclick="setFilter(\''+c.k+'\')">'+c.l+'</button>'}).join('');
-  var grid=document.getElementById('venueGrid');
-  var list=curFilter==='all'?V:V.filter(function(v){return v.c===curFilter});
-  grid.innerHTML=list.map(function(v,i){
-    var tall=i%3===0;
-    return '<div class="pc" style="aspect-ratio:'+(tall?'3/4':'1')+(tall?';grid-row:span 2':'')+'" onclick="openV(\''+v.s+'\')"><img src="'+img(v.i,400,tall?530:400)+'" alt="'+v.n+'" loading="lazy"><div class="pc-ov"><span class="badge badge-accent" style="margin-bottom:4px">On Request</span><h3 style="font-size:14px">'+v.n+'</h3><p style="font-size:11px">'+v.t+'</p></div></div>';
-  }).join('');
-}
-function setFilter(k){curFilter=k;renderExplore()}
-
-// Group activities
-function renderGroupActs(){
-  var el=document.getElementById('groupActivities');
-  var list=curGroupFilter==='all'?GCATS:GCATS.filter(function(g){return g.gt.indexOf(curGroupFilter)>=0});
-  el.innerHTML=list.map(function(g){
-    return '<div class="gcat"><img src="'+img(g.i,320,400)+'" alt="'+g.n+'" loading="lazy"><div class="gcat-ov"><h4>'+g.n+'</h4><p>'+g.d+'</p></div></div>';
-  }).join('');
-}
-function filterGroup(type){
-  curGroupFilter=type;
-  renderGroupActs();
-  var types=document.querySelectorAll('.gtype');
-  types.forEach(function(t){t.style.borderColor='var(--border-active)'});
+  var cc=document.getElementById('filterChips');
+  var vg=document.getElementById('venueGrid');
+  cc.innerHTML='';vg.innerHTML='';
+  CATS.forEach(function(c){
+    var b=document.createElement('button');b.className='chip'+(curFilter===c.id?' active':'');
+    b.textContent=c.label;b.onclick=function(){curFilter=c.id;renderExplore()};cc.appendChild(b);
+  });
+  var fv=curFilter==='all'?VENUES:VENUES.filter(function(v){return v.cat===curFilter});
+  fv.forEach(function(v,i){
+    var d=document.createElement('div');d.className='pc sr';d.style.cssText='aspect-ratio:3/4';
+    d.setAttribute('data-delay',String(i*60));
+    d.onclick=function(){openV(v.id)};
+    d.innerHTML='<img src="'+CLD+'/w_400,h_530,c_fill,q_auto,f_auto/'+v.img+'" alt="'+v.name+'" loading="lazy"><div class="pc-ov"><span class="reel-badge" style="margin-bottom:6px">On Request</span><h3>'+v.name+'</h3><p>'+v.desc+'</p></div>';
+    vg.appendChild(d);
+  });
+  initScrollReveal();
 }
 
-// Venue Detail
-function openV(slug){
-  var v=findV(slug);if(!v)return;
-  var inT=trip.some(function(t){return t.s===slug});
-  document.getElementById('venueSheet').innerHTML=
-    '<div style="position:relative;height:280px"><img src="'+img(v.i,800,560)+'" alt="'+v.n+'" style="width:100%;height:100%;object-fit:cover" loading="lazy"><div style="position:absolute;inset:0;background:linear-gradient(to top,var(--bg-elevated) 0%,transparent 50%)"></div><button onclick="closeV()" style="position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.5);border:none;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>'+
-    '<div style="padding:0 20px 24px"><div style="display:flex;gap:6px;margin-bottom:12px"><span class="badge badge-ghost">'+catLabel(v.c)+'</span><span class="badge badge-accent">On Request</span>'+(v.g?'<span class="badge badge-outline">Group Friendly</span>':'')+'</div>'+
-    '<h2 style="font-size:24px;font-weight:700;font-family:var(--font-display);margin-bottom:6px">'+v.n+'</h2>'+
-    '<p style="font-size:14px;color:var(--fg-secondary);line-height:1.5;margin-bottom:16px">'+v.d+'</p>'+
-    '<div style="display:flex;align-items:center;gap:6px;margin-bottom:'+(v.g?'10':'20')+'px;font-size:13px;color:var(--fg-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'+v.l+' · '+v.a+'</div>'+
-    (v.g?'<div style="display:flex;align-items:center;gap:6px;margin-bottom:20px;font-size:13px;color:var(--fg-secondary)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>Groups of '+v.mn+' – '+v.mx+' guests</div>':'')+
-    '<div style="display:flex;gap:10px"><button class="btn '+(inT?'btn-secondary':'btn-primary')+'" style="flex:1" onclick="toggleTrip(\''+v.s+'\');openV(\''+v.s+'\')">'+(inT?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> In Your Trip':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add to Trip')+'</button>'+
-    '<a href="https://wa.me/'+WA+'?text='+encodeURIComponent('Hi! I\'m interested in '+v.n+' in '+v.l+'.')+'" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a></div></div>';
+// --- VENUE DETAIL ---
+function openV(id){
+  var v=VENUES.find(function(x){return x.id===id});if(!v)return;
+  var inTrip=trip.indexOf(id)>=0;
+  document.getElementById('venueDetail').innerHTML=
+    '<div style="margin-top:12px"><img src="'+CLD+'/w_900,h_500,c_fill,q_auto,f_auto/'+v.img+'" alt="'+v.name+'" style="width:100%;height:260px;object-fit:cover;border-radius:var(--radius);display:block;margin-bottom:20px" loading="lazy">'+
+    '<span class="reel-badge" style="margin-bottom:12px;display:inline-flex">On Request</span>'+
+    '<h2 style="font-size:24px;font-weight:800;margin-bottom:4px">'+v.name+'</h2>'+
+    '<p style="font-size:13px;color:var(--fg-secondary);margin-bottom:16px">'+v.loc+'</p>'+
+    '<p style="font-size:14px;color:var(--fg);line-height:1.6;margin-bottom:24px">'+v.desc+'</p>'+
+    '<div style="display:flex;gap:10px">'+
+    '<button class="btn '+(inTrip?'btn-ghost':'btn-primary')+'" style="flex:1" onclick="toggleTrip(\''+v.id+'\')"><svg width="16" height="16" viewBox="0 0 24 24" fill="'+(inTrip?'currentColor':'none')+'" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg> '+(inTrip?'In My Trip':'Add to Trip')+'</button>'+
+    '<a class="btn btn-ghost" href="https://wa.me/34644075065?text='+encodeURIComponent('Hi! I\'d like to know about '+v.name)+'" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>'+
+    '</div></div>';
   document.getElementById('venueModal').classList.add('open');
 }
 function closeV(){document.getElementById('venueModal').classList.remove('open')}
 
-// Trip
-function toggleTrip(slug){
-  var idx=-1;trip.forEach(function(t,i){if(t.s===slug)idx=i});
-  if(idx>=0)trip.splice(idx,1);else trip.push({s:slug,day:1,at:Date.now()});
-  sv('mal-v2-trip',trip);updBadge();
+// --- TRIP ---
+function toggleTrip(id){
+  var i=trip.indexOf(id);
+  if(i>=0)trip.splice(i,1);else trip.push(id);
+  try{localStorage.setItem('mal-v3-trip',JSON.stringify(trip))}catch(e){}
+  updBadge();
+  if(document.getElementById('venueModal').classList.contains('open'))openV(id);
+  toast(i>=0?'Removed from trip':'Added to trip');
 }
-function updBadge(){document.getElementById('tripBadge').style.display=trip.length>0?'block':'none'}
+function clearTrip(){if(trip.length===0)return;trip=[];try{localStorage.setItem('mal-v3-trip','[]')}catch(e){}updBadge();renderTrip();toast('Trip cleared')}
+function updBadge(){
+  var btn=document.querySelector('[data-screen="2"]');
+  if(btn)btn.classList.toggle('has-badge',trip.length>0);
+}
 function renderTrip(){
-  document.getElementById('tripCount').textContent=trip.length+' activit'+(trip.length===1?'y':'ies');
   var el=document.getElementById('tripContent');
-  if(!trip.length){
-    el.innerHTML='<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><h3>No activities yet</h3><p>Browse experiences and tap &ldquo;Add to Trip&rdquo; to start building your Mallorca itinerary.</p><button class="btn btn-primary" style="margin-top:20px" onclick="go(1)">Explore Activities</button></div>';
+  if(trip.length===0){
+    el.innerHTML='<div class="empty"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg><h3>Your trip awaits</h3><p>Add venues from Explore or Featured to build your Mallorca itinerary</p><button class="btn btn-primary" style="margin-top:20px" onclick="go(1)">Explore Venues</button></div>';
     return;
   }
-  var days={};trip.forEach(function(t){if(!days[t.day])days[t.day]=[];days[t.day].push(t)});
-  var html='';
-  Object.keys(days).sort(function(a,b){return a-b}).forEach(function(d){
-    html+='<div class="day-card"><h3>Day '+d+'</h3>';
-    days[d].forEach(function(t){
-      var v=findV(t.s);if(!v)return;
-      html+='<div class="trip-item"><div class="trip-item-img"><img src="'+img(v.i,100,100)+'" alt="'+v.n+'" loading="lazy"></div><div class="trip-item-info"><h4>'+v.n+'</h4><p>'+v.t+'</p></div><button class="trip-rm" onclick="rmTrip(\''+v.s+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>';
-    });
-    html+='</div>';
+  var h='<div class="day-card"><h3>My Mallorca Plan</h3>';
+  trip.forEach(function(id){
+    var v=VENUES.find(function(x){return x.id===id});if(!v)return;
+    h+='<div class="trip-item"><div class="trip-item-img"><img src="'+CLD+'/w_120,h_120,c_fill,q_auto,f_auto/'+v.img+'" alt="'+v.name+'"></div><div class="trip-item-info"><h4>'+v.name+'</h4><p>'+v.loc+'</p></div><button class="trip-rm" onclick="toggleTrip(\''+v.id+'\');renderTrip()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button></div>';
   });
-  html+='<button class="btn btn-primary btn-block" style="margin-top:16px" onclick="go(5)">Request via WhatsApp</button>';
-  el.innerHTML=html;
+  h+='</div>';
+  h+='<div style="display:flex;gap:10px;margin-top:16px">';
+  h+='<button class="btn btn-primary" style="flex:1" onclick="shareTrip()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg> Share Trip</button>';
+  h+='<a class="btn btn-ghost" href="https://wa.me/34644075065?text='+encodeURIComponent(buildWAMsg())+'" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Request</a>';
+  h+='</div>';
+  el.innerHTML=h;
 }
-function rmTrip(slug){trip=trip.filter(function(t){return t.s!==slug});sv('mal-v2-trip',trip);updBadge();renderTrip()}
+function buildWAMsg(){
+  var msg='Hi! I\'d like to request info about my Mallorca trip:\n\n';
+  trip.forEach(function(id,i){var v=VENUES.find(function(x){return x.id===id});if(v)msg+=(i+1)+'. '+v.name+'\n'});
+  return msg;
+}
 function shareTrip(){
-  if(!trip.length){go(2);return}
-  var txt='My Mallorca Trip:\n'+trip.map(function(t){var v=findV(t.s);return v?'  Day '+t.day+': '+v.n+' — '+v.t:''}).filter(Boolean).join('\n')+'\n\nPlanned with Mallorca as Local';
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Trip copied to clipboard')}).catch(function(){toast('Trip ready to share')})}else{toast('Trip ready to share')}
+  var txt='My Mallorca Trip\n\n';
+  trip.forEach(function(id,i){var v=VENUES.find(function(x){return x.id===id});if(v)txt+=(i+1)+'. '+v.name+' - '+v.loc+'\n'});
+  txt+='\nPlanned with Mallorca as Local';
+  if(navigator.share){try{navigator.share({title:'My Mallorca Trip',text:txt})}catch(e){}}
+  else{try{navigator.clipboard.writeText(txt);toast('Trip copied')}catch(e){toast('Could not share')}}
 }
 
-// Friends / Expenses
-function renderFriends(){renderMemChips();renderExpList();renderBalances()}
-function renderMemChips(){
-  document.getElementById('memberChips').innerHTML=members.map(function(m){return '<span class="badge badge-ghost" style="padding:6px 12px;font-size:12px">'+m+'</span>'}).join('')+'<button style="padding:6px 12px;border-radius:var(--radius-pill);font-size:12px;font-weight:600;font-family:var(--font-display);border:1px dashed var(--fg-muted);background:transparent;color:var(--fg-muted);cursor:pointer" onclick="showMem()">+ Add person</button>';
+// --- EXPENSES (integer minor units) ---
+function addMember(){
+  var n=prompt('Member name:');if(!n||!n.trim())return;
+  members.push(n.trim());saveExp();renderExpenses();
 }
-function showMem(){document.getElementById('memModal').classList.add('open');setTimeout(function(){document.getElementById('memName').focus()},100)}
-function closeMem(){document.getElementById('memModal').classList.remove('open')}
-function submitMem(){
-  var n=(document.getElementById('memName').value||'').trim();
-  if(n&&members.indexOf(n)<0){members.push(n);sv('mal-v2-mem',members);document.getElementById('memName').value='';closeMem();renderFriends()}
+function addExpense(){
+  var d=document.getElementById('expDesc').value.trim();
+  var a=parseFloat(document.getElementById('expAmt').value);
+  var p=document.getElementById('expPayer').value;
+  if(!d||isNaN(a)||a<=0)return toast('Enter description and amount');
+  var cents=Math.round(a*100);
+  expenses.push({d:d,a:cents,p:p,t:Date.now()});
+  document.getElementById('expDesc').value='';document.getElementById('expAmt').value='';
+  saveExp();renderExpenses();toast('Expense added');
 }
-function showAddExpense(){
-  if(members.length<2){showMem();return}
-  var sel=document.getElementById('expPaidBy');
-  sel.innerHTML='<option value="">Who paid?</option>'+members.map(function(m){return '<option value="'+m+'">'+m+'</option>'}).join('');
-  document.getElementById('expParts').innerHTML=members.map(function(m){return '<label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" value="'+m+'" checked style="width:18px;height:18px;accent-color:var(--accent)"><span style="font-size:14px">'+m+'</span></label>'}).join('');
-  document.getElementById('expModal').classList.add('open');
-}
-function closeExp(){document.getElementById('expModal').classList.remove('open')}
-function submitExp(e){
-  e.preventDefault();
-  var d=(document.getElementById('expDesc').value||'').trim();
-  var a=Math.round(parseFloat(document.getElementById('expAmt').value)*100);
-  var p=document.getElementById('expPaidBy').value;
-  var parts=Array.from(document.querySelectorAll('#expParts input:checked')).map(function(i){return i.value});
-  if(!d||!a||a<=0||!p||!parts.length)return;
-  expenses.push({id:Date.now(),d:d,a:a,p:p,pa:parts});
-  sv('mal-v2-exp',expenses);document.getElementById('expForm').reset();closeExp();renderFriends();
-}
-function rmExp(id){expenses=expenses.filter(function(e){return e.id!==id});sv('mal-v2-exp',expenses);renderFriends()}
-function renderExpList(){
-  var el=document.getElementById('expensesList');
-  if(!expenses.length){el.innerHTML='<div style="text-align:center;padding:24px;color:var(--fg-muted);font-size:14px">No expenses yet. Add your first expense to start tracking.</div>';return}
-  el.innerHTML=expenses.map(function(e){return '<div class="exp-row"><div><p style="font-size:14px;font-weight:600">'+e.d+'</p><p style="font-size:12px;color:var(--fg-secondary)">'+e.p+' paid · '+e.pa.length+' people</p></div><div style="text-align:right"><p style="font-size:16px;font-weight:700;font-family:var(--font-display);font-variant-numeric:tabular-nums">EUR '+(e.a/100).toFixed(2)+'</p><button onclick="rmExp('+e.id+')" style="background:none;border:none;color:var(--fg-muted);font-size:11px;cursor:pointer">Remove</button></div></div>'}).join('');
-}
-function renderBalances(){
-  var sec=document.getElementById('balancesSection');
-  if(!expenses.length){sec.style.display='none';return}
-  sec.style.display='block';
-  var bal={};members.forEach(function(m){bal[m]=0});
-  expenses.forEach(function(e){
-    var sh=Math.floor(e.a/e.pa.length);
-    var rem=e.a-sh*e.pa.length;
-    e.pa.forEach(function(p,i){
-      var my=sh+(i<rem?1:0);
-      if(p===e.p)bal[p]=(bal[p]||0)+(e.a-my);
-      else bal[p]=(bal[p]||0)-my;
-    });
+function saveExp(){try{localStorage.setItem('mal-v3-exp',JSON.stringify({m:members,e:expenses}))}catch(e){}}
+function renderExpenses(){
+  var ml=document.getElementById('memberList');
+  var ps=document.getElementById('expPayer');
+  var bl=document.getElementById('balances');
+  ml.innerHTML='';ps.innerHTML='';
+  members.forEach(function(m){
+    ml.innerHTML+='<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><div style="width:32px;height:32px;border-radius:50%;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:12px;font-weight:700;color:var(--accent)">'+m[0].toUpperCase()+'</div><span style="font-size:13px;font-weight:600;font-family:var(--font-d)">'+m+'</span></div>';
+    ps.innerHTML+='<option value="'+m+'">'+m+'</option>';
   });
-  document.getElementById('balancesList').innerHTML=Object.keys(bal).map(function(n){
-    var c=bal[n],eu=(Math.abs(c)/100).toFixed(2);
-    var cls=c>0?'bal-pos':c<0?'bal-neg':'';
-    var lbl=c>0?'is owed EUR '+eu:c<0?'owes EUR '+eu:'settled';
-    return '<div class="exp-row"><span style="font-size:14px;font-weight:600">'+n+'</span><span class="'+cls+'" style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums">'+lbl+'</span></div>';
-  }).join('');
+  var totals={};members.forEach(function(m){totals[m]=0});
+  var totalAll=0;
+  expenses.forEach(function(e){totalAll+=e.a;totals[e.p]=(totals[e.p]||0)+e.a});
+  var share=members.length>0?Math.floor(totalAll/members.length):0;
+  var remainder=totalAll-share*members.length;
+  bl.innerHTML='';
+  if(expenses.length===0){bl.innerHTML='<p style="font-size:13px;color:var(--fg-secondary);text-align:center;padding:16px 0">No expenses yet</p>';return}
+  bl.innerHTML+='<div style="text-align:center;padding:12px 0;margin-bottom:12px;border-bottom:1px solid var(--border)"><p class="label" style="margin-bottom:4px">Total</p><p style="font-size:24px;font-weight:800;font-family:var(--font-d)">'+(totalAll/100).toFixed(2)+'</p></div>';
+  members.forEach(function(m,idx){
+    var paid=totals[m]||0;
+    var owed=share+(idx<remainder?1:0);
+    var bal=paid-owed;
+    bl.innerHTML+='<div class="exp-row"><div><p style="font-size:13px;font-weight:600;font-family:var(--font-d)">'+m+'</p><p style="font-size:11px;color:var(--fg-secondary)">Paid '+(paid/100).toFixed(2)+'</p></div><p style="font-size:14px;font-weight:700;font-family:var(--font-d)" class="'+(bal>0?'bal-pos':bal<0?'bal-neg':'')+'">'+(bal>=0?'+':'')+((bal)/100).toFixed(2)+'</p></div>';
+  });
 }
 
-// Concierge
+// --- GROUP ACTIVITIES ---
+function renderGroupActs(){
+  var el=document.getElementById('groupActs');el.innerHTML='';
+  GRPACTS.forEach(function(a){
+    el.innerHTML+='<div style="width:140px;height:180px;position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer;flex-shrink:0" onclick="toast(\''+a.name+' - On Request\')"><img src="'+CLD+'/w_300,h_380,c_fill,q_auto,f_auto/'+a.img+'" alt="'+a.name+'" style="width:100%;height:100%;object-fit:cover" loading="lazy"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.9) 0%,rgba(0,0,0,0.3) 50%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:14px"><h4 style="font-family:var(--font-d);font-size:12px;font-weight:700;color:#fff">'+a.name+'</h4><p style="font-size:10px;color:var(--fg-secondary);margin-top:2px">'+a.desc+'</p></div></div>';
+  });
+}
+
+// --- CONCIERGE ---
 function renderConcierge(){
-  var el=document.getElementById('conciergeContent');
-  if(!trip.length){
-    el.innerHTML='<div class="empty"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><h3>Nothing to request yet</h3><p>Add activities to your trip first, then come back here to send your request via WhatsApp.</p><button class="btn btn-primary" style="margin-top:20px" onclick="go(1)">Browse Activities</button></div>';
-    return;
-  }
-  var items=trip.map(function(t){return findV(t.s)}).filter(Boolean);
-  var waT=encodeURIComponent('Hi! I\'d like to request information about:\n\n'+items.map(function(v){return '  '+v.n+' ('+v.l+')'}).join('\n')+'\n\nThank you!');
-  el.innerHTML='<p class="label" style="margin-bottom:12px">Your selected activities</p>'+
-    items.map(function(v){return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)"><div style="width:56px;height:56px;border-radius:var(--radius-sm);overflow:hidden;flex-shrink:0"><img src="'+img(v.i,112,112)+'" alt="'+v.n+'" loading="lazy" style="width:100%;height:100%;object-fit:cover"></div><div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:600">'+v.n+'</p><p style="font-size:12px;color:var(--fg-secondary)">'+v.l+'</p></div><span class="badge badge-accent">On Request</span></div>'}).join('')+
-    '<a href="https://wa.me/'+WA+'?text='+waT+'" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" style="margin-top:20px;text-decoration:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Send Request via WhatsApp</a>'+
-    '<p style="text-center;font-size:11px;color:var(--fg-muted);margin-top:8px;text-align:center">+34 644 075 065</p>';
+  document.getElementById('conciergeBtn').innerHTML=
+    '<a class="btn btn-primary btn-block" href="https://wa.me/34644075065?text='+encodeURIComponent('Hi! I\'m visiting Mallorca and would like some recommendations.')+'" target="_blank" rel="noopener" style="gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Send Request via WhatsApp</a>'+
+    '<p style="text-align:center;font-size:11px;color:var(--fg-muted);margin-top:8px">+34 644 075 065</p>';
+  var qr=document.getElementById('quickReqs');qr.innerHTML='';
+  QUICK_REQS.forEach(function(r){
+    qr.innerHTML+='<a class="card" href="https://wa.me/34644075065?text='+encodeURIComponent('Hi! I\'d like help with: '+r)+'" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding:14px 16px"><span style="font-size:13px;font-weight:600;font-family:var(--font-d)">'+r+'</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></a>';
+  });
 }
 
 // Toast
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
 
 // Init
-updBadge();renderExplore();renderGroupActs();
+updBadge();renderExplore();renderGroupActs();renderConcierge();
+setTimeout(function(){initKineticText();initScrollReveal();initHeroParallax()},100);
 </script>
 </head><body></body></html>
