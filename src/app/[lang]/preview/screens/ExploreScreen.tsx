@@ -67,23 +67,32 @@ export function ExploreScreen({
         ))}
       </div>
 
-      {/* Venue grid */}
+      {/* Venue grid — staggered masonry rhythm */}
       <AnimatedGroup
         key={filter}
         preset="blur-slide"
         className="px-5 pb-8 grid grid-cols-2 gap-3"
       >
-        {venues.map((v, i) => (
-          <div key={v.slug} className={i === 0 ? "col-span-2" : ""}>
-            <ExperienceCard
-              venue={v}
-              aspect={i === 0 ? "16/9" : "3/4"}
-              onTap={() => onVenue(v.slug)}
-              inTrip={inTrip(v.slug)}
-              onToggle={() => toggle(v.slug)}
-            />
-          </div>
-        ))}
+        {venues.map((v, i) => {
+          const isHero = i === 0;
+          const isOddPair = Math.floor((i - 1) / 2) % 2 === 1;
+          const isLeft = i % 2 === 1;
+          let aspect = "3/4";
+          if (isHero) aspect = "16/9";
+          else if (i > 0 && isOddPair) aspect = isLeft ? "1/1" : "4/5";
+
+          return (
+            <div key={v.slug} className={isHero ? "col-span-2" : ""}>
+              <ExperienceCard
+                venue={v}
+                aspect={aspect}
+                onTap={() => onVenue(v.slug)}
+                inTrip={inTrip(v.slug)}
+                onToggle={() => toggle(v.slug)}
+              />
+            </div>
+          );
+        })}
       </AnimatedGroup>
     </div>
   );

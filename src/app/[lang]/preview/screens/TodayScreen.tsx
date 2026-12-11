@@ -105,14 +105,15 @@ export function TodayScreen({
           preset="blur-slide"
           className="grid grid-cols-2 gap-3"
         >
-          {DISCOVERY_INTENTS.map((intent) => (
+          {DISCOVERY_INTENTS.map((intent, i) => (
             <button
               key={intent.id}
               onClick={() => onTab("explore")}
-              className="relative h-[150px] rounded-2xl overflow-hidden group text-left"
+              className="relative rounded-2xl overflow-hidden group text-left"
+              style={{ height: i < 2 ? 170 : 130 }}
             >
               <img
-                src={img(intent.image, 400, 300)}
+                src={img(intent.image, 400, i < 2 ? 340 : 260)}
                 alt={intent.label}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
                 loading="lazy"
@@ -296,48 +297,74 @@ export function TodayScreen({
         </button>
       </div>
 
-      {/* Trip summary nudge */}
+      {/* Trip summary nudge with WhatsApp CTA */}
       {tripCount > 0 && (
         <div className="px-5 pt-20 pb-2">
-          <button
-            onClick={() => onTab("trip")}
-            className="w-full px-5 py-4 rounded-2xl flex items-center justify-between"
+          <div
+            className="rounded-2xl overflow-hidden"
             style={{
               background: "var(--color-bg-elevated)",
               border: "1px solid var(--color-border-gold)",
             }}
           >
-            <div>
-              <p
-                className="text-[11px] tracking-[0.14em] uppercase mb-1 text-left"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  color: "var(--color-gold)",
-                  fontWeight: 600,
-                }}
-              >
-                Your trip
-              </p>
-              <p className="text-sm opacity-70">
-                {tripCount} {tripCount === 1 ? "experience" : "experiences"}{" "}
-                saved
-              </p>
-            </div>
-            <span style={{ color: "var(--color-gold)" }}>
+            <button
+              onClick={() => onTab("trip")}
+              className="w-full px-5 py-4 flex items-center justify-between"
+            >
+              <div>
+                <p
+                  className="text-[11px] tracking-[0.14em] uppercase mb-1 text-left"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    color: "var(--color-gold)",
+                    fontWeight: 600,
+                  }}
+                >
+                  Your trip
+                </p>
+                <p className="text-sm opacity-70">
+                  {tripCount} {tripCount === 1 ? "experience" : "experiences"}{" "}
+                  saved
+                </p>
+              </div>
+              <span style={{ color: "var(--color-gold)" }}>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+            <a
+              href={`https://wa.me/34644075065?text=${encodeURIComponent("Hi! I'm interested in booking experiences in Mallorca. Can you check availability?")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 mx-5 mb-4 py-3 rounded-xl text-[13px] font-bold transition-transform active:scale-[0.97]"
+              style={{
+                fontFamily: "var(--font-display)",
+                background: "#25D366",
+                color: "#fff",
+              }}
+            >
               <svg
-                width="20"
-                height="20"
+                width="16"
+                height="16"
                 viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+                fill="#fff"
               >
-                <path d="M5 12h14M12 5l7 7-7 7" />
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.609.609l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.37 0-4.567-.807-6.303-2.164l-.44-.347-3.198 1.072 1.072-3.198-.347-.44A9.955 9.955 0 012 12C2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z" />
               </svg>
-            </span>
-          </button>
+              Request Availability
+            </a>
+          </div>
         </div>
       )}
 
