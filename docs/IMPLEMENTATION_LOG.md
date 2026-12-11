@@ -75,14 +75,78 @@
 12. Cloudinary images blocked in dev (render on Vercel)
 13. Bundle size increased from 8.47 kB to 66.4 kB after animation integration
 
+#### Commit f83c52a — refactor: modular preview architecture with expense splitter and group planner
+- Refactored 1476-line monolithic preview page into 19 modular files (144-line orchestrator)
+- Created 4 screen components: TodayScreen, ExploreScreen, TripScreen, GroupsScreen
+- Created 7 shared preview components: ExperienceCard, EditorialFeature, VenueSheet, BottomNav, SectionHeader, WhatsAppCTA, types.ts
+- Created expense-splitter.tsx: member management, expense entry, payer/participant selection, integer cents arithmetic, deterministic balance calculation
+- Created group-planner.tsx: 3-step flow (occasion → size → activities), WhatsApp integration
+- Added travel dates to My Trip (arrival/departure inputs, nights calculation)
+- Added Hidden Gems editorial section (4 curated entries)
+- Added Stag & Hen dedicated cards to Groups
+- Added Build Your Weekend inline planner
+- Added "How it works" 4-step indicator
+- Removed ScrollProgress, Magnetic imports
+- Reduced TextShimmer to 1 instance (brand text only)
+- Added preview-data.ts: HIDDEN_GEMS array, GROUP_TYPES, ExpenseState/ExpenseEntry interfaces, calculateBalances(), formatCents()
+- 30/30 regression tests pass, TypeScript clean, build successful
+
+#### Commit 72fb2ff — style: creative quality improvements across preview screens
+- Hero: larger heading (46px), gold divider line animation, refined subtitle
+- ExperienceCard: show location above venue name on standard cards
+- BottomNav: active tab gold indicator bar
+- Groups: photography-based stag/hen cards (replaced flat gold gradient)
+- Groups: connected step indicators with gold lines between circles
+- VenueSheet: weight-200 heading, inline location badge
+- EditorialFeature: light-weight heading, location context
+- Removed unnecessary InView wrappers (Today screen sections render immediately)
+- Consistent 80px section spacing throughout
+- 30/30 regression tests pass, TypeScript clean, build successful
+
+**Preview test suite created**: e2e/preview.spec.ts — 14 tests covering:
+- Today screen hero and discovery intents
+- Tab navigation (all 4 tabs)
+- Explore screen filters and venue count
+- My Trip empty state, travel dates, expense splitter toggle
+- Groups stag/hen cards, how-it-works steps, Build Your Weekend planner
+- Expense splitter member addition
+
+### Current Architecture (post-refactor)
+| File | Lines | Purpose |
+|---|---|---|
+| page.tsx | 144 | Orchestrator: state, callbacks, TransitionPanel |
+| TodayScreen.tsx | 340 | Hero, intents, featured, tonight, hidden gems, groups CTA |
+| ExploreScreen.tsx | 91 | Category filters, venue grid |
+| TripScreen.tsx | 763 | Dates, saved activities, expenses, WhatsApp |
+| GroupsScreen.tsx | 471 | Hero, stag/hen, how-it-works, planner, activities |
+| ExperienceCard.tsx | 105 | Venue card with image, location, add-to-trip |
+| EditorialFeature.tsx | 59 | Full-width editorial card |
+| VenueSheet.tsx | 199 | Bottom sheet venue detail |
+| BottomNav.tsx | 155 | 4-tab nav with active indicator |
+| SectionHeader.tsx | 38 | Section label with optional action |
+| WhatsAppCTA.tsx | 58 | WhatsApp button with disclaimer |
+| types.ts | 40 | Shared types and localStorage helpers |
+| preview-data.ts | 340 | 13 venues, categories, helpers, expense logic |
+
+### Build Outcome (Latest)
+- TypeScript: 0 errors
+- Production build: passing
+- Shared first-load JS: 103 kB
+- Static pages: 185
+- Deployment: READY on Vercel
+
+### Deployment
+- URL: mallorcas-local-git-claude-multi-976348-business-bots-projects.vercel.app/en/preview
+- Latest deployment: triggered from commit 72fb2ff
+- CI: passing
+
 ### Next Implementation Priorities
-1. Refactor preview into modular component files
-2. Remove ScrollProgress, reduce TextShimmer/Magnetic
-3. Add expense splitting to My Trip
-4. Add dedicated Stag & Hen and Build Your Weekend to Groups
-5. Add Hidden Gems editorial section to Today
-6. Add travel dates to My Trip
-7. Improve component variants (ExperienceCard, MediaGallery)
-8. Create project continuity documentation
-9. Measure and optimize performance
-10. Deploy improved preview
+1. Additional Playwright tests for preview route edge cases
+2. Accessibility testing (WCAG 2.2 AA, keyboard nav, screen reader)
+3. Arabic RTL verification for preview route
+4. Performance measurement (Lighthouse, LCP, CLS, INP)
+5. SEO architecture (localized entry pages)
+6. Cloudinary media reconciliation (dxhef6dju vs dqje367sj)
+7. Improved loading states and skeleton screens
+8. Day organization in My Trip
+9. Friends sharing in My Trip

@@ -7,7 +7,7 @@
   "repository": {
     "url": "https://github.com/BusinessBotss/mallorcaslocal-demo-",
     "branch": "claude/multi-page-vercel-app-uKGdm",
-    "latestCommit": "f6df5e6",
+    "latestCommit": "72fb2ff",
     "openPR": 1,
     "prStatus": "open — do not merge or close"
   },
@@ -47,23 +47,25 @@
     },
     "myTrip": {
       "status": "implemented",
-      "components": ["saved-activities", "remove-activity", "whatsapp-request", "web-share"],
-      "motionPrimitives": ["TextEffect", "AnimatedGroup", "Magnetic"],
-      "missing": ["travel-dates", "day-organization", "expense-splitting", "friends"]
+      "components": ["saved-activities", "remove-activity", "whatsapp-request", "web-share", "travel-dates", "expense-splitter"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup"],
+      "missing": ["day-organization", "friends"]
     },
     "groups": {
-      "status": "partial",
-      "components": ["group-activities-grid", "how-it-works", "whatsapp-group-cta"],
-      "motionPrimitives": ["TextEffect", "TextShimmer", "AnimatedGroup", "InView", "Magnetic"],
-      "missing": ["stag-hen-dedicated-flow", "build-your-weekend", "group-planner", "group-size-handling"]
+      "status": "implemented",
+      "components": ["group-hero", "stag-hen-cards", "how-it-works-steps", "build-your-weekend-planner", "group-activities-grid", "whatsapp-group-cta"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup", "InView"],
+      "missing": []
     },
     "expenses": {
-      "status": "not-started",
-      "description": "Group expense splitting with members, payer, participants, equal shares, balances"
+      "status": "implemented",
+      "components": ["expense-splitter-inline", "member-management", "add-expense-form", "payer-selection", "participant-selection", "balance-display"],
+      "description": "Group expense splitting with integer cents arithmetic, deterministic rounding, EUR"
     },
     "hiddenGems": {
-      "status": "not-started",
-      "description": "Editorial discovery collections (Hidden Beaches, Mountain Spots, Sunset Spots, Palma City, Restaurants)"
+      "status": "implemented",
+      "components": ["hidden-gems-editorial-cards"],
+      "description": "4 curated hidden gems: Calo des Moro, Sa Calobra, Cap de Formentor, Santa Catalina"
     },
     "mallorcaWeekly": {
       "status": "not-started",
@@ -109,8 +111,8 @@
     "motionPrimitives": {
       "status": "operational",
       "installed": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "morphing-dialog", "magnetic", "scroll-progress", "transition-panel"],
-      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel", "magnetic", "scroll-progress"],
-      "pendingRemoval": ["scroll-progress"],
+      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel"],
+      "removed": ["scroll-progress", "magnetic"],
       "pendingActivation": ["morphing-dialog"]
     },
     "shadcn": {
@@ -176,7 +178,12 @@
     "e2e": {
       "specs": 30,
       "file": "e2e/regression.spec.ts",
-      "status": "historical — rerun needed after changes"
+      "status": "passing — 30/30"
+    },
+    "preview": {
+      "specs": 14,
+      "file": "e2e/preview.spec.ts",
+      "status": "new — covers all 4 tabs, expense splitter, group planner"
     },
     "typecheck": {
       "status": "passing",
