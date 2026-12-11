@@ -32,10 +32,10 @@ export function GroupsScreen({
 
   return (
     <>
-      {/* Groups hero */}
-      <div className="relative h-[420px]">
+      {/* Groups hero — full-width cinematic */}
+      <div className="relative h-[420px] md:h-[520px]">
         <img
-          src={img("v1774107981/6_iivrjt.png", 960, 840)}
+          src={img("v1774107981/6_iivrjt.png", 1920, 1040)}
           alt="Group celebrations on the Mediterranean"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -46,7 +46,7 @@ export function GroupsScreen({
               "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.15) 35%, rgba(5,5,5,0.7) 75%, var(--color-bg) 100%)",
           }}
         />
-        <div className="absolute bottom-10 left-5 right-5">
+        <div className="absolute bottom-10 md:bottom-14 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
           <p
             className="text-[10px] tracking-[0.14em] uppercase mb-3 font-semibold"
             style={{
@@ -61,7 +61,7 @@ export function GroupsScreen({
             preset="fade-in-blur"
             speedReveal={1.1}
             delay={0.15}
-            className="text-[40px] leading-[0.98] tracking-[-0.04em]"
+            className="text-[40px] md:text-[56px] leading-[0.98] tracking-[-0.04em]"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
@@ -70,97 +70,54 @@ export function GroupsScreen({
         </div>
       </div>
 
-      <div className="px-5">
-        {/* Stag & Hen prominent entry */}
+      <div className="px-5 md:px-12 lg:px-16">
+        {/* Stag & Hen prominent entry — 2-col on mobile, 4-col on desktop */}
         <div className="py-6">
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={() => setShowPlanner(true)}
-              className="relative h-[180px] rounded-2xl overflow-hidden text-left group"
-            >
-              <img
-                src={img("v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png", 400, 360)}
-                alt="Stag party nightlife"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
-                }}
-              />
-              <div className="absolute bottom-4 left-4 right-4">
-                <p
-                  className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+            {[
+              { label: "Stag Party", img: "v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png", alt: "Stag party nightlife" },
+              { label: "Hen Party", img: "v1774107981/6_iivrjt.png", alt: "Hen party celebration" },
+              { label: "Birthday", img: "v1774300396/28_dwfybr.png", alt: "Birthday celebration" },
+              { label: "Corporate", img: "v1774300396/28_dwfybr.png", alt: "Corporate event" },
+            ].map((card) => (
+              <button
+                key={card.label}
+                onClick={() => setShowPlanner(true)}
+                className="relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden text-left group"
+              >
+                <img
+                  src={img(card.img, 500, 440)}
+                  alt={card.alt}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+                />
+                <div
+                  className="absolute inset-0"
                   style={{
-                    fontFamily: "var(--font-display)",
-                    color: "var(--color-gold)",
-                    fontWeight: 600,
+                    background:
+                      "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
                   }}
-                >
-                  Popular
-                </p>
-                <h3
-                  className="text-[20px] font-bold tracking-tight leading-tight text-white"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Stag Party
-                </h3>
-                <p
-                  className="text-[11px] opacity-50 mt-0.5"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  Build your weekend
-                </p>
-              </div>
-            </button>
-            <button
-              onClick={() => setShowPlanner(true)}
-              className="relative h-[180px] rounded-2xl overflow-hidden text-left group"
-            >
-              <img
-                src={img("v1774107981/6_iivrjt.png", 400, 360)}
-                alt="Hen party celebration"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
-                }}
-              />
-              <div className="absolute bottom-4 left-4 right-4">
-                <p
-                  className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    color: "var(--color-gold)",
-                    fontWeight: 600,
-                  }}
-                >
-                  Popular
-                </p>
-                <h3
-                  className="text-[20px] font-bold tracking-tight leading-tight text-white"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Hen Party
-                </h3>
-                <p
-                  className="text-[11px] opacity-50 mt-0.5"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  Build your weekend
-                </p>
-              </div>
-            </button>
+                />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <h3
+                    className="text-[20px] font-bold tracking-tight leading-tight text-white"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {card.label}
+                  </h3>
+                  <p
+                    className="text-[11px] opacity-50 mt-0.5"
+                    style={{ fontFamily: "var(--font-body)" }}
+                  >
+                    Build your weekend
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* How it works */}
-        <div className="flex items-start py-6">
+        {/* How it works — responsive */}
+        <div className="flex items-start py-6 max-w-[600px] md:max-w-none">
           {["Discover", "Select", "Plan", "Request"].map((step, i) => (
             <div key={step} className="flex-1 flex flex-col items-center">
               <div className="flex items-center w-full">
@@ -171,7 +128,7 @@ export function GroupsScreen({
                   }}
                 />
                 <div
-                  className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] font-bold"
+                  className="w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] md:text-[12px] font-bold"
                   style={{
                     fontFamily: "var(--font-display)",
                     background: "var(--color-gold)",
@@ -188,7 +145,7 @@ export function GroupsScreen({
                 />
               </div>
               <p
-                className="text-[11px] font-semibold mt-2"
+                className="text-[11px] md:text-[13px] font-semibold mt-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {step}
@@ -198,35 +155,37 @@ export function GroupsScreen({
         </div>
 
         {/* Build Your Weekend planner */}
-        {showPlanner ? (
-          <WeekendPlanner
-            groupVenues={groupVenues}
-            inTrip={inTrip}
-            toggle={toggle}
-            onVenue={onVenue}
-            onClose={() => setShowPlanner(false)}
-          />
-        ) : (
-          <button
-            onClick={() => setShowPlanner(true)}
-            className="w-full py-4 rounded-2xl text-[14px] font-bold mb-6 transition-transform active:scale-[0.97]"
-            style={{
-              fontFamily: "var(--font-display)",
-              border: "1px solid var(--color-border-gold)",
-              color: "var(--color-gold)",
-            }}
-          >
-            Build Your Weekend
-          </button>
-        )}
+        <div className="max-w-[800px]">
+          {showPlanner ? (
+            <WeekendPlanner
+              groupVenues={groupVenues}
+              inTrip={inTrip}
+              toggle={toggle}
+              onVenue={onVenue}
+              onClose={() => setShowPlanner(false)}
+            />
+          ) : (
+            <button
+              onClick={() => setShowPlanner(true)}
+              className="w-full py-4 rounded-2xl text-[14px] font-bold mb-6 transition-all hover:border-[var(--color-gold)] active:scale-[0.97]"
+              style={{
+                fontFamily: "var(--font-display)",
+                border: "1px solid var(--color-border-gold)",
+                color: "var(--color-gold)",
+              }}
+            >
+              Build Your Weekend
+            </button>
+          )}
+        </div>
 
-        {/* Group activities grid */}
+        {/* Group activities grid — responsive */}
         <SectionHeader label="Activities" />
         <AnimatedGroup
           preset="blur-slide"
-          className="grid grid-cols-2 gap-3 pb-6"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 pb-6"
         >
-          {groupVenues.slice(0, 6).map((v) => (
+          {groupVenues.slice(0, 8).map((v) => (
             <ExperienceCard
               key={v.slug}
               venue={v}
@@ -239,7 +198,7 @@ export function GroupsScreen({
         </AnimatedGroup>
 
         {/* More for your group */}
-        {groupVenues.length > 6 && (
+        {groupVenues.length > 8 && (
           <InView
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -251,11 +210,11 @@ export function GroupsScreen({
             <div className="pt-6">
               <SectionHeader label="More for your group" />
               <div
-                className="flex gap-3 overflow-x-auto pb-6"
+                className="flex gap-3 md:gap-4 overflow-x-auto pb-6"
                 style={{ scrollbarWidth: "none" }}
               >
-                {groupVenues.slice(6).map((v) => (
-                  <div key={v.slug} className="flex-shrink-0 w-[200px]">
+                {groupVenues.slice(8).map((v) => (
+                  <div key={v.slug} className="flex-shrink-0 w-[200px] md:w-[240px]">
                     <ExperienceCard
                       venue={v}
                       aspect="4/5"
@@ -272,7 +231,7 @@ export function GroupsScreen({
         )}
 
         {/* WhatsApp Group CTA */}
-        <div className="pb-8">
+        <div className="pb-8 max-w-[600px]">
           <WhatsAppCTA
             message="Hi! I'm planning a group trip to Mallorca. Can you help with activities and availability?"
             label="Request Group Package"
@@ -333,9 +292,9 @@ function WeekendPlanner({
         border: "1px solid var(--color-border-gold)",
       }}
     >
-      <div className="px-4 pt-4 pb-3 flex items-center justify-between">
+      <div className="px-4 md:px-6 pt-4 pb-3 flex items-center justify-between">
         <h3
-          className="text-[16px] font-bold"
+          className="text-[16px] md:text-[18px] font-bold"
           style={{ fontFamily: "var(--font-display)" }}
         >
           Build Your Weekend
@@ -358,7 +317,7 @@ function WeekendPlanner({
         </button>
       </div>
 
-      <div className="px-4 pb-4 space-y-4">
+      <div className="px-4 md:px-6 pb-4 space-y-4">
         {/* Group type */}
         <div>
           <p
@@ -445,7 +404,7 @@ function WeekendPlanner({
           >
             Select activities
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
             {groupVenues.map((v) => {
               const isSelected = selected.includes(v.slug);
               return (

@@ -19,6 +19,13 @@ const TAB_INDEX: Record<Tab, number> = {
   groups: 3,
 };
 
+const TAB_LABELS: { id: Tab; label: string }[] = [
+  { id: "today", label: "Today" },
+  { id: "explore", label: "Explore" },
+  { id: "trip", label: "My Trip" },
+  { id: "groups", label: "Groups" },
+];
+
 export default function PreviewPage() {
   const [tab, setTab] = useState<Tab>("today");
   const [trip, setTrip] = useState<string[]>([]);
@@ -63,52 +70,124 @@ export default function PreviewPage() {
   const sheetVenue = sheet ? getVenue(sheet) : null;
 
   return (
-    <div className="relative mx-auto max-w-[480px] h-dvh flex flex-col overflow-hidden bg-[var(--color-bg)]">
-      {/* Scrollable content */}
-      <div
-        ref={scrollRef}
-        className="flex-1 overflow-y-auto overflow-x-hidden"
-        style={{ scrollbarWidth: "none" }}
+    <div className="relative min-h-dvh bg-[var(--color-bg)]">
+      {/* Desktop top nav */}
+      <nav
+        role="tablist"
+        aria-label="Main navigation"
+        className="hidden md:flex sticky top-0 z-50 items-center justify-between px-8 lg:px-12 h-16"
+        style={{
+          background: "rgba(10,10,10,0.88)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          borderBottom: "1px solid var(--color-border)",
+        }}
       >
-        <TransitionPanel
-          activeIndex={TAB_INDEX[tab]}
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          variants={{
-            enter: { opacity: 0, filter: "blur(4px)" },
-            center: { opacity: 1, filter: "blur(0px)" },
-            exit: { opacity: 0, filter: "blur(4px)" },
+        <span
+          className="text-xs tracking-[0.2em] uppercase"
+          style={{
+            fontFamily: "var(--font-display)",
+            color: "var(--color-gold)",
+            fontWeight: 600,
           }}
         >
-          <TodayScreen
-            onVenue={setSheet}
-            onTab={switchTab}
-            inTrip={inTrip}
-            toggle={toggle}
-            tripCount={trip.length}
-          />
-          <ExploreScreen
-            filter={filter}
-            setFilter={setFilter}
-            onVenue={setSheet}
-            inTrip={inTrip}
-            toggle={toggle}
-          />
-          <TripScreen
-            trip={trip}
-            setTrip={setTrip}
-            toggle={toggle}
-            onVenue={setSheet}
-          />
-          <GroupsScreen
-            onVenue={setSheet}
-            onTab={switchTab}
-            inTrip={inTrip}
-            toggle={toggle}
-          />
-        </TransitionPanel>
+          Mallorca as Local
+        </span>
+        <div className="flex items-center gap-1">
+          {TAB_LABELS.map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                role="tab"
+                aria-selected={active}
+                aria-label={item.label}
+                onClick={() => switchTab(item.id)}
+                className="relative px-5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: active
+                    ? "var(--color-gold)"
+                    : "var(--color-text-muted)",
+                }}
+              >
+                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="desktop-tab-indicator"
+                    className="absolute bottom-0 left-2 right-2 h-[2px] rounded-full"
+                    style={{ background: "var(--color-gold)" }}
+                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                  />
+                )}
+                {item.id === "trip" && trip.length > 0 && (
+                  <span
+                    className="ml-1.5 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold leading-none"
+                    style={{
+                      background: "var(--color-gold)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    {trip.length > 9 ? "9+" : trip.length}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        <div className="w-[120px]" />
+      </nav>
+
+      {/* Content area */}
+      <div
+        ref={scrollRef}
+        className="md:overflow-visible overflow-y-auto overflow-x-hidden"
+        style={{ scrollbarWidth: "none" }}
+      >
+        <div className="max-w-[1200px] mx-auto">
+          <TransitionPanel
+            activeIndex={TAB_INDEX[tab]}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            variants={{
+              enter: { opacity: 0, filter: "blur(4px)" },
+              center: { opacity: 1, filter: "blur(0px)" },
+              exit: { opacity: 0, filter: "blur(4px)" },
+            }}
+          >
+            <TodayScreen
+              onVenue={setSheet}
+              onTab={switchTab}
+              inTrip={inTrip}
+              toggle={toggle}
+              tripCount={trip.length}
+            />
+            <ExploreScreen
+              filter={filter}
+              setFilter={setFilter}
+              onVenue={setSheet}
+              inTrip={inTrip}
+              toggle={toggle}
+            />
+            <TripScreen
+              trip={trip}
+              setTrip={setTrip}
+              toggle={toggle}
+              onVenue={setSheet}
+            />
+            <GroupsScreen
+              onVenue={setSheet}
+              onTab={switchTab}
+              inTrip={inTrip}
+              toggle={toggle}
+            />
+          </TransitionPanel>
+        </div>
       </div>
 
-      <BottomNav tab={tab} setTab={switchTab} tripCount={trip.length} />
+      {/* Mobile bottom nav */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50">
+        <BottomNav tab={tab} setTab={switchTab} tripCount={trip.length} />
+      </div>
 
       <AnimatePresence>
         {sheetVenue && (
@@ -128,7 +207,7 @@ export default function PreviewPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-12 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-full text-sm font-semibold pointer-events-none"
+            className="fixed top-4 md:top-20 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-full text-sm font-semibold pointer-events-none"
             style={{
               fontFamily: "var(--font-display)",
               background: "var(--color-bg-elevated)",
@@ -139,6 +218,9 @@ export default function PreviewPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Mobile bottom padding for nav */}
+      <div className="md:hidden h-16" />
     </div>
   );
 }

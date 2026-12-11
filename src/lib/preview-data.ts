@@ -1,17 +1,33 @@
 import { CLOUDINARY_BASE } from "@/lib/constants";
 
+export type VenueCategory = "food-drinks" | "beach-clubs" | "nightlife" | "experiences";
+export type PublicationStatus = "published" | "draft" | "pending";
+export type VerificationStatus = "verified" | "unverified" | "demo";
+
+export interface MediaSlot {
+  hero?: string;
+  gallery?: string[];
+  logo?: string;
+  avatar?: string;
+}
+
 export interface PreviewVenue {
   slug: string;
   name: string;
-  category: "food-drinks" | "beach-clubs" | "nightlife" | "experiences";
+  category: VenueCategory;
   tagline: string;
   description: string;
   location: string;
   image: string;
+  media?: MediaSlot;
   tags: string[];
   featured?: boolean;
   editorial?: boolean;
   groupFriendly?: boolean;
+  groupTypes?: string[];
+  status?: PublicationStatus;
+  verification?: VerificationStatus;
+  requestable?: boolean;
 }
 
 export const VENUES: PreviewVenue[] = [

@@ -10,9 +10,11 @@ test.describe("Preview — Today screen", () => {
       "Discover more"
     );
     await expect(
-      page.getByText("Mallorca as Local", { exact: true })
+      page.getByText("Mallorca as Local", { exact: true }).first()
     ).toBeVisible();
-    await expect(page.getByText("Magaluf, Mallorca")).toBeVisible();
+    await expect(page.getByText("Magaluf, Mallorca")).toBeVisible({
+      timeout: 5000,
+    });
   });
 
   test("Discovery intents grid renders 4 items", async ({ page }) => {

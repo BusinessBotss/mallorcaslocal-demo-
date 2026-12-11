@@ -130,14 +130,14 @@ export function TripScreen({
   const balances = showExpenses ? calculateBalances(expState) : null;
 
   return (
-    <div className="pt-[max(16px,env(safe-area-inset-top,16px))]">
-      <div className="px-5 pt-4 pb-2 flex items-start justify-between">
+    <div className="pt-[max(16px,env(safe-area-inset-top,16px))] md:pt-4">
+      <div className="px-5 md:px-12 lg:px-16 pt-4 pb-2 flex items-start justify-between">
         <div>
           <TextEffect
             per="word"
             preset="fade-in-blur"
             speedReveal={1.2}
-            className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
+            className="text-[32px] md:text-[42px] tracking-[-0.03em] leading-tight mb-1"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
           >
@@ -203,7 +203,7 @@ export function TripScreen({
       </div>
 
       {/* Travel dates */}
-      <div className="px-5 py-3">
+      <div className="px-5 md:px-12 lg:px-16 py-3">
         <div
           className="rounded-2xl px-4 py-3"
           style={{
@@ -288,7 +288,7 @@ export function TripScreen({
       </div>
 
       {venues.length === 0 ? (
-        <div className="text-center px-8 pt-16 pb-12">
+        <div className="text-center px-8 md:px-12 pt-16 pb-12">
           <div className="mb-6 opacity-15">
             <svg
               width="56"
@@ -319,7 +319,7 @@ export function TripScreen({
           </p>
         </div>
       ) : (
-        <div className="px-5 py-4">
+        <div className="px-5 md:px-12 lg:px-16 py-4">
           <AnimatedGroup
             preset="slide"
             className="rounded-2xl overflow-hidden mb-5"
@@ -403,7 +403,7 @@ export function TripScreen({
       )}
 
       {/* Expense Splitter */}
-      <div className="px-5 pt-6 pb-8">
+      <div className="px-5 md:px-12 lg:px-16 pt-6 pb-8 max-w-[800px]">
         <button
           onClick={() => setShowExpenses(!showExpenses)}
           className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl"

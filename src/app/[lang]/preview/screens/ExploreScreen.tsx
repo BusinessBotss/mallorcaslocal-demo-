@@ -21,13 +21,13 @@ export function ExploreScreen({
   const venues = getVenuesByCategory(filter);
 
   return (
-    <div className="pt-[max(16px,env(safe-area-inset-top,16px))]">
-      <div className="px-5 pt-4 pb-5">
+    <div className="pt-[max(16px,env(safe-area-inset-top,16px))] md:pt-4">
+      <div className="px-5 md:px-12 lg:px-16 pt-4 pb-5">
         <TextEffect
           per="word"
           preset="fade-in-blur"
           speedReveal={1.2}
-          className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
+          className="text-[32px] md:text-[42px] tracking-[-0.03em] leading-tight mb-1"
           as="h1"
           style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
         >
@@ -43,7 +43,7 @@ export function ExploreScreen({
 
       {/* Filter chips */}
       <div
-        className="flex gap-2 px-5 pb-5 overflow-x-auto"
+        className="flex gap-2 px-5 md:px-12 lg:px-16 pb-5 overflow-x-auto"
         style={{ scrollbarWidth: "none" }}
       >
         {CATEGORIES.map((c) => (
@@ -67,11 +67,11 @@ export function ExploreScreen({
         ))}
       </div>
 
-      {/* Venue grid — staggered masonry rhythm */}
+      {/* Venue grid — responsive masonry */}
       <AnimatedGroup
         key={filter}
         preset="blur-slide"
-        className="px-5 pb-8 grid grid-cols-2 gap-3"
+        className="px-5 md:px-12 lg:px-16 pb-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
       >
         {venues.map((v, i) => {
           const isHero = i === 0;
@@ -82,7 +82,10 @@ export function ExploreScreen({
           else if (i > 0 && isOddPair) aspect = isLeft ? "1/1" : "4/5";
 
           return (
-            <div key={v.slug} className={isHero ? "col-span-2" : ""}>
+            <div
+              key={v.slug}
+              className={isHero ? "col-span-2 md:col-span-2" : ""}
+            >
               <ExperienceCard
                 venue={v}
                 aspect={aspect}

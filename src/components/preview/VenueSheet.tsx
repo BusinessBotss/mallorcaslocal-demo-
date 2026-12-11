@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 import { img, type PreviewVenue } from "@/lib/preview-data";
 import { waLink } from "./types";
@@ -15,13 +16,29 @@ export function VenueSheet({
   onToggle: () => void;
   onClose: () => void;
 }) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleKey);
+    sheetRef.current?.focus();
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[100] flex items-end justify-center"
+      className="fixed inset-0 z-[100] flex items-end md:items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label={venue.name}
+      ref={sheetRef}
+      tabIndex={-1}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -35,7 +52,7 @@ export function VenueSheet({
         animate={{ y: 0 }}
         exit={{ y: "100%" }}
         transition={{ type: "spring", damping: 28, stiffness: 300 }}
-        className="relative w-full max-w-[480px] max-h-[88vh] overflow-y-auto rounded-t-[22px]"
+        className="relative w-full max-w-[480px] md:max-w-[560px] max-h-[88vh] overflow-y-auto rounded-t-[22px] md:rounded-[22px]"
         style={{ background: "var(--color-bg-elevated)" }}
       >
         <div

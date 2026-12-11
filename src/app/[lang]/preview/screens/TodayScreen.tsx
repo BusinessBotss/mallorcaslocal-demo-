@@ -42,10 +42,10 @@ export function TodayScreen({
 
   return (
     <>
-      {/* Hero */}
-      <div className="relative h-[560px]">
+      {/* Hero — full-width immersive */}
+      <div className="relative h-[70vh] min-h-[480px] max-h-[700px]">
         <img
-          src={img(HERO_IMG, 960, 1120)}
+          src={img(HERO_IMG, 1920, 1080)}
           alt="Mediterranean coastline at golden hour"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: "center 30%" }}
@@ -57,7 +57,8 @@ export function TodayScreen({
               "linear-gradient(to bottom, rgba(5,5,5,0.5) 0%, rgba(5,5,5,0.05) 30%, rgba(5,5,5,0.5) 65%, var(--color-bg) 100%)",
           }}
         />
-        <div className="absolute top-0 left-0 right-0 px-5 pt-[max(16px,env(safe-area-inset-top,16px))] flex justify-between items-center">
+        {/* Brand — only visible on mobile since desktop has top nav */}
+        <div className="md:hidden absolute top-0 left-0 right-0 px-5 pt-[max(16px,env(safe-area-inset-top,16px))] flex justify-between items-center">
           <TextShimmer
             duration={3}
             spread={2}
@@ -67,13 +68,13 @@ export function TodayScreen({
             Mallorca as Local
           </TextShimmer>
         </div>
-        <div className="absolute bottom-12 left-5 right-5">
+        <div className="absolute bottom-12 md:bottom-16 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
           <TextEffect
             per="word"
             preset="fade-in-blur"
             speedReveal={1.1}
             delay={0.2}
-            className="text-[46px] leading-[0.96] tracking-[-0.04em] mb-4"
+            className="text-[42px] md:text-[64px] lg:text-[72px] leading-[0.96] tracking-[-0.04em] mb-4"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
@@ -83,14 +84,14 @@ export function TodayScreen({
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             transition={{ delay: 0.7, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="h-px w-12 mb-3 origin-left"
+            className="h-px w-12 md:w-16 mb-3 origin-left"
             style={{ background: "var(--color-gold)" }}
           />
           <motion.p
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 0.5, y: 0 }}
             transition={{ delay: 0.9, duration: 0.6 }}
-            className="text-[13px] tracking-[0.02em]"
+            className="text-[13px] md:text-[15px] tracking-[0.02em]"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Magaluf, Mallorca
@@ -98,24 +99,23 @@ export function TodayScreen({
         </div>
       </div>
 
-      {/* Discovery intents */}
-      <div className="px-5 pt-16 pb-2">
+      {/* Discovery intents — responsive grid */}
+      <div className="px-5 md:px-12 lg:px-16 pt-16 pb-2">
         <SectionHeader label="What are you looking for?" />
         <AnimatedGroup
           preset="blur-slide"
-          className="grid grid-cols-2 gap-3"
+          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
         >
-          {DISCOVERY_INTENTS.map((intent, i) => (
+          {DISCOVERY_INTENTS.map((intent) => (
             <button
               key={intent.id}
               onClick={() => onTab("explore")}
-              className="relative rounded-2xl overflow-hidden group text-left"
-              style={{ height: i < 2 ? 170 : 130 }}
+              className="relative rounded-2xl overflow-hidden group text-left h-[150px] md:h-[200px]"
             >
               <img
-                src={img(intent.image, 400, i < 2 ? 340 : 260)}
+                src={img(intent.image, 500, 400)}
                 alt={intent.label}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
                 loading="lazy"
               />
               <div
@@ -136,16 +136,18 @@ export function TodayScreen({
         </AnimatedGroup>
       </div>
 
-      {/* Featured — Carousel */}
+      {/* Featured — Carousel on mobile, grid on desktop */}
       <div className="pt-20 pb-2">
-        <div className="px-5 mb-5">
+        <div className="px-5 md:px-12 lg:px-16 mb-5">
           <SectionHeader
             label="Featured"
             action="See all"
             onAction={() => onTab("explore")}
           />
         </div>
-        <div className="px-5">
+
+        {/* Mobile carousel */}
+        <div className="md:hidden px-5">
           <Carousel>
             <CarouselContent className="gap-3">
               {featured.map((v) => (
@@ -168,38 +170,54 @@ export function TodayScreen({
             </div>
           </Carousel>
         </div>
-      </div>
 
-      {/* Tonight editorial */}
-      <div className="px-5 pt-20 pb-2">
-        <SectionHeader label="Tonight" />
-        <EditorialFeature
-          venue={getVenue("bcm-nightlife")!}
-          headline="Where the night begins"
-          onTap={() => onVenue("bcm-nightlife")}
-        />
-        <div className="grid grid-cols-2 gap-3 mt-4">
-          <ExperienceCard
-            venue={getVenue("social-club")!}
-            aspect="4/5"
-            compact
-            onTap={() => onVenue("social-club")}
-            inTrip={inTrip("social-club")}
-            onToggle={() => toggle("social-club")}
-          />
-          <ExperienceCard
-            venue={getVenue("tabana")!}
-            aspect="4/5"
-            compact
-            onTap={() => onVenue("tabana")}
-            inTrip={inTrip("tabana")}
-            onToggle={() => toggle("tabana")}
-          />
+        {/* Desktop grid */}
+        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 px-12 lg:px-16">
+          {featured.map((v) => (
+            <ExperienceCard
+              key={v.slug}
+              venue={v}
+              aspect="3/4"
+              onTap={() => onVenue(v.slug)}
+              inTrip={inTrip(v.slug)}
+              onToggle={() => toggle(v.slug)}
+            />
+          ))}
         </div>
       </div>
 
-      {/* Hidden Gems — editorial section */}
-      <div className="px-5 pt-20 pb-2">
+      {/* Tonight editorial — responsive layout */}
+      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+        <SectionHeader label="Tonight" />
+        <div className="md:grid md:grid-cols-2 md:gap-6 lg:gap-8">
+          <EditorialFeature
+            venue={getVenue("bcm-nightlife")!}
+            headline="Where the night begins"
+            onTap={() => onVenue("bcm-nightlife")}
+          />
+          <div className="grid grid-cols-2 gap-3 mt-4 md:mt-0">
+            <ExperienceCard
+              venue={getVenue("social-club")!}
+              aspect="4/5"
+              compact
+              onTap={() => onVenue("social-club")}
+              inTrip={inTrip("social-club")}
+              onToggle={() => toggle("social-club")}
+            />
+            <ExperienceCard
+              venue={getVenue("tabana")!}
+              aspect="4/5"
+              compact
+              onTap={() => onVenue("tabana")}
+              inTrip={inTrip("tabana")}
+              onToggle={() => toggle("tabana")}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Hidden Gems — responsive masonry */}
+      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
         <SectionHeader label="Hidden Gems" />
         <p
           className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
@@ -207,15 +225,15 @@ export function TodayScreen({
         >
           Beyond the tourist trail — places locals love
         </p>
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
           {hiddenGems.map((gem, i) => (
             <div
               key={gem.slug}
-              className="relative rounded-2xl overflow-hidden group"
-              style={{ height: i === 0 ? 240 : 180 }}
+              className={`relative rounded-2xl overflow-hidden group ${i === 0 ? "md:col-span-2" : ""}`}
+              style={{ height: i === 0 ? 300 : 220 }}
             >
               <img
-                src={img(gem.image, 800, i === 0 ? 480 : 360)}
+                src={img(gem.image, i === 0 ? 1200 : 700, i === 0 ? 600 : 440)}
                 alt={gem.name}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 loading="lazy"
@@ -239,7 +257,7 @@ export function TodayScreen({
                   {gem.collection}
                 </p>
                 <h3
-                  className="text-[20px] font-bold text-white tracking-tight leading-tight"
+                  className="text-[20px] md:text-[24px] font-bold text-white tracking-tight leading-tight"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {gem.name}
@@ -256,17 +274,17 @@ export function TodayScreen({
         </div>
       </div>
 
-      {/* Groups CTA */}
-      <div className="px-5 pt-20 pb-2">
+      {/* Groups CTA — full width banner */}
+      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
         <SectionHeader label="Group trips" />
         <button
           onClick={() => onTab("groups")}
-          className="relative w-full h-[240px] rounded-2xl overflow-hidden text-left group"
+          className="relative w-full h-[260px] md:h-[320px] rounded-2xl overflow-hidden text-left group"
         >
           <img
-            src={img("v1774107981/6_iivrjt.png", 800, 480)}
+            src={img("v1774107981/6_iivrjt.png", 1600, 640)}
             alt="Group celebrations"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-active:scale-105"
             loading="lazy"
           />
           <div
@@ -276,7 +294,7 @@ export function TodayScreen({
                 "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
             }}
           />
-          <div className="absolute bottom-6 left-5 right-5">
+          <div className="absolute bottom-6 md:bottom-8 left-5 md:left-8 right-5 md:right-8">
             <p
               className="text-[10px] tracking-[0.14em] uppercase mb-2.5"
               style={{
@@ -288,7 +306,7 @@ export function TodayScreen({
               Stag / Hen / Birthdays
             </p>
             <h3
-              className="text-[26px] tracking-[-0.03em] text-white leading-tight"
+              className="text-[26px] md:text-[36px] tracking-[-0.03em] text-white leading-tight"
               style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
             >
               Plan your perfect weekend
@@ -299,9 +317,9 @@ export function TodayScreen({
 
       {/* Trip summary nudge with WhatsApp CTA */}
       {tripCount > 0 && (
-        <div className="px-5 pt-20 pb-2">
+        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
           <div
-            className="rounded-2xl overflow-hidden"
+            className="rounded-2xl overflow-hidden max-w-[600px]"
             style={{
               background: "var(--color-bg-elevated)",
               border: "1px solid var(--color-border-gold)",
@@ -368,7 +386,55 @@ export function TodayScreen({
         </div>
       )}
 
-      <div className="h-8" />
+      {/* Image placeholder section — strategic slots for future business images */}
+      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+        <SectionHeader label="Coming Soon" />
+        <p
+          className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
+          Local businesses joining the experience
+        </p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+          {[1, 2, 3, 4].map((n) => (
+            <div
+              key={n}
+              className="relative rounded-2xl overflow-hidden"
+              style={{
+                aspectRatio: "3/4",
+                background:
+                  "linear-gradient(135deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.02) 100%)",
+                border: "1px solid var(--color-border)",
+              }}
+            >
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-30">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <circle cx="8.5" cy="8.5" r="1.5" />
+                  <path d="M21 15l-5-5L5 21" />
+                </svg>
+                <span
+                  className="text-[11px] tracking-[0.08em] uppercase"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Your business
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="h-8 md:h-16" />
     </>
   );
 }
