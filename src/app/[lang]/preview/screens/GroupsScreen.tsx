@@ -16,6 +16,40 @@ import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { WhatsAppCTA } from "@/components/preview/WhatsAppCTA";
 import type { Tab } from "@/components/preview/types";
 
+const GROUP_CARDS = [
+  {
+    label: "Stag Party",
+    sub: "Nightlife, boats, watersports",
+    img: "v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png",
+    alt: "Stag party nightlife",
+  },
+  {
+    label: "Hen Party",
+    sub: "Beach clubs, dining, wellness",
+    img: "v1774107981/6_iivrjt.png",
+    alt: "Hen party celebration",
+  },
+  {
+    label: "Birthday",
+    sub: "Sunset boats, restaurants, clubs",
+    img: "v1774300396/28_dwfybr.png",
+    alt: "Birthday celebration",
+  },
+  {
+    label: "Corporate",
+    sub: "Team building, dining, events",
+    img: "v1774300388/23_fhkqnz.png",
+    alt: "Corporate event",
+  },
+];
+
+const STEPS = [
+  { n: 1, label: "Discover", desc: "Browse experiences by category or group type" },
+  { n: 2, label: "Select", desc: "Pick activities for your perfect weekend" },
+  { n: 3, label: "Plan", desc: "Build your itinerary, we handle the rest" },
+  { n: 4, label: "Request", desc: "Confirm on request via WhatsApp" },
+];
+
 export function GroupsScreen({
   onVenue,
   onTab,
@@ -32,8 +66,8 @@ export function GroupsScreen({
 
   return (
     <>
-      {/* Groups hero — full-width cinematic */}
-      <div className="relative h-[420px] md:h-[520px]">
+      {/* Hero — cinematic */}
+      <div className="relative h-[400px] md:h-[500px]">
         <img
           src={img("v1774107981/6_iivrjt.png", 1920, 1040)}
           alt="Group celebrations on the Mediterranean"
@@ -43,25 +77,25 @@ export function GroupsScreen({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.15) 35%, rgba(5,5,5,0.7) 75%, var(--color-bg) 100%)",
+              "linear-gradient(to bottom, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.1) 30%, rgba(5,5,5,0.65) 70%, var(--color-bg) 100%)",
           }}
         />
-        <div className="absolute bottom-10 md:bottom-14 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
+        <div className="absolute bottom-8 md:bottom-12 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
           <p
-            className="text-[10px] tracking-[0.14em] uppercase mb-3 font-semibold"
+            className="text-[10px] tracking-[0.16em] uppercase mb-2.5 font-semibold"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
             }}
           >
-            Stag / Hen / Birthdays / Corporate
+            Groups &amp; Celebrations
           </p>
           <TextEffect
             per="word"
             preset="fade-in-blur"
             speedReveal={1.1}
             delay={0.15}
-            className="text-[40px] md:text-[56px] leading-[0.98] tracking-[-0.04em]"
+            className="text-[36px] md:text-[52px] leading-[0.96] tracking-[-0.04em]"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
@@ -71,134 +105,168 @@ export function GroupsScreen({
       </div>
 
       <div className="px-5 md:px-12 lg:px-16">
-        {/* Stag & Hen prominent entry — 2-col on mobile, 4-col on desktop */}
-        <div className="py-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-            {[
-              { label: "Stag Party", img: "v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png", alt: "Stag party nightlife" },
-              { label: "Hen Party", img: "v1774107981/6_iivrjt.png", alt: "Hen party celebration" },
-              { label: "Birthday", img: "v1774300396/28_dwfybr.png", alt: "Birthday celebration" },
-              { label: "Corporate", img: "v1774300396/28_dwfybr.png", alt: "Corporate event" },
-            ].map((card) => (
-              <button
-                key={card.label}
-                onClick={() => setShowPlanner(true)}
-                className="relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden text-left group"
-              >
-                <img
-                  src={img(card.img, 500, 440)}
-                  alt={card.alt}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
-                  }}
-                />
-                <div className="absolute bottom-4 left-4 right-4">
-                  <h3
-                    className="text-[20px] font-bold tracking-tight leading-tight text-white"
+        {/* Group type cards — 2x2 mobile, 4-col desktop */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 24 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-40px" }}
+        >
+          <div className="py-6 md:py-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+              {GROUP_CARDS.map((card) => (
+                <button
+                  key={card.label}
+                  onClick={() => setShowPlanner(true)}
+                  className="relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden text-left group"
+                >
+                  <img
+                    src={img(card.img, 500, 440)}
+                    alt={card.alt}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.3) 55%, rgba(201,169,110,0.08) 100%)",
+                    }}
+                  />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <h3
+                      className="text-[18px] md:text-[20px] font-bold tracking-tight leading-tight text-white"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {card.label}
+                    </h3>
+                    <p
+                      className="text-[11px] opacity-50 mt-0.5 leading-snug"
+                      style={{ fontFamily: "var(--font-body)" }}
+                    >
+                      {card.sub}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        </InView>
+
+        {/* How it works — editorial timeline */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-40px" }}
+        >
+          <div className="pb-8 md:pb-10">
+            <SectionHeader label="How it works" />
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mt-4 md:mt-5">
+              {STEPS.map((s, i) => (
+                <div key={s.n}>
+                  <div className="flex items-center mb-2 md:mb-3">
+                    <div
+                      className="w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] md:text-[12px] font-bold"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        background: "var(--color-gold)",
+                        color: "var(--color-bg)",
+                      }}
+                    >
+                      {s.n}
+                    </div>
+                    {i < 3 && (
+                      <div
+                        className="hidden md:block h-px flex-1 ml-3"
+                        style={{ background: "var(--color-border-gold)" }}
+                      />
+                    )}
+                  </div>
+                  <p
+                    className="text-[13px] md:text-[15px] font-bold"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
-                    {card.label}
-                  </h3>
+                    {s.label}
+                  </p>
                   <p
-                    className="text-[11px] opacity-50 mt-0.5"
+                    className="text-[11px] md:text-[12px] opacity-50 mt-0.5 md:mt-1 leading-relaxed"
                     style={{ fontFamily: "var(--font-body)" }}
                   >
-                    Build your weekend
+                    {s.desc}
                   </p>
                 </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* How it works — responsive */}
-        <div className="flex items-start py-6 max-w-[600px] md:max-w-none">
-          {["Discover", "Select", "Plan", "Request"].map((step, i) => (
-            <div key={step} className="flex-1 flex flex-col items-center">
-              <div className="flex items-center w-full">
-                <div
-                  className="h-px flex-1"
-                  style={{
-                    background: i === 0 ? "transparent" : "var(--color-border-gold)",
-                  }}
-                />
-                <div
-                  className="w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] md:text-[12px] font-bold"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    background: "var(--color-gold)",
-                    color: "var(--color-bg)",
-                  }}
-                >
-                  {i + 1}
-                </div>
-                <div
-                  className="h-px flex-1"
-                  style={{
-                    background: i === 3 ? "transparent" : "var(--color-border-gold)",
-                  }}
-                />
-              </div>
-              <p
-                className="text-[11px] md:text-[13px] font-semibold mt-2"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {step}
-              </p>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        </InView>
 
-        {/* Build Your Weekend planner */}
-        <div className="max-w-[800px]">
-          {showPlanner ? (
-            <WeekendPlanner
-              groupVenues={groupVenues}
-              inTrip={inTrip}
-              toggle={toggle}
-              onVenue={onVenue}
-              onClose={() => setShowPlanner(false)}
-            />
-          ) : (
-            <button
-              onClick={() => setShowPlanner(true)}
-              className="w-full py-4 rounded-2xl text-[14px] font-bold mb-6 transition-all hover:border-[var(--color-gold)] active:scale-[0.97]"
-              style={{
-                fontFamily: "var(--font-display)",
-                border: "1px solid var(--color-border-gold)",
-                color: "var(--color-gold)",
-              }}
-            >
-              Build Your Weekend
-            </button>
-          )}
-        </div>
-
-        {/* Group activities grid — responsive */}
-        <SectionHeader label="Activities" />
-        <AnimatedGroup
-          preset="blur-slide"
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 pb-6"
+        {/* Weekend planner */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-40px" }}
         >
-          {groupVenues.slice(0, 8).map((v) => (
-            <ExperienceCard
-              key={v.slug}
-              venue={v}
-              aspect="3/4"
-              onTap={() => onVenue(v.slug)}
-              inTrip={inTrip(v.slug)}
-              onToggle={() => toggle(v.slug)}
-            />
-          ))}
-        </AnimatedGroup>
+          <div className="max-w-[800px] pb-6">
+            {showPlanner ? (
+              <WeekendPlanner
+                groupVenues={groupVenues}
+                inTrip={inTrip}
+                toggle={toggle}
+                onVenue={onVenue}
+                onClose={() => setShowPlanner(false)}
+              />
+            ) : (
+              <button
+                onClick={() => setShowPlanner(true)}
+                className="w-full py-4 rounded-2xl text-[14px] font-bold transition-all hover:border-[var(--color-gold)] active:scale-[0.97]"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  border: "1px solid var(--color-border-gold)",
+                  color: "var(--color-gold)",
+                }}
+              >
+                Build Your Weekend
+              </button>
+            )}
+          </div>
+        </InView>
 
-        {/* More for your group */}
-        {groupVenues.length > 8 && (
+        {/* Group activities */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 24 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-40px" }}
+        >
+          <div>
+            <SectionHeader label="Group Activities" />
+            {/* Mobile: 2-col, Desktop: balanced grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 pb-6">
+              {groupVenues.slice(0, 6).map((v) => (
+                <ExperienceCard
+                  key={v.slug}
+                  venue={v}
+                  aspect="3/4"
+                  onTap={() => onVenue(v.slug)}
+                  inTrip={inTrip(v.slug)}
+                  onToggle={() => toggle(v.slug)}
+                />
+              ))}
+            </div>
+          </div>
+        </InView>
+
+        {/* More activities — horizontal scroll */}
+        {groupVenues.length > 6 && (
           <InView
             variants={{
               hidden: { opacity: 0, y: 20 },
@@ -207,14 +275,17 @@ export function GroupsScreen({
             transition={{ duration: 0.5, ease: "easeOut" }}
             viewOptions={{ once: true, margin: "-40px" }}
           >
-            <div className="pt-6">
+            <div className="pb-6">
               <SectionHeader label="More for your group" />
               <div
-                className="flex gap-3 md:gap-4 overflow-x-auto pb-6"
+                className="flex gap-3 md:gap-4 overflow-x-auto pb-4"
                 style={{ scrollbarWidth: "none" }}
               >
-                {groupVenues.slice(8).map((v) => (
-                  <div key={v.slug} className="flex-shrink-0 w-[200px] md:w-[240px]">
+                {groupVenues.slice(6).map((v) => (
+                  <div
+                    key={v.slug}
+                    className="flex-shrink-0 w-[200px] md:w-[240px]"
+                  >
                     <ExperienceCard
                       venue={v}
                       aspect="4/5"
@@ -230,13 +301,22 @@ export function GroupsScreen({
           </InView>
         )}
 
-        {/* WhatsApp Group CTA */}
-        <div className="pb-8 max-w-[600px]">
-          <WhatsAppCTA
-            message="Hi! I'm planning a group trip to Mallorca. Can you help with activities and availability?"
-            label="Request Group Package"
-          />
-        </div>
+        {/* WhatsApp CTA */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 16 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-20px" }}
+        >
+          <div className="pb-8 max-w-[600px]">
+            <WhatsAppCTA
+              message="Hi! I'm planning a group trip to Mallorca. Can you help with activities and availability?"
+              label="Request Group Package"
+            />
+          </div>
+        </InView>
       </div>
     </>
   );

@@ -5,6 +5,18 @@ import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { CATEGORIES, getVenuesByCategory } from "@/lib/preview-data";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
 
+function balancedSpan(index: number, total: number): string {
+  const remainder = total % 3;
+  if (remainder === 1 && index === total - 1) return "col-span-2 md:col-span-3";
+  return "";
+}
+
+function balancedAspect(index: number, total: number): string {
+  const remainder = total % 3;
+  if (remainder === 1 && index === total - 1) return "21/9";
+  return "3/4";
+}
+
 export function ExploreScreen({
   filter,
   setFilter,
@@ -67,35 +79,23 @@ export function ExploreScreen({
         ))}
       </div>
 
-      {/* Venue grid — responsive masonry */}
+      {/* Responsive grid: 2-col mobile, 3-col desktop with balanced last row */}
       <AnimatedGroup
         key={filter}
         preset="blur-slide"
-        className="px-5 md:px-12 lg:px-16 pb-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4"
+        className="px-5 md:px-12 lg:px-16 pb-8 grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4"
       >
-        {venues.map((v, i) => {
-          const isHero = i === 0;
-          const isOddPair = Math.floor((i - 1) / 2) % 2 === 1;
-          const isLeft = i % 2 === 1;
-          let aspect = "3/4";
-          if (isHero) aspect = "16/9";
-          else if (i > 0 && isOddPair) aspect = isLeft ? "1/1" : "4/5";
-
-          return (
-            <div
-              key={v.slug}
-              className={isHero ? "col-span-2 md:col-span-2" : ""}
-            >
-              <ExperienceCard
-                venue={v}
-                aspect={aspect}
-                onTap={() => onVenue(v.slug)}
-                inTrip={inTrip(v.slug)}
-                onToggle={() => toggle(v.slug)}
-              />
-            </div>
-          );
-        })}
+        {venues.map((v, i) => (
+          <div key={v.slug} className={balancedSpan(i, venues.length)}>
+            <ExperienceCard
+              venue={v}
+              aspect={balancedAspect(i, venues.length)}
+              onTap={() => onVenue(v.slug)}
+              inTrip={inTrip(v.slug)}
+              onToggle={() => toggle(v.slug)}
+            />
+          </div>
+        ))}
       </AnimatedGroup>
     </div>
   );

@@ -1,73 +1,12 @@
 import { Metadata } from "next";
 import { CLOUDINARY_BASE, WHATSAPP_BASE_URL, SITE_NAME } from "@/lib/constants";
-import { VENUES, CATEGORIES, img } from "@/lib/preview-data";
+import { VENUES, img } from "@/lib/preview-data";
 
 export const metadata: Metadata = {
   title: `Partner with ${SITE_NAME} — Reach International Visitors`,
   description:
     "Join Mallorca as Local and connect your business with curated international visitors looking for authentic Mediterranean experiences.",
 };
-
-const STATS = [
-  { value: "7", label: "Languages" },
-  { value: "13+", label: "Curated Venues" },
-  { value: "5", label: "Group Types" },
-  { value: "24/7", label: "WhatsApp Concierge" },
-];
-
-const BENEFITS = [
-  {
-    title: "Curated Visibility",
-    description:
-      "Your venue featured alongside hand-selected Mediterranean experiences, not lost in a sea of generic listings.",
-  },
-  {
-    title: "International Reach",
-    description:
-      "Our platform speaks seven languages, connecting you directly with visitors from across Europe and beyond.",
-  },
-  {
-    title: "Group Bookings",
-    description:
-      "Stag parties, hen weekends, birthdays, corporate retreats — we bring qualified groups directly to your door.",
-  },
-  {
-    title: "Zero Upfront Cost",
-    description:
-      "No listing fees, no monthly subscriptions. We grow together with performance-based partnerships.",
-  },
-  {
-    title: "Quality Traffic",
-    description:
-      "Every inquiry comes through personal WhatsApp concierge, meaning higher intent and better conversion than open marketplaces.",
-  },
-  {
-    title: "Brand Control",
-    description:
-      "You approve every photo, description, and offer. Your brand is presented exactly how you want it.",
-  },
-];
-
-const STEPS = [
-  {
-    step: "01",
-    title: "Connect",
-    description:
-      "Reach out via WhatsApp. We'll discuss your venue, your audience, and how we can work together.",
-  },
-  {
-    step: "02",
-    title: "Curate",
-    description:
-      "We photograph your space, craft your listing in seven languages, and position you within our discovery experience.",
-  },
-  {
-    step: "03",
-    title: "Convert",
-    description:
-      "Visitors discover your venue through our curated platform and book directly through our WhatsApp concierge.",
-  },
-];
 
 const CATEGORY_LABELS: Record<string, string> = {
   "food-drinks": "Food & Drinks",
@@ -83,13 +22,30 @@ function cl(publicId: string, w = 800, h?: number): string {
   return `${CLOUDINARY_BASE}/${t}/${publicId}`;
 }
 
+const WA_SVG = (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+  </svg>
+);
+
+const PARTNER_WA = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent("Hi! I'm interested in partnering with Mallorca as Local. I'd like to learn more about listing my venue.")}`;
+
 export default async function PartnersPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang } = await params;
-  const categoryIds = ["beach-clubs", "food-drinks", "nightlife", "experiences"];
+  const demoVenue = VENUES[0];
+  const venuesByCategory = Object.entries(
+    VENUES.reduce(
+      (acc, v) => {
+        (acc[v.category] ??= []).push(v);
+        return acc;
+      },
+      {} as Record<string, typeof VENUES>
+    )
+  );
 
   return (
     <div
@@ -99,25 +55,23 @@ export default async function PartnersPage({
         fontFamily: "var(--font-body)",
       }}
     >
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(135deg, rgba(201,169,110,0.08) 0%, transparent 50%, rgba(201,169,110,0.04) 100%)",
-          }}
+      {/* ── Hero: cinematic photo with editorial overlay ── */}
+      <section className="relative h-[520px] md:h-[600px] overflow-hidden">
+        <img
+          src={cl("v1774300388/23_fhkqnz.png", 1920, 1080)}
+          alt="Mediterranean venue terrace"
+          className="absolute inset-0 w-full h-full object-cover"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,169,110,0.06) 0%, transparent 70%)",
+              "linear-gradient(to bottom, rgba(5,5,5,0.5) 0%, rgba(5,5,5,0.2) 30%, rgba(5,5,5,0.7) 70%, var(--color-bg) 100%)",
           }}
         />
-        <div className="relative max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16 pt-16 md:pt-24 pb-16 md:pb-20">
+        <div className="absolute bottom-10 md:bottom-16 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[760px]">
           <p
-            className="text-xs tracking-[0.25em] uppercase mb-6"
+            className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-3"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
@@ -127,71 +81,66 @@ export default async function PartnersPage({
             Partnership Programme
           </p>
           <h1
-            className="text-[36px] md:text-[56px] lg:text-[64px] leading-[1.05] tracking-tight mb-6"
+            className="text-[34px] md:text-[52px] lg:text-[60px] leading-[1.02] tracking-[-0.03em] mb-4 md:mb-5"
             style={{
               fontFamily: "var(--font-display)",
-              fontWeight: 800,
-              color: "var(--color-text-primary)",
+              fontWeight: 200,
             }}
           >
-            Grow Your Business
-            <br />
-            <span style={{ color: "var(--color-gold)" }}>
-              with Mallorca as Local
-            </span>
+            Put your venue in front of
+            <br className="hidden md:block" />
+            <span style={{ fontWeight: 800 }}>international visitors</span>
           </h1>
           <p
-            className="text-[17px] md:text-[20px] leading-relaxed max-w-[600px] mb-10"
+            className="text-[15px] md:text-[17px] leading-relaxed max-w-[520px] mb-8"
             style={{
               fontWeight: 300,
               color: "var(--color-text-secondary)",
-              letterSpacing: "-0.01em",
             }}
           >
-            Join our curated platform connecting premium Mediterranean venues
-            with international visitors who want authentic local experiences.
+            A curated platform in seven languages. No listing fees. Every booking
+            confirmed on request via WhatsApp.
           </p>
           <a
-            href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent("Hi! I'm interested in partnering with Mallorca as Local. I'd like to learn more about listing my venue.")}`}
+            href={PARTNER_WA}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-[15px] font-semibold transition-all duration-300 hover:scale-[1.02]"
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[14px] font-semibold transition-all duration-300 hover:scale-[1.02]"
             style={{
               fontFamily: "var(--font-display)",
               background: "var(--color-gold)",
               color: "var(--color-bg)",
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-            </svg>
+            {WA_SVG}
             Start a Conversation
           </a>
         </div>
       </section>
 
-      {/* Stats bar */}
+      {/* ── Stats ribbon ── */}
       <section
         className="border-y"
         style={{ borderColor: "var(--color-border)" }}
       >
         <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
-          <div className="grid grid-cols-2 md:grid-cols-4">
-            {STATS.map((stat, i) => (
+          <div className="flex flex-wrap">
+            {[
+              { value: "7", label: "Languages" },
+              { value: `${VENUES.length}`, label: "Curated Venues" },
+              { value: "5", label: "Group Types" },
+              { value: "24/7", label: "WhatsApp Concierge" },
+            ].map((stat, i) => (
               <div
                 key={stat.label}
-                className="py-8 md:py-10 text-center"
+                className="w-1/2 md:w-1/4 py-7 md:py-9 text-center"
                 style={{
-                  borderRight:
-                    i < STATS.length - 1 && (i < 1 || i === 2)
-                      ? "1px solid var(--color-border)"
-                      : undefined,
-                  borderBottom:
-                    i < 2 ? "1px solid var(--color-border)" : undefined,
+                  borderRight: i % 2 === 0 ? "1px solid var(--color-border)" : i < 2 ? "none" : undefined,
+                  borderBottom: i < 2 ? "1px solid var(--color-border)" : undefined,
                 }}
               >
                 <p
-                  className="text-[32px] md:text-[40px] font-bold tracking-tight"
+                  className="text-[28px] md:text-[36px] font-bold tracking-tight"
                   style={{
                     fontFamily: "var(--font-display)",
                     color: "var(--color-gold)",
@@ -200,7 +149,7 @@ export default async function PartnersPage({
                   {stat.value}
                 </p>
                 <p
-                  className="text-[13px] mt-1 tracking-wide uppercase"
+                  className="text-[11px] md:text-[12px] mt-0.5 tracking-[0.12em] uppercase"
                   style={{
                     fontFamily: "var(--font-display)",
                     color: "var(--color-text-muted)",
@@ -215,111 +164,353 @@ export default async function PartnersPage({
         </div>
       </section>
 
-      {/* Why Partner */}
-      <section className="py-16 md:py-24">
+      {/* ── How customers see your venue ── */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
+          <div className="md:grid md:grid-cols-2 md:gap-12 lg:gap-16 items-center">
+            {/* Demo card */}
+            <div className="relative mb-8 md:mb-0">
+              <div className="relative rounded-[20px] overflow-hidden aspect-[4/5] max-w-[400px] mx-auto md:mx-0">
+                <img
+                  src={cl(demoVenue.image, 600, 750)}
+                  alt={`${demoVenue.name} — example listing`}
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.15) 50%, transparent 100%)",
+                  }}
+                />
+                <div className="absolute top-4 right-4">
+                  <span
+                    className="px-3 py-1 rounded-full text-[10px] tracking-[0.1em] uppercase font-semibold"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      background: "rgba(201,169,110,0.9)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    On request
+                  </span>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
+                  <p
+                    className="text-[10px] tracking-[0.14em] uppercase mb-1"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: "var(--color-gold)",
+                      fontWeight: 500,
+                    }}
+                  >
+                    {demoVenue.location}
+                  </p>
+                  <h3
+                    className="text-[22px] md:text-[26px] font-bold tracking-tight leading-snug"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {demoVenue.name}
+                  </h3>
+                  <p
+                    className="text-[13px] mt-1.5 leading-relaxed"
+                    style={{
+                      fontWeight: 300,
+                      color: "var(--color-text-secondary)",
+                    }}
+                  >
+                    {demoVenue.tagline}
+                  </p>
+                  <div className="flex gap-1.5 mt-3 flex-wrap">
+                    {demoVenue.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full text-[10px]"
+                        style={{
+                          background: "rgba(255,255,255,0.08)",
+                          color: "var(--color-text-secondary)",
+                          fontFamily: "var(--font-display)",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <p
+                className="mt-3 text-center md:text-left text-[11px] italic"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Demonstration listing — this is how your venue could appear
+              </p>
+            </div>
+
+            {/* Editorial text */}
+            <div>
+              <p
+                className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-4"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "var(--color-gold)",
+                  fontWeight: 600,
+                }}
+              >
+                How Customers See You
+              </p>
+              <h2
+                className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-5"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontWeight: 800,
+                }}
+              >
+                Not a directory listing.
+                <br />
+                A curated experience.
+              </h2>
+              <div className="space-y-4">
+                {[
+                  {
+                    title: "Professional photography",
+                    text: "We visit your venue, capture what makes it unique, and present it at its best.",
+                  },
+                  {
+                    title: "Seven language translations",
+                    text: "English, Spanish, German, French, Italian, Arabic and Russian. Each visitor reads your listing in their language.",
+                  },
+                  {
+                    title: "On-request model",
+                    text: "No public pricing, no unverified availability. Every inquiry comes through personal WhatsApp concierge.",
+                  },
+                  {
+                    title: "Brand control",
+                    text: "You approve every photo, description and offer before it goes live.",
+                  },
+                ].map((item) => (
+                  <div key={item.title}>
+                    <h3
+                      className="text-[14px] font-bold mb-0.5"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {item.title}
+                    </h3>
+                    <p
+                      className="text-[13px] leading-relaxed"
+                      style={{
+                        fontWeight: 300,
+                        color: "var(--color-text-secondary)",
+                      }}
+                    >
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Customer Journey ── */}
+      <section
+        className="py-14 md:py-20"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(201,169,110,0.03) 0%, transparent 100%)",
+        }}
+      >
         <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
           <p
-            className="text-xs tracking-[0.25em] uppercase mb-4"
+            className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-4"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
               fontWeight: 600,
             }}
           >
-            Why Partner With Us
+            The Customer Journey
           </p>
           <h2
-            className="text-[28px] md:text-[42px] leading-tight tracking-tight mb-12 md:mb-16"
+            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-10 md:mb-14"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
-              color: "var(--color-text-primary)",
             }}
           >
-            Built for quality,
+            From discovery to booking —
             <br />
-            not quantity
+            every step on request
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {BENEFITS.map((benefit) => (
-              <div
-                key={benefit.title}
-                className="p-6 md:p-8 rounded-[20px] transition-colors duration-300"
-                style={{
-                  background: "var(--color-bg-card)",
-                  border: "1px solid var(--color-border)",
-                }}
-              >
+          {/* Mobile: vertical */}
+          <div className="md:hidden space-y-6">
+            {[
+              {
+                n: "01",
+                title: "Discover",
+                desc: "Visitors browse curated experiences by category, mood or group type — in their own language.",
+              },
+              {
+                n: "02",
+                title: "Explore",
+                desc: "Venue photography, descriptions and tags help visitors imagine the experience before they ask.",
+              },
+              {
+                n: "03",
+                title: "Add to trip",
+                desc: "Visitors save your venue to their personalised trip plan alongside other Mallorca experiences.",
+              },
+              {
+                n: "04",
+                title: "Request via WhatsApp",
+                desc: "One tap sends their plan to our concierge. We coordinate with you, confirm availability and details.",
+              },
+            ].map((step) => (
+              <div key={step.n} className="flex gap-4">
+                <div className="flex-shrink-0">
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-[12px] font-bold"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      background: "var(--color-gold)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    {step.n}
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    className="text-[16px] font-bold mb-1"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {step.title}
+                  </h3>
+                  <p
+                    className="text-[13px] leading-relaxed"
+                    style={{
+                      fontWeight: 300,
+                      color: "var(--color-text-secondary)",
+                    }}
+                  >
+                    {step.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop: horizontal with connectors */}
+          <div className="hidden md:grid md:grid-cols-4 gap-6">
+            {[
+              {
+                n: "01",
+                title: "Discover",
+                desc: "Visitors browse curated experiences by category, mood or group type — in their own language.",
+              },
+              {
+                n: "02",
+                title: "Explore",
+                desc: "Venue photography, descriptions and tags help visitors imagine the experience before they ask.",
+              },
+              {
+                n: "03",
+                title: "Add to trip",
+                desc: "Visitors save your venue to their personalised trip plan alongside other Mallorca experiences.",
+              },
+              {
+                n: "04",
+                title: "Request via WhatsApp",
+                desc: "One tap sends their plan to our concierge. We coordinate with you, confirm availability and details.",
+              },
+            ].map((step, i) => (
+              <div key={step.n}>
+                <div className="flex items-center mb-4">
+                  <div
+                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-[12px] font-bold"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      background: "var(--color-gold)",
+                      color: "var(--color-bg)",
+                    }}
+                  >
+                    {step.n}
+                  </div>
+                  {i < 3 && (
+                    <div
+                      className="h-px flex-1 ml-3"
+                      style={{ background: "var(--color-border-gold)" }}
+                    />
+                  )}
+                </div>
                 <h3
-                  className="text-[17px] mb-3 tracking-tight"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 700,
-                    color: "var(--color-text-primary)",
-                  }}
+                  className="text-[16px] font-bold mb-1.5"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
-                  {benefit.title}
+                  {step.title}
                 </h3>
                 <p
-                  className="text-[14px] leading-relaxed"
+                  className="text-[13px] leading-relaxed"
                   style={{
                     fontWeight: 300,
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  {benefit.description}
+                  {step.desc}
                 </p>
               </div>
             ))}
           </div>
+
+          <p
+            className="mt-10 text-[12px] text-center md:text-left"
+            style={{ color: "var(--color-text-muted)", fontStyle: "italic" }}
+          >
+            All bookings are confirmed on request. No public pricing, no
+            automated checkout.
+          </p>
         </div>
       </section>
 
-      {/* Category Showcase */}
-      <section
-        className="py-16 md:py-24"
-        style={{
-          background:
-            "linear-gradient(180deg, transparent 0%, rgba(201,169,110,0.03) 50%, transparent 100%)",
-        }}
-      >
+      {/* ── Category showcase with photography ── */}
+      <section className="py-14 md:py-20">
         <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
           <p
-            className="text-xs tracking-[0.25em] uppercase mb-4"
+            className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-4"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
               fontWeight: 600,
             }}
           >
-            Featured Categories
+            Where Your Venue Fits
           </p>
           <h2
-            className="text-[28px] md:text-[42px] leading-tight tracking-tight mb-12 md:mb-16"
+            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-10 md:mb-14"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
-              color: "var(--color-text-primary)",
             }}
           >
-            Where your venue fits
+            Four curated categories
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {categoryIds.map((catId) => {
-              const venues = VENUES.filter((v) => v.category === catId);
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+            {venuesByCategory.map(([catId, catVenues]) => {
               const label = CATEGORY_LABELS[catId] ?? catId;
-              const heroVenue = venues[0];
+              const hero = catVenues[0];
               return (
                 <div
                   key={catId}
-                  className="group relative overflow-hidden rounded-[20px] h-[260px] md:h-[320px]"
+                  className="group relative overflow-hidden rounded-[20px] h-[240px] md:h-[300px]"
                 >
-                  {heroVenue && (
+                  {hero && (
                     <img
-                      src={cl(heroVenue.image, 800, 500)}
-                      alt=""
+                      src={cl(hero.image, 800, 500)}
+                      alt={`${label} category`}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
@@ -328,31 +519,32 @@ export default async function PartnersPage({
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.3) 60%, transparent 100%)",
+                        "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.3) 55%, transparent 100%)",
                     }}
                   />
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+                  <div className="absolute bottom-0 left-0 right-0 p-5 md:p-7">
                     <p
-                      className="text-xs tracking-[0.2em] uppercase mb-2"
+                      className="text-[10px] tracking-[0.16em] uppercase mb-1.5"
                       style={{
                         fontFamily: "var(--font-display)",
                         color: "var(--color-gold)",
                         fontWeight: 600,
                       }}
                     >
-                      {venues.length} venue{venues.length !== 1 ? "s" : ""}{" "}
-                      listed
+                      {catVenues.length} venue{catVenues.length !== 1 ? "s" : ""} listed
                     </p>
                     <h3
-                      className="text-[22px] md:text-[28px] tracking-tight"
-                      style={{
-                        fontFamily: "var(--font-display)",
-                        fontWeight: 800,
-                        color: "var(--color-text-primary)",
-                      }}
+                      className="text-[22px] md:text-[26px] tracking-tight font-bold"
+                      style={{ fontFamily: "var(--font-display)" }}
                     >
                       {label}
                     </h3>
+                    <p
+                      className="text-[12px] mt-1 opacity-50 leading-relaxed"
+                      style={{ fontFamily: "var(--font-body)" }}
+                    >
+                      {catVenues.map((v) => v.name).join(" / ")}
+                    </p>
                   </div>
                 </div>
               );
@@ -360,104 +552,54 @@ export default async function PartnersPage({
           </div>
 
           <div
-            className="mt-10 p-6 md:p-8 rounded-[20px] text-center"
+            className="mt-6 p-5 md:p-6 rounded-[16px]"
             style={{
               background: "var(--color-bg-card)",
               border: "1px dashed var(--color-border-gold)",
             }}
           >
-            <p
-              className="text-[15px] mb-2"
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                color: "var(--color-gold)",
-              }}
-            >
-              Your category not listed?
-            </p>
-            <p
-              className="text-[14px]"
-              style={{
-                fontWeight: 300,
-                color: "var(--color-text-secondary)",
-              }}
-            >
-              We&apos;re expanding. Wellness, sports, tours, cultural
-              experiences — tell us what you offer.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How it Works */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
-          <p
-            className="text-xs tracking-[0.25em] uppercase mb-4"
-            style={{
-              fontFamily: "var(--font-display)",
-              color: "var(--color-gold)",
-              fontWeight: 600,
-            }}
-          >
-            How It Works
-          </p>
-          <h2
-            className="text-[28px] md:text-[42px] leading-tight tracking-tight mb-12 md:mb-16"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontWeight: 800,
-              color: "var(--color-text-primary)",
-            }}
-          >
-            Three steps to
-            <br />
-            new customers
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
-            {STEPS.map((step) => (
-              <div key={step.step} className="relative">
+            <div className="md:flex md:items-center md:justify-between">
+              <div>
                 <p
-                  className="text-[48px] md:text-[56px] font-bold tracking-tight leading-none mb-4"
+                  className="text-[14px] font-bold mb-1"
                   style={{
                     fontFamily: "var(--font-display)",
-                    color: "var(--color-gold-muted)",
-                    WebkitTextStroke: "1px var(--color-gold)",
-                    WebkitTextFillColor: "transparent",
+                    color: "var(--color-gold)",
                   }}
                 >
-                  {step.step}
+                  Your category not listed?
                 </p>
-                <h3
-                  className="text-[20px] mb-3 tracking-tight"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 700,
-                    color: "var(--color-text-primary)",
-                  }}
-                >
-                  {step.title}
-                </h3>
                 <p
-                  className="text-[14px] leading-relaxed"
+                  className="text-[13px]"
                   style={{
                     fontWeight: 300,
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  {step.description}
+                  Wellness, sports, tours, cultural experiences — we&apos;re expanding.
                 </p>
               </div>
-            ))}
+              <a
+                href={PARTNER_WA}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-3 md:mt-0 px-5 py-2.5 rounded-full text-[13px] font-semibold"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  border: "1px solid var(--color-border-gold)",
+                  color: "var(--color-gold)",
+                }}
+              >
+                Tell us what you offer
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Current Partners */}
+      {/* ── Getting started: editorial 3-step ── */}
       <section
-        className="py-16 md:py-24"
+        className="py-14 md:py-20"
         style={{
           background:
             "linear-gradient(180deg, transparent 0%, rgba(201,169,110,0.03) 50%, transparent 100%)",
@@ -465,7 +607,90 @@ export default async function PartnersPage({
       >
         <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
           <p
-            className="text-xs tracking-[0.25em] uppercase mb-4"
+            className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-4"
+            style={{
+              fontFamily: "var(--font-display)",
+              color: "var(--color-gold)",
+              fontWeight: 600,
+            }}
+          >
+            Getting Started
+          </p>
+          <h2
+            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-10 md:mb-14"
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 800,
+            }}
+          >
+            Three steps to new customers
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+            {[
+              {
+                step: "01",
+                title: "Connect",
+                desc: "Send us a WhatsApp message. We discuss your venue, your audience and what makes you unique.",
+              },
+              {
+                step: "02",
+                title: "Curate",
+                desc: "We photograph your space, write your listing in seven languages and position you in the discovery experience.",
+              },
+              {
+                step: "03",
+                title: "Convert",
+                desc: "Visitors find you through our curated platform and book directly via WhatsApp concierge.",
+              },
+            ].map((s) => (
+              <div key={s.step}>
+                <p
+                  className="text-[42px] md:text-[52px] font-bold tracking-tight leading-none mb-3"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    WebkitTextStroke: "1px var(--color-gold)",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  {s.step}
+                </p>
+                <h3
+                  className="text-[18px] font-bold mb-2 tracking-tight"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {s.title}
+                </h3>
+                <p
+                  className="text-[13px] leading-relaxed"
+                  style={{
+                    fontWeight: 300,
+                    color: "var(--color-text-secondary)",
+                  }}
+                >
+                  {s.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p
+            className="mt-10 text-[12px]"
+            style={{
+              color: "var(--color-text-muted)",
+              fontStyle: "italic",
+            }}
+          >
+            No listing fees, no monthly subscriptions. Performance-based partnership.
+          </p>
+        </div>
+      </section>
+
+      {/* ── Current portfolio — editorial grid ── */}
+      <section className="py-14 md:py-20">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
+          <p
+            className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-4"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
@@ -475,17 +700,16 @@ export default async function PartnersPage({
             Current Portfolio
           </p>
           <h2
-            className="text-[28px] md:text-[42px] leading-tight tracking-tight mb-4"
+            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-3"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
-              color: "var(--color-text-primary)",
             }}
           >
             Venues already on the platform
           </h2>
           <p
-            className="text-[15px] mb-12 md:mb-16 max-w-[500px]"
+            className="text-[14px] mb-10 md:mb-14 max-w-[460px]"
             style={{
               fontWeight: 300,
               color: "var(--color-text-secondary)",
@@ -494,11 +718,18 @@ export default async function PartnersPage({
             A curated selection of Magaluf&apos;s best — growing every week.
           </p>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
-            {VENUES.map((venue) => (
+          {/* Editorial: 3-col desktop, 2-col mobile, balanced */}
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            {VENUES.map((venue, i) => {
+              const isLastOrphan = VENUES.length % 3 === 1 && i === VENUES.length - 1;
+              const isLastPairStart = VENUES.length % 3 === 2 && i === VENUES.length - 2;
+              return (
               <div
                 key={venue.slug}
-                className="group relative overflow-hidden rounded-[16px] aspect-[4/5]"
+                className={`group relative overflow-hidden rounded-[16px] ${
+                  isLastOrphan ? "md:col-span-3 aspect-[21/9]" :
+                  isLastPairStart ? "aspect-[4/5]" : "aspect-[4/5]"
+                }`}
               >
                 <img
                   src={cl(venue.image, 500, 625)}
@@ -510,12 +741,12 @@ export default async function PartnersPage({
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.2) 50%, transparent 100%)",
+                      "linear-gradient(to top, rgba(10,10,10,0.88) 0%, rgba(10,10,10,0.15) 50%, transparent 100%)",
                   }}
                 />
-                <div className="absolute bottom-0 left-0 right-0 p-4">
+                <div className="absolute bottom-0 left-0 right-0 p-3.5 md:p-4">
                   <p
-                    className="text-[10px] tracking-[0.15em] uppercase mb-1"
+                    className="text-[9px] md:text-[10px] tracking-[0.14em] uppercase mb-0.5"
                     style={{
                       fontFamily: "var(--font-display)",
                       color: "var(--color-gold)",
@@ -525,73 +756,25 @@ export default async function PartnersPage({
                     {CATEGORY_LABELS[venue.category] ?? venue.category}
                   </p>
                   <h3
-                    className="text-[14px] md:text-[15px] tracking-tight leading-snug"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontWeight: 700,
-                      color: "var(--color-text-primary)",
-                    }}
+                    className="text-[13px] md:text-[15px] tracking-tight leading-snug font-bold"
+                    style={{ fontFamily: "var(--font-display)" }}
                   >
                     {venue.name}
                   </h3>
                 </div>
               </div>
-            ))}
-
-            {/* Placeholder slots for future partners */}
-            {[1, 2, 3].map((i) => (
-              <div
-                key={`placeholder-${i}`}
-                className="relative overflow-hidden rounded-[16px] aspect-[4/5] flex items-center justify-center"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--color-bg-card) 0%, rgba(201,169,110,0.04) 100%)",
-                  border: "1px dashed var(--color-border-gold)",
-                }}
-              >
-                <div className="text-center px-4">
-                  <div
-                    className="w-10 h-10 mx-auto mb-3 rounded-full flex items-center justify-center"
-                    style={{ background: "var(--color-gold-muted)" }}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      style={{ color: "var(--color-gold)" }}
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19" />
-                      <line x1="5" y1="12" x2="19" y2="12" />
-                    </svg>
-                  </div>
-                  <p
-                    className="text-[12px]"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontWeight: 500,
-                      color: "var(--color-text-muted)",
-                    }}
-                  >
-                    Your venue here
-                  </p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 md:py-28">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16 text-center">
-          <div className="max-w-[640px] mx-auto">
+      {/* ── Final CTA ── */}
+      <section className="py-16 md:py-24">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16">
+          <div className="max-w-[600px] mx-auto text-center">
             <p
-              className="text-xs tracking-[0.25em] uppercase mb-6"
+              className="text-[10px] md:text-xs tracking-[0.2em] uppercase mb-5"
               style={{
                 fontFamily: "var(--font-display)",
                 color: "var(--color-gold)",
@@ -601,51 +784,40 @@ export default async function PartnersPage({
               Ready to grow?
             </p>
             <h2
-              className="text-[28px] md:text-[42px] leading-tight tracking-tight mb-6"
+              className="text-[28px] md:text-[40px] leading-[1.08] tracking-[-0.02em] mb-5"
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 800,
-                color: "var(--color-text-primary)",
               }}
             >
-              Let&apos;s talk about
-              <br />
-              your venue
+              Let&apos;s talk about your venue
             </h2>
             <p
-              className="text-[15px] md:text-[17px] mb-10 leading-relaxed"
+              className="text-[14px] md:text-[16px] mb-8 leading-relaxed"
               style={{
                 fontWeight: 300,
                 color: "var(--color-text-secondary)",
               }}
             >
-              Send us a WhatsApp message and we&apos;ll arrange a visit to your
-              venue. No commitments, no fees — just a conversation about how we
-              can work together.
+              Send us a WhatsApp message and we&apos;ll arrange a visit. No
+              commitments, no fees — just a conversation.
             </p>
             <a
-              href={`${WHATSAPP_BASE_URL}?text=${encodeURIComponent("Hi! I'm interested in partnering with Mallorca as Local. I'd like to learn more about listing my venue.")}`}
+              href={PARTNER_WA}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-10 py-4 rounded-full text-[16px] font-semibold transition-all duration-300 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2.5 px-9 py-4 rounded-full text-[15px] font-semibold transition-all duration-300 hover:scale-[1.02]"
               style={{
                 fontFamily: "var(--font-display)",
                 background: "var(--color-gold)",
                 color: "var(--color-bg)",
               }}
             >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-              </svg>
+              {WA_SVG}
               Send a WhatsApp Message
             </a>
             <p
-              className="mt-6 text-[13px]"
+              className="mt-6 text-[12px]"
               style={{
                 color: "var(--color-text-muted)",
                 fontWeight: 300,
@@ -654,7 +826,7 @@ export default async function PartnersPage({
               Or see how visitors experience the platform:{" "}
               <a
                 href={`/${lang}/preview`}
-                className="underline underline-offset-2 transition-colors duration-200"
+                className="underline underline-offset-2 transition-colors"
                 style={{ color: "var(--color-gold)" }}
               >
                 View customer demo
@@ -664,14 +836,14 @@ export default async function PartnersPage({
         </div>
       </section>
 
-      {/* Footer note */}
+      {/* Footer */}
       <footer
-        className="border-t py-8"
+        className="border-t py-7"
         style={{ borderColor: "var(--color-border)" }}
       >
         <div className="max-w-[1200px] mx-auto px-5 md:px-12 lg:px-16 text-center">
           <p
-            className="text-[12px]"
+            className="text-[11px]"
             style={{
               color: "var(--color-text-muted)",
               fontWeight: 300,

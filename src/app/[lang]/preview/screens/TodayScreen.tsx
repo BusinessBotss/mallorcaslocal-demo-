@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { TextShimmer } from "@/components/motion-primitives/text-shimmer";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
+import { InView } from "@/components/motion-primitives/in-view";
 import {
   Carousel,
   CarouselContent,
@@ -100,220 +101,326 @@ export function TodayScreen({
       </div>
 
       {/* Discovery intents — responsive grid */}
-      <div className="px-5 md:px-12 lg:px-16 pt-16 pb-2">
-        <SectionHeader label="What are you looking for?" />
-        <AnimatedGroup
-          preset="blur-slide"
-          className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
-        >
-          {DISCOVERY_INTENTS.map((intent) => (
-            <button
-              key={intent.id}
-              onClick={() => onTab("explore")}
-              className="relative rounded-2xl overflow-hidden group text-left h-[150px] md:h-[200px]"
-            >
-              <img
-                src={img(intent.image, 500, 400)}
-                alt={intent.label}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
-                loading="lazy"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 55%, transparent 100%)",
-                }}
-              />
-              <span
-                className="absolute bottom-3.5 left-4 text-[15px] font-bold text-white tracking-tight"
-                style={{ fontFamily: "var(--font-display)" }}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="px-5 md:px-12 lg:px-16 pt-16 pb-2">
+          <SectionHeader label="What are you looking for?" />
+          <AnimatedGroup
+            preset="blur-slide"
+            className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4"
+          >
+            {DISCOVERY_INTENTS.map((intent) => (
+              <button
+                key={intent.id}
+                onClick={() => onTab("explore")}
+                className="relative rounded-2xl overflow-hidden group text-left h-[150px] md:h-[200px]"
               >
-                {intent.label}
-              </span>
-            </button>
-          ))}
-        </AnimatedGroup>
-      </div>
-
-      {/* Featured — Carousel on mobile, grid on desktop */}
-      <div className="pt-20 pb-2">
-        <div className="px-5 md:px-12 lg:px-16 mb-5">
-          <SectionHeader
-            label="Featured"
-            action="See all"
-            onAction={() => onTab("explore")}
-          />
-        </div>
-
-        {/* Mobile carousel */}
-        <div className="md:hidden px-5">
-          <Carousel>
-            <CarouselContent className="gap-3">
-              {featured.map((v) => (
-                <CarouselItem key={v.slug} className="basis-[75%]">
-                  <ExperienceCard
-                    venue={v}
-                    aspect="3/4"
-                    onTap={() => onVenue(v.slug)}
-                    inTrip={inTrip(v.slug)}
-                    onToggle={() => toggle(v.slug)}
-                  />
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <div className="mt-4 flex justify-center">
-              <CarouselIndicator
-                className="gap-1.5"
-                classNameButton="w-1.5 h-1.5 rounded-full bg-white/20 data-[active]:bg-[var(--color-gold)] transition-colors"
-              />
-            </div>
-          </Carousel>
-        </div>
-
-        {/* Desktop grid */}
-        <div className="hidden md:grid md:grid-cols-3 lg:grid-cols-4 gap-4 px-12 lg:px-16">
-          {featured.map((v) => (
-            <ExperienceCard
-              key={v.slug}
-              venue={v}
-              aspect="3/4"
-              onTap={() => onVenue(v.slug)}
-              inTrip={inTrip(v.slug)}
-              onToggle={() => toggle(v.slug)}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Tonight editorial — responsive layout */}
-      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
-        <SectionHeader label="Tonight" />
-        <div className="md:grid md:grid-cols-2 md:gap-6 lg:gap-8">
-          <EditorialFeature
-            venue={getVenue("bcm-nightlife")!}
-            headline="Where the night begins"
-            onTap={() => onVenue("bcm-nightlife")}
-          />
-          <div className="grid grid-cols-2 gap-3 mt-4 md:mt-0">
-            <ExperienceCard
-              venue={getVenue("social-club")!}
-              aspect="4/5"
-              compact
-              onTap={() => onVenue("social-club")}
-              inTrip={inTrip("social-club")}
-              onToggle={() => toggle("social-club")}
-            />
-            <ExperienceCard
-              venue={getVenue("tabana")!}
-              aspect="4/5"
-              compact
-              onTap={() => onVenue("tabana")}
-              inTrip={inTrip("tabana")}
-              onToggle={() => toggle("tabana")}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Hidden Gems — responsive masonry */}
-      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
-        <SectionHeader label="Hidden Gems" />
-        <p
-          className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          Beyond the tourist trail — places locals love
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-          {hiddenGems.map((gem, i) => (
-            <div
-              key={gem.slug}
-              className={`relative rounded-2xl overflow-hidden group ${i === 0 ? "md:col-span-2" : ""}`}
-              style={{ height: i === 0 ? 300 : 220 }}
-            >
-              <img
-                src={img(gem.image, i === 0 ? 1200 : 700, i === 0 ? 600 : 440)}
-                alt={gem.name}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                loading="lazy"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
-                }}
-              />
-              <div className="absolute bottom-4 left-4 right-4">
-                <p
-                  className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
+                <img
+                  src={img(intent.image, 500, 400)}
+                  alt={intent.label}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
                   style={{
-                    fontFamily: "var(--font-display)",
-                    color: "var(--color-gold)",
-                    fontWeight: 600,
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 55%, transparent 100%)",
                   }}
-                >
-                  {gem.collection}
-                </p>
-                <h3
-                  className="text-[20px] md:text-[24px] font-bold text-white tracking-tight leading-tight"
+                />
+                <span
+                  className="absolute bottom-3.5 left-4 text-[15px] font-bold text-white tracking-tight"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
-                  {gem.name}
-                </h3>
-                <p
-                  className="text-[12px] opacity-50 mt-0.5"
-                  style={{ fontFamily: "var(--font-body)" }}
-                >
-                  {gem.tagline}
-                </p>
-              </div>
-            </div>
-          ))}
+                  {intent.label}
+                </span>
+              </button>
+            ))}
+          </AnimatedGroup>
         </div>
-      </div>
+      </InView>
+
+      {/* Featured — balanced editorial layout */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="pt-20 pb-2">
+          <div className="px-5 md:px-12 lg:px-16 mb-5">
+            <SectionHeader
+              label="Featured"
+              action="See all"
+              onAction={() => onTab("explore")}
+            />
+          </div>
+
+          {/* Mobile carousel */}
+          <div className="md:hidden px-5">
+            <Carousel>
+              <CarouselContent className="gap-3">
+                {featured.map((v) => (
+                  <CarouselItem key={v.slug} className="basis-[75%]">
+                    <ExperienceCard
+                      venue={v}
+                      aspect="3/4"
+                      onTap={() => onVenue(v.slug)}
+                      inTrip={inTrip(v.slug)}
+                      onToggle={() => toggle(v.slug)}
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="mt-4 flex justify-center">
+                <CarouselIndicator
+                  className="gap-1.5"
+                  classNameButton="w-1.5 h-1.5 rounded-full bg-white/20 data-[active]:bg-[var(--color-gold)] transition-colors"
+                />
+              </div>
+            </Carousel>
+          </div>
+
+          {/* Desktop — balanced 2+3 editorial grid */}
+          <div className="hidden md:block px-12 lg:px-16">
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              {featured.slice(0, 2).map((v) => (
+                <ExperienceCard
+                  key={v.slug}
+                  venue={v}
+                  aspect="16/10"
+                  onTap={() => onVenue(v.slug)}
+                  inTrip={inTrip(v.slug)}
+                  onToggle={() => toggle(v.slug)}
+                />
+              ))}
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              {featured.slice(2).map((v) => (
+                <ExperienceCard
+                  key={v.slug}
+                  venue={v}
+                  aspect="3/4"
+                  onTap={() => onVenue(v.slug)}
+                  inTrip={inTrip(v.slug)}
+                  onToggle={() => toggle(v.slug)}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </InView>
+
+      {/* Tonight editorial — responsive layout */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+          <SectionHeader label="Tonight" />
+          <div className="md:grid md:grid-cols-2 md:gap-6 lg:gap-8">
+            <EditorialFeature
+              venue={getVenue("bcm-nightlife")!}
+              headline="Where the night begins"
+              onTap={() => onVenue("bcm-nightlife")}
+            />
+            <div className="grid grid-cols-2 gap-3 mt-4 md:mt-0">
+              <ExperienceCard
+                venue={getVenue("social-club")!}
+                aspect="4/5"
+                compact
+                onTap={() => onVenue("social-club")}
+                inTrip={inTrip("social-club")}
+                onToggle={() => toggle("social-club")}
+              />
+              <ExperienceCard
+                venue={getVenue("tabana")!}
+                aspect="4/5"
+                compact
+                onTap={() => onVenue("tabana")}
+                inTrip={inTrip("tabana")}
+                onToggle={() => toggle("tabana")}
+              />
+            </div>
+          </div>
+        </div>
+      </InView>
+
+      {/* Hidden Gems — refined editorial */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+          <SectionHeader label="Hidden Gems" />
+          <p
+            className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Beyond the tourist trail — places locals love
+          </p>
+          {/* Mobile: stacked full-width cards */}
+          <div className="md:hidden space-y-3">
+            {hiddenGems.map((gem) => (
+              <div
+                key={gem.slug}
+                className="relative rounded-2xl overflow-hidden group h-[200px]"
+              >
+                <img
+                  src={img(gem.image, 800, 400)}
+                  alt={gem.name}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
+                  }}
+                />
+                <div className="absolute bottom-4 left-4 right-4">
+                  <p
+                    className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: "var(--color-gold)",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {gem.collection}
+                  </p>
+                  <h3
+                    className="text-[20px] font-bold text-white tracking-tight leading-tight"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {gem.name}
+                  </h3>
+                  <p
+                    className="text-[12px] opacity-50 mt-0.5"
+                    style={{ fontFamily: "var(--font-body)" }}
+                  >
+                    {gem.tagline}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Desktop: balanced 2x2 grid */}
+          <div className="hidden md:grid md:grid-cols-2 gap-4">
+            {hiddenGems.map((gem, i) => (
+              <div
+                key={gem.slug}
+                className="relative rounded-2xl overflow-hidden group h-[280px]"
+              >
+                <img
+                  src={img(gem.image, 800, 560)}
+                  alt={gem.name}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
+                  }}
+                />
+                <div className="absolute bottom-5 left-5 right-5">
+                  <p
+                    className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: "var(--color-gold)",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {gem.collection}
+                  </p>
+                  <h3
+                    className="text-[24px] font-bold text-white tracking-tight leading-tight"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {gem.name}
+                  </h3>
+                  <p
+                    className="text-[13px] opacity-50 mt-1"
+                    style={{ fontFamily: "var(--font-body)" }}
+                  >
+                    {gem.tagline}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </InView>
 
       {/* Groups CTA — full width banner */}
-      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
-        <SectionHeader label="Group trips" />
-        <button
-          onClick={() => onTab("groups")}
-          className="relative w-full h-[260px] md:h-[320px] rounded-2xl overflow-hidden text-left group"
-        >
-          <img
-            src={img("v1774107981/6_iivrjt.png", 1600, 640)}
-            alt="Group celebrations"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-active:scale-105"
-            loading="lazy"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
-            }}
-          />
-          <div className="absolute bottom-6 md:bottom-8 left-5 md:left-8 right-5 md:right-8">
-            <p
-              className="text-[10px] tracking-[0.14em] uppercase mb-2.5"
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+          <SectionHeader label="Group trips" />
+          <button
+            onClick={() => onTab("groups")}
+            className="relative w-full h-[260px] md:h-[320px] rounded-2xl overflow-hidden text-left group"
+          >
+            <img
+              src={img("v1774107981/6_iivrjt.png", 1600, 640)}
+              alt="Group celebrations"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] group-active:scale-105"
+              loading="lazy"
+            />
+            <div
+              className="absolute inset-0"
               style={{
-                fontFamily: "var(--font-display)",
-                color: "var(--color-gold)",
-                fontWeight: 600,
+                background:
+                  "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
               }}
-            >
-              Stag / Hen / Birthdays
-            </p>
-            <h3
-              className="text-[26px] md:text-[36px] tracking-[-0.03em] text-white leading-tight"
-              style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
-            >
-              Plan your perfect weekend
-            </h3>
-          </div>
-        </button>
-      </div>
+            />
+            <div className="absolute bottom-6 md:bottom-8 left-5 md:left-8 right-5 md:right-8">
+              <p
+                className="text-[10px] tracking-[0.14em] uppercase mb-2.5"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "var(--color-gold)",
+                  fontWeight: 600,
+                }}
+              >
+                Stag / Hen / Birthdays
+              </p>
+              <h3
+                className="text-[26px] md:text-[36px] tracking-[-0.03em] text-white leading-tight"
+                style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+              >
+                Plan your perfect weekend
+              </h3>
+            </div>
+          </button>
+        </div>
+      </InView>
 
       {/* Trip summary nudge with WhatsApp CTA */}
       {tripCount > 0 && (
@@ -385,54 +492,6 @@ export function TodayScreen({
           </div>
         </div>
       )}
-
-      {/* Image placeholder section — strategic slots for future business images */}
-      <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
-        <SectionHeader label="Coming Soon" />
-        <p
-          className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          Local businesses joining the experience
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
-          {[1, 2, 3, 4].map((n) => (
-            <div
-              key={n}
-              className="relative rounded-2xl overflow-hidden"
-              style={{
-                aspectRatio: "3/4",
-                background:
-                  "linear-gradient(135deg, rgba(201,169,110,0.08) 0%, rgba(201,169,110,0.02) 100%)",
-                border: "1px solid var(--color-border)",
-              }}
-            >
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 opacity-30">
-                <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <path d="M21 15l-5-5L5 21" />
-                </svg>
-                <span
-                  className="text-[11px] tracking-[0.08em] uppercase"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Your business
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
 
       <div className="h-8 md:h-16" />
     </>
