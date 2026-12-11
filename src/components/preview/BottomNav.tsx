@@ -98,6 +98,8 @@ export function BottomNav({
 }) {
   return (
     <nav
+      role="tablist"
+      aria-label="Main navigation"
       className="flex items-center justify-around flex-shrink-0"
       style={{
         height: 64,
@@ -113,6 +115,9 @@ export function BottomNav({
         return (
           <button
             key={item.id}
+            role="tab"
+            aria-selected={active}
+            aria-label={item.label}
             onClick={() => setTab(item.id)}
             className="flex flex-col items-center gap-1 py-1.5 px-3 relative"
             style={{

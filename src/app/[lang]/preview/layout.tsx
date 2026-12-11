@@ -1,5 +1,14 @@
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 import type { Locale } from "@/lib/i18n/config";
+
+export const metadata: Metadata = {
+  title: "Mallorca as Local — Discover more. Plan less.",
+  description:
+    "Experience Mallorca like a local. Curated beach clubs, nightlife, boat tours, and hidden gems — all on request via WhatsApp.",
+  robots: { index: false, follow: false },
+  other: { "theme-color": "#0a0a0a" },
+};
 
 function HideParentNav() {
   return (
