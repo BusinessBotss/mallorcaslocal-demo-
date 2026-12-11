@@ -178,11 +178,11 @@ export const VENUES: PreviewVenue[] = [
 ];
 
 export const CATEGORIES = [
-  { id: "all" as const, label: "All", icon: "✦" },
-  { id: "beach-clubs" as const, label: "Beach & Sea", icon: "☀" },
-  { id: "food-drinks" as const, label: "Food & Drinks", icon: "🍽" },
-  { id: "nightlife" as const, label: "Nightlife", icon: "🌙" },
-  { id: "experiences" as const, label: "Experiences", icon: "⚡" },
+  { id: "all" as const, label: "All" },
+  { id: "beach-clubs" as const, label: "Beach & Sea" },
+  { id: "food-drinks" as const, label: "Food & Drinks" },
+  { id: "nightlife" as const, label: "Nightlife" },
+  { id: "experiences" as const, label: "Experiences" },
 ];
 
 export const DISCOVERY_INTENTS = [
@@ -230,4 +230,110 @@ export function getGroupFriendly(): PreviewVenue[] {
 
 export function getVenue(slug: string): PreviewVenue | undefined {
   return VENUES.find((v) => v.slug === slug);
+}
+
+export const GROUP_TYPES = [
+  { id: "stag", label: "Stag Party" },
+  { id: "hen", label: "Hen Party" },
+  { id: "birthday", label: "Birthday" },
+  { id: "friends", label: "Friends Holiday" },
+  { id: "private", label: "Private Group" },
+] as const;
+
+export type GroupType = (typeof GROUP_TYPES)[number]["id"];
+
+export interface HiddenGem {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  image: string;
+  collection: "beaches" | "mountains" | "sunsets" | "palma" | "restaurants";
+}
+
+export const HIDDEN_GEMS: HiddenGem[] = [
+  {
+    slug: "calo-des-moro",
+    name: "Calo des Moro",
+    tagline: "A secluded turquoise cove",
+    description:
+      "One of Mallorca's most beautiful hidden beaches, tucked between dramatic cliffs with crystal-clear turquoise water. Arrive early for the best spots.",
+    image: "v1774300395/8_gf0yft.png",
+    collection: "beaches",
+  },
+  {
+    slug: "sa-calobra",
+    name: "Sa Calobra",
+    tagline: "Where the mountains meet the sea",
+    description:
+      "A remote beach at the mouth of the Torrent de Pareis gorge, reached by one of the most spectacular drives in Europe.",
+    image: "v1774107981/6_iivrjt.png",
+    collection: "mountains",
+  },
+  {
+    slug: "cap-de-formentor",
+    name: "Cap de Formentor",
+    tagline: "The meeting point of the winds",
+    description:
+      "The dramatic northernmost point of Mallorca offers breathtaking cliff views, a historic lighthouse, and unforgettable sunsets.",
+    image: "v1774300401/15_rvbkq8.png",
+    collection: "sunsets",
+  },
+  {
+    slug: "santa-catalina",
+    name: "Santa Catalina",
+    tagline: "Palma's vibrant local quarter",
+    description:
+      "A colorful neighborhood in Palma filled with independent restaurants, rooftop bars, and a genuine local atmosphere away from the tourist crowds.",
+    image: "v1774372179/1-scaled.jpg_ag1v3h.webp",
+    collection: "palma",
+  },
+];
+
+export function getHiddenGems(): HiddenGem[] {
+  return HIDDEN_GEMS;
+}
+
+export interface ExpenseEntry {
+  id: string;
+  description: string;
+  amountCents: number;
+  payer: string;
+  participants: string[];
+  date: string;
+}
+
+export interface ExpenseState {
+  members: string[];
+  expenses: ExpenseEntry[];
+  currency: "EUR";
+}
+
+export function calculateBalances(state: ExpenseState): Map<string, number> {
+  const balances = new Map<string, number>();
+  for (const m of state.members) balances.set(m, 0);
+
+  for (const exp of state.expenses) {
+    const n = exp.participants.length;
+    if (n === 0) continue;
+    const share = Math.floor(exp.amountCents / n);
+    const remainder = exp.amountCents - share * n;
+
+    balances.set(exp.payer, (balances.get(exp.payer) ?? 0) + exp.amountCents);
+
+    for (let i = 0; i < n; i++) {
+      const p = exp.participants[i];
+      const owed = share + (i < remainder ? 1 : 0);
+      balances.set(p, (balances.get(p) ?? 0) - owed);
+    }
+  }
+  return balances;
+}
+
+export function formatCents(cents: number): string {
+  const abs = Math.abs(cents);
+  const euros = Math.floor(abs / 100);
+  const rest = abs % 100;
+  const sign = cents < 0 ? "-" : "";
+  return `${sign}${euros}.${String(rest).padStart(2, "0")}`;
 }

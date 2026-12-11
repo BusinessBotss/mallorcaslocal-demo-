@@ -1,0 +1,232 @@
+{
+  "project": {
+    "name": "Mallorca as Local",
+    "domain": "mallorcaslocal.com",
+    "northStar": "Discover more. Plan less. Experience Mallorca like a local."
+  },
+  "repository": {
+    "url": "https://github.com/BusinessBotss/mallorcaslocal-demo-",
+    "branch": "claude/multi-page-vercel-app-uKGdm",
+    "latestCommit": "f6df5e6",
+    "openPR": 1,
+    "prStatus": "open — do not merge or close"
+  },
+  "production": {
+    "projectId": "prj_IdvCdwz3STMdMalbz6S6yYZXwcqo",
+    "projectName": "mallorcaslocal",
+    "domain": "mallorcaslocal.com",
+    "protected": true
+  },
+  "demo": {
+    "projectId": "prj_dosMLggb4nIQuErtvL23MaNY3s7Y",
+    "projectName": "mallorcas-local",
+    "teamId": "team_THNiCbxMiW9XecCTdiX1QPGH",
+    "previewUrl": "mallorcas-local-git-claude-multi-976348-business-bots-projects.vercel.app"
+  },
+  "stack": {
+    "framework": "Next.js 15.5+",
+    "runtime": "React 19",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS v4",
+    "animation": "motion 15.0.2, Motion Primitives (9 components)",
+    "images": "Cloudinary (dxhef6dju)",
+    "hosting": "Vercel",
+    "testing": "Playwright",
+    "i18n": "URL-based /[lang]/..."
+  },
+  "features": {
+    "today": {
+      "status": "implemented",
+      "components": ["hero-with-text-effect", "discovery-intents-grid", "featured-carousel", "tonight-editorial", "group-cta", "trip-nudge"],
+      "motionPrimitives": ["TextEffect", "TextShimmer", "AnimatedGroup", "InView", "Carousel"]
+    },
+    "explore": {
+      "status": "implemented",
+      "components": ["category-filters", "venue-grid", "venue-sheet"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup", "InView"]
+    },
+    "myTrip": {
+      "status": "implemented",
+      "components": ["saved-activities", "remove-activity", "whatsapp-request", "web-share"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup", "Magnetic"],
+      "missing": ["travel-dates", "day-organization", "expense-splitting", "friends"]
+    },
+    "groups": {
+      "status": "partial",
+      "components": ["group-activities-grid", "how-it-works", "whatsapp-group-cta"],
+      "motionPrimitives": ["TextEffect", "TextShimmer", "AnimatedGroup", "InView", "Magnetic"],
+      "missing": ["stag-hen-dedicated-flow", "build-your-weekend", "group-planner", "group-size-handling"]
+    },
+    "expenses": {
+      "status": "not-started",
+      "description": "Group expense splitting with members, payer, participants, equal shares, balances"
+    },
+    "hiddenGems": {
+      "status": "not-started",
+      "description": "Editorial discovery collections (Hidden Beaches, Mountain Spots, Sunset Spots, Palma City, Restaurants)"
+    },
+    "mallorcaWeekly": {
+      "status": "not-started",
+      "description": "Recurring editorial content with AI avatar video, recommendations, events"
+    },
+    "seo": {
+      "status": "not-started",
+      "description": "Localized SEO landing pages for key search terms"
+    },
+    "aiConcierge": {
+      "status": "not-started",
+      "description": "WhatsApp AI-assisted booking (requires backend authorization)"
+    },
+    "payments": {
+      "status": "not-started",
+      "gate": "PAYMENT_SYSTEM_PRODUCTION_GATE",
+      "description": "Secure payment processing (requires explicit authorization)"
+    },
+    "communities": {
+      "status": "not-started",
+      "description": "Language-based WhatsApp communities for visitors"
+    }
+  },
+  "media": {
+    "cloudinary": {
+      "cloud": "dxhef6dju",
+      "baseUrl": "https://res.cloudinary.com/dxhef6dju/image/upload",
+      "verifiedAssets": 13,
+      "historicalCloud": "dqje367sj",
+      "networkBlocked": true,
+      "note": "res.cloudinary.com blocked in dev environment; images render on deployed Vercel"
+    }
+  },
+  "venues": {
+    "count": 13,
+    "excluded": ["massimo-pizza"],
+    "categories": ["food-drinks", "beach-clubs", "nightlife", "experiences"],
+    "groupFriendly": 10,
+    "featured": 5,
+    "editorial": 2
+  },
+  "creativeResources": {
+    "motionPrimitives": {
+      "status": "operational",
+      "installed": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "morphing-dialog", "magnetic", "scroll-progress", "transition-panel"],
+      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel", "magnetic", "scroll-progress"],
+      "pendingRemoval": ["scroll-progress"],
+      "pendingActivation": ["morphing-dialog"]
+    },
+    "shadcn": {
+      "status": "blocked",
+      "reason": "ui.shadcn.com network blocked",
+      "mcpTools": 7,
+      "mcpToolsLoaded": true,
+      "registryAccessible": false
+    },
+    "reactBits": {
+      "status": "blocked",
+      "reason": "Network blocked + REACTBITS_LICENSE_KEY required",
+      "freeUrl": "https://reactbits.dev",
+      "proUrl": "https://pro.reactbits.dev",
+      "mcpUrl": "https://mcp.reactbits.dev/mcp"
+    },
+    "componentry": {
+      "status": "blocked",
+      "reason": "componentry.dev network blocked",
+      "registryPattern": "https://componentry.dev/r/{name}.json"
+    },
+    "stringers": {
+      "status": "blocked",
+      "reason": "stringers.io network blocked",
+      "type": "design-specification-resource",
+      "urls": [
+        "https://stringers.io/styles/cards/skyblur-postcard.md",
+        "https://stringers.io/styles/refs/skyblur-postcard.jpg",
+        "https://stringers.io/styles/cards/amber-datemark.md",
+        "https://stringers.io/styles/refs/amber-datemark.jpg"
+      ]
+    },
+    "motionSites": {
+      "status": "blocked",
+      "mcpEndpoint": "https://xgdzyqfalbibzelpdpvr.supabase.co/functions/v1/mcp",
+      "note": "Verify endpoint against official documentation before connecting"
+    },
+    "animateUi": {
+      "status": "blocked",
+      "reason": "animate-ui.com network blocked"
+    },
+    "themeFactory": {
+      "status": "operational",
+      "type": "claude-skill",
+      "themes": 10
+    }
+  },
+  "localization": {
+    "languages": ["en", "es", "de", "fr", "it", "ar", "ru"],
+    "default": "en",
+    "rtlSupport": "ar",
+    "routePattern": "/[lang]/..."
+  },
+  "performance": {
+    "previewRouteJS": "66.4 kB",
+    "sharedFirstLoadJS": "103 kB",
+    "staticPages": 185,
+    "typescriptErrors": 0,
+    "buildStatus": "passing",
+    "measuredAt": "2026-12-11"
+  },
+  "tests": {
+    "e2e": {
+      "specs": 30,
+      "file": "e2e/regression.spec.ts",
+      "status": "historical — rerun needed after changes"
+    },
+    "typecheck": {
+      "status": "passing",
+      "lastRun": "2026-12-11"
+    },
+    "build": {
+      "status": "passing",
+      "lastRun": "2026-12-11"
+    }
+  },
+  "security": {
+    "apiKeys": "never exposed",
+    "production": "never modified",
+    "payments": "not activated — gate required",
+    "personalData": "minimal — localStorage only",
+    "tracking": "none active"
+  },
+  "blockers": [
+    {
+      "type": "network",
+      "hosts": ["ui.shadcn.com", "reactbits.dev", "componentry.dev", "stringers.io", "animate-ui.com", "motion-primitives.com"],
+      "resolution": "Owner adds hosts to Claude Code environment network allowlist",
+      "impact": "Cannot access additional component libraries"
+    },
+    {
+      "type": "license",
+      "resource": "React Bits Pro",
+      "resolution": "Owner provides REACTBITS_LICENSE_KEY as environment variable",
+      "impact": "Cannot access premium components"
+    }
+  ],
+  "decisions": {
+    "made": [
+      "Massimo Pizza excluded from preview",
+      "WhatsApp is sole conversion channel",
+      "All commercial activities are On request",
+      "Dark-first design with Raleway/DM Sans",
+      "Motion Primitives as primary animation library",
+      "Preview route isolated from main application",
+      "PR #1 stays open"
+    ],
+    "pendingOwner": [
+      "Network allowlist additions for blocked hosts",
+      "React Bits Pro license key",
+      "Publishing any public prices",
+      "Payment processing activation",
+      "Backend services introduction (Supabase)",
+      "Production deployment authorization",
+      "Massimo Pizza reintroduction"
+    ]
+  },
+  "lastVerified": "2026-12-11"
+}
