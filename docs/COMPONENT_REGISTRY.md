@@ -1,6 +1,6 @@
 # Component Registry — Mallorca as Local V2
 
-Last updated: 2026-12-09
+Last audited: 2026-12-11
 
 ## Evaluation Status
 
@@ -9,13 +9,18 @@ Last updated: 2026-12-09
 | Next.js 15.5 | npm | MIT | Installed | Framework | react, react-dom | OK | OK | Baseline | App Router + Turbopack |
 | React 19.1 | npm | MIT | Installed | UI library | — | OK | OK | Baseline | — |
 | Tailwind CSS 4.1 | npm | MIT | Installed | Styling | postcss | OK | OK | Minimal | PostCSS plugin |
+| motion 15.0.2 | npm | MIT | Installed | Animation engine | framer-motion | OK | OK | ~40KB | Foundation for Motion Primitives + Animate UI |
 | DM Sans | Google Fonts | OFL | Active | Body typography | — | OK | OK | ~20KB | Variable font |
 | Playfair Display | Google Fonts | OFL | Active | Display typography | — | OK | OK | ~25KB | Variable font |
-| React Bits Pro | reactbits.dev | Commercial | BLOCKED | Premium UI effects | Unknown | Unknown | Unknown | Unknown | Site blocked by network policy. User has API key. Awaiting official integration docs. DO NOT use unofficial npm installers. |
-| Shadcn MCP | — | — | NOT EVALUATED | Component primitives | Unknown | Unknown | Unknown | Unknown | Awaiting MCP connection |
-| Componentry | — | — | NOT EVALUATED | Expressive moments | Unknown | Unknown | Unknown | Unknown | Awaiting MCP/docs |
-| Animate UI | — | — | NOT EVALUATED | Transitions/feedback | Unknown | Unknown | Unknown | Unknown | Awaiting MCP/docs |
-| MotionSites | — | — | NOT EVALUATED | Design intelligence | Unknown | Unknown | Unknown | Unknown | Awaiting MCP/docs |
+| **Motion Primitives** | npm CLI | MIT | **OPERATIONAL** | 33 animated components | motion (installed) | OK | OK | Per-component | `npx motion-primitives add <name>` — TESTED, WORKS |
+| **Animate UI** | npm | See LICENSE | **PARTIAL** | Animated shadcn replacements | motion (installed), radix-ui, @shadcn/react (NOT installed) | Unknown | Unknown | Unknown | CLI `audit` works; `animate` needs shadcn base |
+| **Shadcn** | npm CLI + MCP | MIT | **BLOCKED** | UI primitives | radix-ui | OK | OK | Per-component | `ui.shadcn.com` blocked by network |
+| React Bits Pro | reactbits.dev | Commercial | **BLOCKED** | Premium UI effects | Unknown | Unknown | Unknown | Unknown | Network blocked + license key required |
+| React Bits Free | reactbits.dev | Free | **BLOCKED** | Copy-paste components | Unknown | Unknown | Unknown | Unknown | Network blocked (`www.reactbits.dev`) |
+| Componentry | npm | MIT | **NOT RECOMMENDED** | Generic design system | postcss, tailwind | OK | OK | Unknown | Last updated Oct 2023; not animation-focused |
+| MotionSites | Unknown | Unknown | **UNVERIFIABLE** | Unknown | Unknown | Unknown | Unknown | Unknown | Website blocked; no npm package |
+| Stringers | — | — | **NOT FOUND** | Unknown | — | — | — | — | No public npm package or website exists |
+| Theme Factory | Claude Skill | — | **OPERATIONAL** | Artifact theming | — | — | — | None | 10 pre-set themes + custom generation |
 
 ## Installed Components (Custom)
 
@@ -29,6 +34,14 @@ Last updated: 2026-12-09
 | HowItWorksSection | src/components/sections/HowItWorksSection.tsx | 3-step process | Server | — |
 | FooterSection | src/components/sections/FooterSection.tsx | Footer with legal + contact | Server | — |
 
+## Preview Route Components (Phase C/D)
+
+| Component | Path | Purpose | Client | Dependencies |
+|---|---|---|---|---|
+| PreviewPage | src/app/[lang]/preview/page.tsx | Full product experience (4 screens) | Client | — |
+| PreviewLayout | src/app/[lang]/preview/layout.tsx | Isolated layout (hides parent nav) | Server | — |
+| preview-data | src/lib/preview-data.ts | 13 verified venues, helpers | — | — |
+
 ## Rejected
 
 | Component | Source | Reason |
@@ -36,6 +49,7 @@ Last updated: 2026-12-09
 | reactbits-installer (npm) | npm/addynoven | Unofficial third-party installer — not from React Bits Pro team. Security risk. |
 | react-bits (npm) | npm/dougmiller | Different project (cross-platform React interfaces). Not related to React Bits Pro. |
 | @appletosolutions/reactbits | npm | Third-party animation wrapper. Not official React Bits Pro. |
+| reactbits-mcp-server (npm) | npm/duocreativelabs | Unofficial third-party MCP server. Not from React Bits Pro team. |
 
 ## Integration Workflow
 
