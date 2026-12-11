@@ -78,6 +78,14 @@ export function ExperienceCard({
         role="button"
         tabIndex={-1}
       >
+        {!compact && (
+          <p
+            className="text-[10px] tracking-[0.1em] uppercase mb-1 opacity-60"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 500 }}
+          >
+            {venue.location}
+          </p>
+        )}
         <p
           className={`font-bold text-white tracking-tight leading-tight ${compact ? "text-[14px]" : "text-[16px]"}`}
           style={{ fontFamily: "var(--font-display)" }}
@@ -86,7 +94,7 @@ export function ExperienceCard({
         </p>
         {!compact && (
           <p
-            className="text-[12px] opacity-60 mt-0.5"
+            className="text-[12px] opacity-50 mt-0.5"
             style={{ fontFamily: "var(--font-body)" }}
           >
             {venue.tagline}

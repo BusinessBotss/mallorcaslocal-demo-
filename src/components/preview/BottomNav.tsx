@@ -123,6 +123,12 @@ export function BottomNav({
               transition: "color 0.2s ease",
             }}
           >
+            {active && (
+              <span
+                className="absolute top-0 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full"
+                style={{ background: "var(--color-gold)" }}
+              />
+            )}
             <span className="relative">
               {item.icon(active)}
               {item.id === "trip" && tripCount > 0 && (

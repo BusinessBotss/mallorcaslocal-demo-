@@ -84,32 +84,34 @@ export function VenueSheet({
         </div>
 
         <div className="px-5 pb-8 -mt-8 relative">
-          <span
-            className="inline-flex text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full mb-4"
-            style={{
-              fontFamily: "var(--font-display)",
-              background: "var(--color-gold-muted)",
-              color: "var(--color-gold)",
-            }}
-          >
-            On request
-          </span>
+          <div className="flex items-center gap-2.5 mb-4">
+            <span
+              className="inline-flex text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full"
+              style={{
+                fontFamily: "var(--font-display)",
+                background: "var(--color-gold-muted)",
+                color: "var(--color-gold)",
+              }}
+            >
+              On request
+            </span>
+            <span
+              className="text-[11px] opacity-30"
+              style={{ fontFamily: "var(--font-body)" }}
+            >
+              {venue.location}
+            </span>
+          </div>
 
           <h2
-            className="text-[26px] font-bold tracking-tight leading-tight mb-1"
-            style={{ fontFamily: "var(--font-display)" }}
+            className="text-[28px] tracking-[-0.03em] leading-tight mb-4"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
             {venue.name}
           </h2>
-          <p
-            className="text-sm opacity-50 mb-5"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            {venue.location}
-          </p>
 
           <p
-            className="text-[15px] leading-relaxed opacity-80 mb-6"
+            className="text-[15px] leading-[1.6] opacity-70 mb-6"
             style={{ fontFamily: "var(--font-body)" }}
           >
             {venue.description}

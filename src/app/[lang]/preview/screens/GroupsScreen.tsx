@@ -46,9 +46,9 @@ export function GroupsScreen({
               "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.15) 35%, rgba(5,5,5,0.7) 75%, var(--color-bg) 100%)",
           }}
         />
-        <div className="absolute bottom-8 left-5 right-5">
+        <div className="absolute bottom-10 left-5 right-5">
           <p
-            className="text-[11px] tracking-[0.14em] uppercase mb-3 font-semibold"
+            className="text-[10px] tracking-[0.14em] uppercase mb-3 font-semibold"
             style={{
               fontFamily: "var(--font-display)",
               color: "var(--color-gold)",
@@ -61,7 +61,7 @@ export function GroupsScreen({
             preset="fade-in-blur"
             speedReveal={1.1}
             delay={0.15}
-            className="text-[38px] leading-[1.02] tracking-[-0.04em]"
+            className="text-[40px] leading-[0.98] tracking-[-0.04em]"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
@@ -76,38 +76,40 @@ export function GroupsScreen({
           <div className="grid grid-cols-2 gap-3">
             <button
               onClick={() => setShowPlanner(true)}
-              className="relative h-[160px] rounded-2xl overflow-hidden text-left"
-              style={{
-                background:
-                  "linear-gradient(135deg, #c9a96e 0%, #a88b4a 100%)",
-              }}
+              className="relative h-[180px] rounded-2xl overflow-hidden text-left group"
             >
-              <div className="absolute inset-0 p-4 flex flex-col justify-end">
+              <img
+                src={img("v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png", 400, 360)}
+                alt="Stag party nightlife"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
+                }}
+              />
+              <div className="absolute bottom-4 left-4 right-4">
                 <p
-                  className="text-[10px] tracking-[0.14em] uppercase mb-1"
+                  className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
                   style={{
                     fontFamily: "var(--font-display)",
-                    color: "rgba(0,0,0,0.5)",
+                    color: "var(--color-gold)",
                     fontWeight: 600,
                   }}
                 >
                   Popular
                 </p>
                 <h3
-                  className="text-[20px] font-bold tracking-tight leading-tight"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    color: "var(--color-bg)",
-                  }}
+                  className="text-[20px] font-bold tracking-tight leading-tight text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   Stag Party
                 </h3>
                 <p
-                  className="text-[11px] mt-0.5"
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    color: "rgba(0,0,0,0.6)",
-                  }}
+                  className="text-[11px] opacity-50 mt-0.5"
+                  style={{ fontFamily: "var(--font-body)" }}
                 >
                   Build your weekend
                 </p>
@@ -115,38 +117,40 @@ export function GroupsScreen({
             </button>
             <button
               onClick={() => setShowPlanner(true)}
-              className="relative h-[160px] rounded-2xl overflow-hidden text-left"
-              style={{
-                background:
-                  "linear-gradient(135deg, #e8d5a8 0%, #c9a96e 100%)",
-              }}
+              className="relative h-[180px] rounded-2xl overflow-hidden text-left group"
             >
-              <div className="absolute inset-0 p-4 flex flex-col justify-end">
+              <img
+                src={img("v1774107981/6_iivrjt.png", 400, 360)}
+                alt="Hen party celebration"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.4) 50%, rgba(201,169,110,0.1) 100%)",
+                }}
+              />
+              <div className="absolute bottom-4 left-4 right-4">
                 <p
-                  className="text-[10px] tracking-[0.14em] uppercase mb-1"
+                  className="text-[10px] tracking-[0.14em] uppercase mb-1.5"
                   style={{
                     fontFamily: "var(--font-display)",
-                    color: "rgba(0,0,0,0.5)",
+                    color: "var(--color-gold)",
                     fontWeight: 600,
                   }}
                 >
                   Popular
                 </p>
                 <h3
-                  className="text-[20px] font-bold tracking-tight leading-tight"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    color: "var(--color-bg)",
-                  }}
+                  className="text-[20px] font-bold tracking-tight leading-tight text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
                 >
                   Hen Party
                 </h3>
                 <p
-                  className="text-[11px] mt-0.5"
-                  style={{
-                    fontFamily: "var(--font-body)",
-                    color: "rgba(0,0,0,0.6)",
-                  }}
+                  className="text-[11px] opacity-50 mt-0.5"
+                  style={{ fontFamily: "var(--font-body)" }}
                 >
                   Build your weekend
                 </p>
@@ -156,21 +160,35 @@ export function GroupsScreen({
         </div>
 
         {/* How it works */}
-        <div className="flex gap-0 py-6">
+        <div className="flex items-start py-6">
           {["Discover", "Select", "Plan", "Request"].map((step, i) => (
-            <div key={step} className="flex-1 text-center">
-              <div
-                className="w-7 h-7 rounded-full flex items-center justify-center mx-auto mb-2 text-[11px] font-bold"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  background: "var(--color-gold)",
-                  color: "var(--color-bg)",
-                }}
-              >
-                {i + 1}
+            <div key={step} className="flex-1 flex flex-col items-center">
+              <div className="flex items-center w-full">
+                <div
+                  className="h-px flex-1"
+                  style={{
+                    background: i === 0 ? "transparent" : "var(--color-border-gold)",
+                  }}
+                />
+                <div
+                  className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-[11px] font-bold"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    background: "var(--color-gold)",
+                    color: "var(--color-bg)",
+                  }}
+                >
+                  {i + 1}
+                </div>
+                <div
+                  className="h-px flex-1"
+                  style={{
+                    background: i === 3 ? "transparent" : "var(--color-border-gold)",
+                  }}
+                />
               </div>
               <p
-                className="text-[11px] font-semibold"
+                className="text-[11px] font-semibold mt-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {step}

@@ -31,7 +31,7 @@ export function EditorialFeature({
       />
       <div className="absolute bottom-5 left-5 right-5">
         <p
-          className="text-[11px] tracking-[0.14em] uppercase mb-2"
+          className="text-[10px] tracking-[0.14em] uppercase mb-2.5"
           style={{
             fontFamily: "var(--font-display)",
             color: "var(--color-gold)",
@@ -41,16 +41,16 @@ export function EditorialFeature({
           On request
         </p>
         <h3
-          className="text-[24px] font-bold text-white tracking-tight leading-tight"
-          style={{ fontFamily: "var(--font-display)" }}
+          className="text-[26px] text-white tracking-[-0.03em] leading-tight"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
         >
           {headline}
         </h3>
         <p
-          className="text-[13px] opacity-50 mt-1"
+          className="text-[12px] opacity-45 mt-1.5"
           style={{ fontFamily: "var(--font-body)" }}
         >
-          {venue.name}
+          {venue.name} · {venue.location}
         </p>
       </div>
     </button>
