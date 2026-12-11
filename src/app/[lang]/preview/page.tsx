@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, type ReactNode } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   VENUES,
   CATEGORIES,
@@ -13,6 +14,20 @@ import {
   type PreviewVenue,
 } from "@/lib/preview-data";
 import { WHATSAPP_BASE_URL } from "@/lib/constants";
+
+import { TextEffect } from "@/components/motion-primitives/text-effect";
+import { TextShimmer } from "@/components/motion-primitives/text-shimmer";
+import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
+import { InView } from "@/components/motion-primitives/in-view";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselIndicator,
+} from "@/components/motion-primitives/carousel";
+import { TransitionPanel } from "@/components/motion-primitives/transition-panel";
+import { Magnetic } from "@/components/motion-primitives/magnetic";
+import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
 
 const STORAGE_KEY = "mal-preview-trip";
 const HERO_IMG = "v1774300396/28_dwfybr.png";
@@ -36,6 +51,20 @@ function saveTrip(slugs: string[]) {
 function waLink(msg: string) {
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(msg)}`;
 }
+
+const TAB_INDEX: Record<Tab, number> = {
+  today: 0,
+  explore: 1,
+  trip: 2,
+  groups: 3,
+};
+
+const WHATSAPP_SVG = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+  </svg>
+);
 
 export default function PreviewPage() {
   const [tab, setTab] = useState<Tab>("today");
@@ -82,13 +111,29 @@ export default function PreviewPage() {
 
   return (
     <div className="relative mx-auto max-w-[480px] h-dvh flex flex-col overflow-hidden bg-[var(--color-bg)]">
-      {/* Scrollable content */}
+      {/* Scroll progress */}
+      <div className="fixed top-0 left-0 right-0 z-50 mx-auto max-w-[480px]">
+        <ScrollProgress
+          className="h-[2px] bg-[var(--color-gold)]"
+          containerRef={scrollRef}
+        />
+      </div>
+
+      {/* Scrollable content with TransitionPanel */}
       <div
         ref={scrollRef}
         className="flex-1 overflow-y-auto overflow-x-hidden"
         style={{ scrollbarWidth: "none" }}
       >
-        {tab === "today" && (
+        <TransitionPanel
+          activeIndex={TAB_INDEX[tab]}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
+          variants={{
+            enter: { opacity: 0, filter: "blur(4px)" },
+            center: { opacity: 1, filter: "blur(0px)" },
+            exit: { opacity: 0, filter: "blur(4px)" },
+          }}
+        >
           <TodayScreen
             onVenue={setSheet}
             onTab={switchTab}
@@ -96,8 +141,6 @@ export default function PreviewPage() {
             toggle={toggle}
             tripCount={trip.length}
           />
-        )}
-        {tab === "explore" && (
           <ExploreScreen
             filter={filter}
             setFilter={setFilter}
@@ -105,52 +148,55 @@ export default function PreviewPage() {
             inTrip={inTrip}
             toggle={toggle}
           />
-        )}
-        {tab === "trip" && (
           <TripScreen
             trip={trip}
             setTrip={setTrip}
             toggle={toggle}
             onVenue={setSheet}
           />
-        )}
-        {tab === "groups" && (
           <GroupsScreen
             onVenue={setSheet}
             onTab={switchTab}
             inTrip={inTrip}
             toggle={toggle}
           />
-        )}
+        </TransitionPanel>
       </div>
 
-      {/* Bottom nav — 4 tabs */}
+      {/* Bottom nav */}
       <BottomNav tab={tab} setTab={switchTab} tripCount={trip.length} />
 
       {/* Venue detail sheet */}
-      {sheetVenue && (
-        <VenueSheet
-          venue={sheetVenue}
-          inTrip={inTrip(sheetVenue.slug)}
-          onToggle={() => toggle(sheetVenue.slug)}
-          onClose={() => setSheet(null)}
-        />
-      )}
+      <AnimatePresence>
+        {sheetVenue && (
+          <VenueSheet
+            venue={sheetVenue}
+            inTrip={inTrip(sheetVenue.slug)}
+            onToggle={() => toggle(sheetVenue.slug)}
+            onClose={() => setSheet(null)}
+          />
+        )}
+      </AnimatePresence>
 
       {/* Toast */}
-      {toast && (
-        <div
-          className="fixed top-12 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-full text-sm font-semibold pointer-events-none"
-          style={{
-            fontFamily: "var(--font-display)",
-            background: "var(--color-bg-elevated)",
-            border: "1px solid var(--color-border)",
-            animation: "fadeIn 0.2s ease",
-          }}
-        >
-          {toast}
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="fixed top-12 left-1/2 -translate-x-1/2 z-[200] px-5 py-2.5 rounded-full text-sm font-semibold pointer-events-none"
+            style={{
+              fontFamily: "var(--font-display)",
+              background: "var(--color-bg-elevated)",
+              border: "1px solid var(--color-border)",
+            }}
+          >
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -172,12 +218,14 @@ function TodayScreen({
   toggle: (s: string) => void;
   tripCount: number;
 }) {
+  const featured = getFeatured();
+
   return (
     <>
-      {/* Hero — photography-led, minimal text */}
-      <div className="relative h-[520px] -mx-0">
+      {/* Hero */}
+      <div className="relative h-[540px]">
         <img
-          src={img(HERO_IMG, 900, 1040)}
+          src={img(HERO_IMG, 960, 1080)}
           alt="Mediterranean coastline at golden hour"
           className="absolute inset-0 w-full h-full object-cover"
           style={{ objectPosition: "center 30%" }}
@@ -186,206 +234,267 @@ function TodayScreen({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,5,5,0.3) 0%, rgba(5,5,5,0.1) 40%, rgba(5,5,5,0.7) 75%, var(--color-bg) 100%)",
+              "linear-gradient(to bottom, rgba(5,5,5,0.25) 0%, rgba(5,5,5,0.08) 35%, rgba(5,5,5,0.6) 70%, var(--color-bg) 100%)",
           }}
         />
         <div className="absolute top-0 left-0 right-0 px-5 pt-[max(16px,env(safe-area-inset-top,16px))] flex justify-between items-center">
-          <p
-            className="text-xs tracking-[0.2em] uppercase opacity-80"
-            style={{ fontFamily: "var(--font-display)", color: "var(--color-gold)" }}
+          <TextShimmer
+            duration={3}
+            spread={2}
+            className="text-xs tracking-[0.2em] uppercase [--base-color:var(--color-gold)] [--base-gradient-color:#e8d5a8]"
+            as="p"
           >
             Mallorca as Local
-          </p>
+          </TextShimmer>
         </div>
-        <div className="absolute bottom-8 left-5 right-5">
-          <h1
-            className="text-[42px] leading-[1.02] tracking-[-0.04em] mb-3"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+        <div className="absolute bottom-10 left-5 right-5">
+          <TextEffect
+            per="word"
+            preset="fade-in-blur"
+            speedReveal={1.1}
+            delay={0.2}
+            className="text-[44px] leading-[1.0] tracking-[-0.04em] mb-3"
+            as="h1"
           >
-            Discover more.
-            <br />
-            <span style={{ fontWeight: 800 }}>Plan less.</span>
-          </h1>
-          <p className="text-sm opacity-60 tracking-wide">
-            Magaluf · December · Golden hour at 17:42
-          </p>
+            Discover more. Plan less.
+          </TextEffect>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.5 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+            className="text-sm tracking-wide"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Magaluf — December — Golden hour at 17:42
+          </motion.p>
         </div>
       </div>
 
-      {/* Discovery — "What are you looking for?" */}
-      <div className="px-5 pt-8 pb-2">
-        <p
-          className="text-xs tracking-[0.14em] uppercase mb-4 opacity-50"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}
-        >
-          What are you looking for?
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          {DISCOVERY_INTENTS.map((intent) => (
-            <button
-              key={intent.id}
-              onClick={() => {
-                onTab("explore");
-              }}
-              className="relative h-[140px] rounded-2xl overflow-hidden group text-left"
-            >
-              <img
-                src={img(intent.image, 400, 280)}
-                alt={intent.label}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
-                loading="lazy"
-              />
-              <div
-                className="absolute inset-0"
-                style={{
-                  background:
-                    "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.2) 60%, transparent 100%)",
-                }}
-              />
-              <span
-                className="absolute bottom-3.5 left-4 text-[15px] font-bold text-white tracking-tight"
-                style={{ fontFamily: "var(--font-display)" }}
+      {/* Discovery intents */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewOptions={{ once: true, margin: "-40px" }}
+      >
+        <div className="px-5 pt-14 pb-2">
+          <SectionHeader label="What are you looking for?" />
+          <AnimatedGroup
+            preset="blur-slide"
+            className="grid grid-cols-2 gap-3"
+          >
+            {DISCOVERY_INTENTS.map((intent) => (
+              <button
+                key={intent.id}
+                onClick={() => onTab("explore")}
+                className="relative h-[150px] rounded-2xl overflow-hidden group text-left"
               >
-                {intent.label}
-              </span>
-            </button>
-          ))}
+                <img
+                  src={img(intent.image, 400, 300)}
+                  alt={intent.label}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+                  loading="lazy"
+                />
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.2) 55%, transparent 100%)",
+                  }}
+                />
+                <span
+                  className="absolute bottom-3.5 left-4 text-[15px] font-bold text-white tracking-tight"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {intent.label}
+                </span>
+              </button>
+            ))}
+          </AnimatedGroup>
         </div>
-      </div>
+      </InView>
 
-      {/* Featured — horizontal reel */}
-      <div className="pt-10 pb-2">
-        <SectionHeader
-          label="Featured"
-          action="See all"
-          onAction={() => onTab("explore")}
-        />
-        <div
-          className="flex gap-3 overflow-x-auto px-5 pb-2"
-          style={{ scrollSnapType: "x mandatory", scrollbarWidth: "none" }}
-        >
-          {getFeatured().map((v) => (
-            <div
-              key={v.slug}
-              className="flex-shrink-0 w-[280px] scroll-snap-start"
-              style={{ scrollSnapAlign: "start" }}
-            >
-              <ExperienceCard
-                venue={v}
-                aspect="3/4"
-                onTap={() => onVenue(v.slug)}
-                inTrip={inTrip(v.slug)}
-                onToggle={() => toggle(v.slug)}
-              />
-            </div>
-          ))}
+      {/* Featured — Carousel */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewOptions={{ once: true, margin: "-40px" }}
+      >
+        <div className="pt-14 pb-2">
+          <div className="px-5 mb-5">
+            <SectionHeader
+              label="Featured"
+              action="See all"
+              onAction={() => onTab("explore")}
+            />
+          </div>
+          <div className="px-5">
+            <Carousel>
+              <CarouselContent className="gap-3">
+                {featured.map((v) => (
+                  <CarouselItem key={v.slug} className="basis-[75%]">
+                    <ExperienceCard
+                      venue={v}
+                      aspect="3/4"
+                      onTap={() => onVenue(v.slug)}
+                      inTrip={inTrip(v.slug)}
+                      onToggle={() => toggle(v.slug)}
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="mt-4 flex justify-center">
+                <CarouselIndicator
+                  className="gap-1.5"
+                  classNameButton="w-1.5 h-1.5 rounded-full bg-white/20 data-[active]:bg-[var(--color-gold)] transition-colors"
+                />
+              </div>
+            </Carousel>
+          </div>
         </div>
-      </div>
+      </InView>
 
       {/* Tonight editorial */}
-      <div className="px-5 pt-10 pb-2">
-        <SectionHeader label="Tonight" />
-        <EditorialFeature
-          venue={getVenue("bcm-nightlife")!}
-          headline="Where the night begins"
-          onTap={() => onVenue("bcm-nightlife")}
-        />
-        <div className="grid grid-cols-2 gap-3 mt-3">
-          <ExperienceCard
-            venue={getVenue("social-club")!}
-            aspect="4/5"
-            compact
-            onTap={() => onVenue("social-club")}
-            inTrip={inTrip("social-club")}
-            onToggle={() => toggle("social-club")}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewOptions={{ once: true, margin: "-40px" }}
+      >
+        <div className="px-5 pt-14 pb-2">
+          <SectionHeader label="Tonight" />
+          <EditorialFeature
+            venue={getVenue("bcm-nightlife")!}
+            headline="Where the night begins"
+            onTap={() => onVenue("bcm-nightlife")}
           />
-          <ExperienceCard
-            venue={getVenue("tabana")!}
-            aspect="4/5"
-            compact
-            onTap={() => onVenue("tabana")}
-            inTrip={inTrip("tabana")}
-            onToggle={() => toggle("tabana")}
-          />
+          <AnimatedGroup
+            preset="blur-slide"
+            className="grid grid-cols-2 gap-3 mt-4"
+          >
+            <ExperienceCard
+              venue={getVenue("social-club")!}
+              aspect="4/5"
+              compact
+              onTap={() => onVenue("social-club")}
+              inTrip={inTrip("social-club")}
+              onToggle={() => toggle("social-club")}
+            />
+            <ExperienceCard
+              venue={getVenue("tabana")!}
+              aspect="4/5"
+              compact
+              onTap={() => onVenue("tabana")}
+              inTrip={inTrip("tabana")}
+              onToggle={() => toggle("tabana")}
+            />
+          </AnimatedGroup>
         </div>
-      </div>
+      </InView>
 
       {/* Groups CTA */}
-      <div className="px-5 pt-10 pb-2">
-        <SectionHeader label="Group trips" />
-        <button
-          onClick={() => onTab("groups")}
-          className="relative w-full h-[220px] rounded-2xl overflow-hidden text-left group"
-        >
-          <img
-            src={img("v1774107981/6_iivrjt.png", 800, 440)}
-            alt="Group celebrations"
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
-            loading="lazy"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
-            }}
-          />
-          <div className="absolute bottom-5 left-5 right-5">
-            <p
-              className="text-[11px] tracking-[0.14em] uppercase mb-2"
-              style={{
-                fontFamily: "var(--font-display)",
-                color: "var(--color-gold)",
-                fontWeight: 600,
-              }}
-            >
-              Stag · Hen · Birthdays
-            </p>
-            <h3
-              className="text-[24px] font-bold text-white tracking-tight leading-tight"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Plan your perfect weekend
-            </h3>
-          </div>
-        </button>
-      </div>
-
-      {/* Trip summary nudge */}
-      {tripCount > 0 && (
-        <div className="px-5 pt-10 pb-2">
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 20 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewOptions={{ once: true, margin: "-40px" }}
+      >
+        <div className="px-5 pt-14 pb-2">
+          <SectionHeader label="Group trips" />
           <button
-            onClick={() => onTab("trip")}
-            className="w-full px-5 py-4 rounded-2xl flex items-center justify-between"
-            style={{
-              background: "var(--color-bg-elevated)",
-              border: "1px solid var(--color-border-gold)",
-            }}
+            onClick={() => onTab("groups")}
+            className="relative w-full h-[220px] rounded-2xl overflow-hidden text-left group"
           >
-            <div>
+            <img
+              src={img("v1774107981/6_iivrjt.png", 800, 440)}
+              alt="Group celebrations"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-active:scale-105"
+              loading="lazy"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 50%, transparent 100%)",
+              }}
+            />
+            <div className="absolute bottom-5 left-5 right-5">
               <p
-                className="text-[11px] tracking-[0.14em] uppercase mb-1"
+                className="text-[11px] tracking-[0.14em] uppercase mb-2"
                 style={{
                   fontFamily: "var(--font-display)",
                   color: "var(--color-gold)",
                   fontWeight: 600,
                 }}
               >
-                Your trip
+                Stag / Hen / Birthdays
               </p>
-              <p className="text-sm opacity-70">
-                {tripCount} {tripCount === 1 ? "experience" : "experiences"}{" "}
-                saved
-              </p>
+              <h3
+                className="text-[24px] font-bold text-white tracking-tight leading-tight"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Plan your perfect weekend
+              </h3>
             </div>
-            <span className="text-xl" style={{ color: "var(--color-gold)" }}>
-              →
-            </span>
           </button>
         </div>
+      </InView>
+
+      {/* Trip summary nudge */}
+      {tripCount > 0 && (
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewOptions={{ once: true }}
+        >
+          <div className="px-5 pt-14 pb-2">
+            <button
+              onClick={() => onTab("trip")}
+              className="w-full px-5 py-4 rounded-2xl flex items-center justify-between"
+              style={{
+                background: "var(--color-bg-elevated)",
+                border: "1px solid var(--color-border-gold)",
+              }}
+            >
+              <div>
+                <p
+                  className="text-[11px] tracking-[0.14em] uppercase mb-1 text-left"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    color: "var(--color-gold)",
+                    fontWeight: 600,
+                  }}
+                >
+                  Your trip
+                </p>
+                <p className="text-sm opacity-70">
+                  {tripCount} {tripCount === 1 ? "experience" : "experiences"}{" "}
+                  saved
+                </p>
+              </div>
+              <span className="text-xl" style={{ color: "var(--color-gold)" }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </InView>
       )}
 
-      <div className="h-6" />
+      <div className="h-8" />
     </>
   );
 }
@@ -412,13 +521,19 @@ function ExploreScreen({
   return (
     <div className="pt-[max(16px,env(safe-area-inset-top,16px))]">
       <div className="px-5 pt-4 pb-5">
-        <h1
+        <TextEffect
+          per="word"
+          preset="fade-in-blur"
+          speedReveal={1.2}
           className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+          as="h1"
         >
-          <span style={{ fontWeight: 800 }}>Explore</span> Mallorca
-        </h1>
-        <p className="text-sm opacity-50">
+          Explore Mallorca
+        </TextEffect>
+        <p
+          className="text-sm opacity-50"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
           All experiences on request
         </p>
       </div>
@@ -450,7 +565,11 @@ function ExploreScreen({
       </div>
 
       {/* Venue grid */}
-      <div className="px-5 pb-8 grid grid-cols-2 gap-3">
+      <AnimatedGroup
+        key={filter}
+        preset="blur-slide"
+        className="px-5 pb-8 grid grid-cols-2 gap-3"
+      >
         {venues.map((v, i) => (
           <div
             key={v.slug}
@@ -465,7 +584,7 @@ function ExploreScreen({
             />
           </div>
         ))}
-      </div>
+      </AnimatedGroup>
     </div>
   );
 }
@@ -495,7 +614,7 @@ function TripScreen({
   const shareTrip = () => {
     const text =
       "My Mallorca Trip\n\n" +
-      venues.map((v, i) => `${i + 1}. ${v.name} — ${v.location}`).join("\n") +
+      venues.map((v, i) => `${i + 1}. ${v.name} - ${v.location}`).join("\n") +
       "\n\nPlanned with Mallorca as Local";
     if (navigator.share) {
       navigator.share({ title: "My Mallorca Trip", text }).catch(() => {});
@@ -513,13 +632,19 @@ function TripScreen({
     <div className="pt-[max(16px,env(safe-area-inset-top,16px))]">
       <div className="px-5 pt-4 pb-2 flex items-start justify-between">
         <div>
-          <h1
+          <TextEffect
+            per="word"
+            preset="fade-in-blur"
+            speedReveal={1.2}
             className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+            as="h1"
           >
-            <span style={{ fontWeight: 800 }}>My</span> Trip
-          </h1>
-          <p className="text-sm opacity-50">
+            My Trip
+          </TextEffect>
+          <p
+            className="text-sm opacity-50"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
             {venues.length
               ? `${venues.length} ${venues.length === 1 ? "experience" : "experiences"}`
               : "Start adding experiences"}
@@ -536,16 +661,7 @@ function TripScreen({
               }}
               aria-label="Share trip"
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" />
               </svg>
             </button>
@@ -558,16 +674,7 @@ function TripScreen({
               }}
               aria-label="Clear trip"
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
               </svg>
             </button>
@@ -599,102 +706,104 @@ function TripScreen({
           >
             Your trip awaits
           </h3>
-          <p className="text-sm opacity-50 mb-6 max-w-[260px] mx-auto leading-relaxed">
+          <p
+            className="text-sm opacity-50 mb-6 max-w-[260px] mx-auto leading-relaxed"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
             Explore venues and add experiences to build your Mallorca itinerary
           </p>
         </div>
       ) : (
         <div className="px-5 py-4">
-          {/* Trip items */}
-          <div
-            className="rounded-2xl overflow-hidden mb-4"
-            style={{
-              background: "var(--color-bg-elevated)",
-              border: "1px solid var(--color-border)",
-            }}
+          <AnimatedGroup
+            preset="slide"
+            className="rounded-2xl overflow-hidden mb-5"
           >
-            {venues.map((v, i) => (
-              <div
-                key={v.slug}
-                className="flex items-center gap-3.5 px-4 py-3"
-                style={{
-                  borderBottom:
-                    i < venues.length - 1
-                      ? "1px solid var(--color-border)"
-                      : "none",
-                }}
-              >
-                <button
-                  onClick={() => onVenue(v.slug)}
-                  className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0"
-                >
-                  <img
-                    src={img(v.image, 120, 120)}
-                    alt={v.name}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-                <button
-                  onClick={() => onVenue(v.slug)}
-                  className="flex-1 min-w-0 text-left"
-                >
-                  <p
-                    className="text-[13px] font-bold truncate"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {v.name}
-                  </p>
-                  <p className="text-[11px] opacity-50">{v.location}</p>
-                </button>
-                <span
-                  className="text-[9px] font-semibold tracking-wider uppercase px-2 py-1 rounded-full"
+            <div
+              style={{
+                background: "var(--color-bg-elevated)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-md)",
+              }}
+            >
+              {venues.map((v, i) => (
+                <div
+                  key={v.slug}
+                  className="flex items-center gap-3.5 px-4 py-3"
                   style={{
-                    fontFamily: "var(--font-display)",
-                    background: "var(--color-gold-muted)",
-                    color: "var(--color-gold)",
+                    borderBottom:
+                      i < venues.length - 1
+                        ? "1px solid var(--color-border)"
+                        : "none",
                   }}
                 >
-                  On request
-                </span>
-                <button
-                  onClick={() => toggle(v.slug)}
-                  className="p-1.5 opacity-30 hover:opacity-60 transition-opacity"
-                  aria-label={`Remove ${v.name}`}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
+                  <button
+                    onClick={() => onVenue(v.slug)}
+                    className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0"
                   >
-                    <path d="M18 6L6 18M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            ))}
-          </div>
+                    <img
+                      src={img(v.image, 120, 120)}
+                      alt={v.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                  <button
+                    onClick={() => onVenue(v.slug)}
+                    className="flex-1 min-w-0 text-left"
+                  >
+                    <p
+                      className="text-[13px] font-bold truncate"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {v.name}
+                    </p>
+                    <p className="text-[11px] opacity-50">{v.location}</p>
+                  </button>
+                  <span
+                    className="text-[9px] font-semibold tracking-wider uppercase px-2 py-1 rounded-full flex-shrink-0"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      background: "var(--color-gold-muted)",
+                      color: "var(--color-gold)",
+                    }}
+                  >
+                    On request
+                  </span>
+                  <button
+                    onClick={() => toggle(v.slug)}
+                    className="p-1.5 opacity-30 hover:opacity-60 transition-opacity"
+                    aria-label={`Remove ${v.name}`}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M18 6L6 18M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </AnimatedGroup>
 
           {/* WhatsApp CTA */}
-          <a
-            href={waLink(whatsappMsg)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-[14px] font-bold transition-transform active:scale-[0.97]"
-            style={{
-              fontFamily: "var(--font-display)",
-              background: "#25D366",
-              color: "#fff",
-            }}
+          <Magnetic intensity={0.15} range={120}>
+            <a
+              href={waLink(whatsappMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-[14px] font-bold transition-transform active:scale-[0.97]"
+              style={{
+                fontFamily: "var(--font-display)",
+                background: "#25D366",
+                color: "#fff",
+              }}
+            >
+              {WHATSAPP_SVG}
+              Request via WhatsApp
+            </a>
+          </Magnetic>
+          <p
+            className="text-center text-[11px] opacity-30 mt-3"
+            style={{ fontFamily: "var(--font-body)" }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-            </svg>
-            Request via WhatsApp
-          </a>
-          <p className="text-center text-[11px] opacity-30 mt-3">
             Availability and pricing confirmed upon response. This is not a
             confirmed booking.
           </p>
@@ -724,9 +833,9 @@ function GroupsScreen({
   return (
     <>
       {/* Groups hero */}
-      <div className="relative h-[400px]">
+      <div className="relative h-[420px]">
         <img
-          src={img("v1774107981/6_iivrjt.png", 900, 800)}
+          src={img("v1774107981/6_iivrjt.png", 960, 840)}
           alt="Group celebrations on the Mediterranean"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -734,59 +843,71 @@ function GroupsScreen({
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.2) 40%, var(--color-bg) 100%)",
+              "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.15) 35%, rgba(5,5,5,0.7) 75%, var(--color-bg) 100%)",
           }}
         />
-        <div className="absolute bottom-6 left-5 right-5">
-          <p
-            className="text-[11px] tracking-[0.14em] uppercase mb-3"
-            style={{
-              fontFamily: "var(--font-display)",
-              color: "var(--color-gold)",
-              fontWeight: 600,
-            }}
+        <div className="absolute bottom-8 left-5 right-5">
+          <TextShimmer
+            duration={3}
+            spread={2}
+            className="text-[11px] tracking-[0.14em] uppercase mb-3 [--base-color:var(--color-gold)] [--base-gradient-color:#e8d5a8] font-semibold"
+            as="p"
           >
-            Stag · Hen · Birthdays · Corporate
-          </p>
-          <h1
+            Stag / Hen / Birthdays / Corporate
+          </TextShimmer>
+          <TextEffect
+            per="word"
+            preset="fade-in-blur"
+            speedReveal={1.1}
+            delay={0.15}
             className="text-[38px] leading-[1.02] tracking-[-0.04em]"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+            as="h1"
           >
-            Your <span style={{ fontWeight: 800 }}>perfect</span>
-            <br />
-            <span style={{ fontWeight: 800 }}>weekend</span> starts here
-          </h1>
+            Your perfect weekend starts here
+          </TextEffect>
         </div>
       </div>
 
       <div className="px-5">
-        {/* How it works — compact */}
-        <div className="flex gap-0 py-8">
-          {["Discover", "Select", "Plan", "Request"].map((step, i) => (
-            <div key={step} className="flex-1 text-center">
-              <div
-                className="w-7 h-7 rounded-full flex items-center justify-center mx-auto mb-2 text-[11px] font-bold"
-                style={{
-                  fontFamily: "var(--font-display)",
-                  background: "var(--color-gold)",
-                  color: "var(--color-bg)",
-                }}
-              >
-                {i + 1}
+        {/* How it works */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 16 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          viewOptions={{ once: true }}
+        >
+          <div className="flex gap-0 py-10">
+            {["Discover", "Select", "Plan", "Request"].map((step, i) => (
+              <div key={step} className="flex-1 text-center">
+                <div
+                  className="w-7 h-7 rounded-full flex items-center justify-center mx-auto mb-2 text-[11px] font-bold"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    background: "var(--color-gold)",
+                    color: "var(--color-bg)",
+                  }}
+                >
+                  {i + 1}
+                </div>
+                <p
+                  className="text-[11px] font-semibold"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {step}
+                </p>
               </div>
-              <p
-                className="text-[11px] font-semibold"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {step}
-              </p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </InView>
 
-        {/* Group activities */}
+        {/* Group activities grid */}
         <SectionHeader label="Activities" />
-        <div className="grid grid-cols-2 gap-3 pb-6">
+        <AnimatedGroup
+          preset="blur-slide"
+          className="grid grid-cols-2 gap-3 pb-6"
+        >
           {groupVenues.slice(0, 6).map((v) => (
             <ExperienceCard
               key={v.slug}
@@ -797,54 +918,65 @@ function GroupsScreen({
               onToggle={() => toggle(v.slug)}
             />
           ))}
-        </div>
+        </AnimatedGroup>
 
-        {/* More activities */}
+        {/* More for your group */}
         {groupVenues.length > 6 && (
-          <>
-            <SectionHeader label="More for your group" />
-            <div
-              className="flex gap-3 overflow-x-auto pb-6"
-              style={{ scrollbarWidth: "none" }}
-            >
-              {groupVenues.slice(6).map((v) => (
-                <div key={v.slug} className="flex-shrink-0 w-[200px]">
-                  <ExperienceCard
-                    venue={v}
-                    aspect="4/5"
-                    compact
-                    onTap={() => onVenue(v.slug)}
-                    inTrip={inTrip(v.slug)}
-                    onToggle={() => toggle(v.slug)}
-                  />
-                </div>
-              ))}
+          <InView
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0 },
+            }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            viewOptions={{ once: true, margin: "-40px" }}
+          >
+            <div className="pt-6">
+              <SectionHeader label="More for your group" />
+              <div
+                className="flex gap-3 overflow-x-auto pb-6"
+                style={{ scrollbarWidth: "none" }}
+              >
+                {groupVenues.slice(6).map((v) => (
+                  <div key={v.slug} className="flex-shrink-0 w-[200px]">
+                    <ExperienceCard
+                      venue={v}
+                      aspect="4/5"
+                      compact
+                      onTap={() => onVenue(v.slug)}
+                      inTrip={inTrip(v.slug)}
+                      onToggle={() => toggle(v.slug)}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          </>
+          </InView>
         )}
 
         {/* WhatsApp Group CTA */}
         <div className="pb-8">
-          <a
-            href={waLink(
-              "Hi! I'm planning a group trip to Mallorca. Can you help with activities and availability?"
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-[14px] font-bold transition-transform active:scale-[0.97]"
-            style={{
-              fontFamily: "var(--font-display)",
-              background: "#25D366",
-              color: "#fff",
-            }}
+          <Magnetic intensity={0.15} range={120}>
+            <a
+              href={waLink(
+                "Hi! I'm planning a group trip to Mallorca. Can you help with activities and availability?"
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2.5 w-full py-4 rounded-2xl text-[14px] font-bold transition-transform active:scale-[0.97]"
+              style={{
+                fontFamily: "var(--font-display)",
+                background: "#25D366",
+                color: "#fff",
+              }}
+            >
+              {WHATSAPP_SVG}
+              Request Group Package
+            </a>
+          </Magnetic>
+          <p
+            className="text-center text-[11px] opacity-30 mt-3"
+            style={{ fontFamily: "var(--font-body)" }}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-            </svg>
-            Request Group Package
-          </a>
-          <p className="text-center text-[11px] opacity-30 mt-3">
             Availability and pricing confirmed upon response.
             This is not a confirmed booking.
           </p>
@@ -868,10 +1000,13 @@ function SectionHeader({
   onAction?: () => void;
 }) {
   return (
-    <div className="flex items-baseline justify-between px-5 mb-4">
+    <div className="flex items-baseline justify-between mb-5">
       <h2
-        className="text-[18px] font-bold tracking-tight"
-        style={{ fontFamily: "var(--font-display)" }}
+        className="text-[11px] font-semibold tracking-[0.14em] uppercase"
+        style={{
+          fontFamily: "var(--font-display)",
+          color: "var(--color-text-muted)",
+        }}
       >
         {label}
       </h2>
@@ -931,7 +1066,6 @@ function ExperienceCard({
         />
       </button>
 
-      {/* Add to trip button */}
       <button
         onClick={(e) => {
           e.stopPropagation();
@@ -939,9 +1073,7 @@ function ExperienceCard({
         }}
         className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-200 active:scale-90"
         style={{
-          background: inTrip
-            ? "var(--color-gold)"
-            : "rgba(0,0,0,0.4)",
+          background: inTrip ? "var(--color-gold)" : "rgba(0,0,0,0.4)",
           backdropFilter: inTrip ? "none" : "blur(8px)",
         }}
         aria-label={inTrip ? "Remove from trip" : "Add to trip"}
@@ -964,7 +1096,6 @@ function ExperienceCard({
         </svg>
       </button>
 
-      {/* Text overlay */}
       <div
         className={`absolute bottom-0 left-0 right-0 ${compact ? "p-3.5" : "p-4"}`}
         onClick={onTap}
@@ -978,7 +1109,12 @@ function ExperienceCard({
           {venue.name}
         </p>
         {!compact && (
-          <p className="text-[12px] opacity-60 mt-0.5">{venue.tagline}</p>
+          <p
+            className="text-[12px] opacity-60 mt-0.5"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            {venue.tagline}
+          </p>
         )}
       </div>
     </div>
@@ -1029,7 +1165,12 @@ function EditorialFeature({
         >
           {headline}
         </h3>
-        <p className="text-[13px] opacity-50 mt-1">{venue.name}</p>
+        <p
+          className="text-[13px] opacity-50 mt-1"
+          style={{ fontFamily: "var(--font-body)" }}
+        >
+          {venue.name}
+        </p>
       </div>
     </button>
   );
@@ -1051,7 +1192,11 @@ function VenueSheet({
   onClose: () => void;
 }) {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
       className="fixed inset-0 z-[100] flex items-end justify-center"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -1061,15 +1206,21 @@ function VenueSheet({
         className="absolute inset-0"
         style={{ background: "rgba(0,0,0,0.6)" }}
       />
-      <div
+      <motion.div
+        initial={{ y: "100%" }}
+        animate={{ y: 0 }}
+        exit={{ y: "100%" }}
+        transition={{ type: "spring", damping: 28, stiffness: 300 }}
         className="relative w-full max-w-[480px] max-h-[88vh] overflow-y-auto rounded-t-[22px]"
         style={{
           background: "var(--color-bg-elevated)",
-          animation: "sheetUp 0.4s cubic-bezier(0.16,1,0.3,1)",
         }}
       >
         {/* Handle */}
-        <div className="sticky top-0 z-10 pt-2.5 pb-1 flex justify-center" style={{ background: "var(--color-bg-elevated)" }}>
+        <div
+          className="sticky top-0 z-10 pt-2.5 pb-1 flex justify-center"
+          style={{ background: "var(--color-bg-elevated)" }}
+        >
           <div
             className="w-9 h-1 rounded-full"
             style={{ background: "rgba(255,255,255,0.15)" }}
@@ -1079,7 +1230,7 @@ function VenueSheet({
         {/* Hero image */}
         <div className="relative h-[280px]">
           <img
-            src={img(venue.image, 900, 560)}
+            src={img(venue.image, 960, 560)}
             alt={venue.name}
             className="w-full h-full object-cover"
           />
@@ -1099,14 +1250,7 @@ function VenueSheet({
             }}
             aria-label="Close"
           >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#fff"
-              strokeWidth="2.5"
-            >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5">
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
@@ -1131,9 +1275,17 @@ function VenueSheet({
           >
             {venue.name}
           </h2>
-          <p className="text-sm opacity-50 mb-5">{venue.location}</p>
+          <p
+            className="text-sm opacity-50 mb-5"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            {venue.location}
+          </p>
 
-          <p className="text-[15px] leading-relaxed opacity-80 mb-6">
+          <p
+            className="text-[15px] leading-relaxed opacity-80 mb-6"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
             {venue.description}
           </p>
 
@@ -1147,6 +1299,7 @@ function VenueSheet({
                   background: "var(--color-bg-card)",
                   border: "1px solid var(--color-border)",
                   color: "var(--color-text-secondary)",
+                  fontFamily: "var(--font-body)",
                 }}
               >
                 {tag.replace("-", " ")}
@@ -1162,9 +1315,7 @@ function VenueSheet({
               style={{
                 fontFamily: "var(--font-display)",
                 background: inTrip ? "transparent" : "var(--color-gold)",
-                color: inTrip
-                  ? "var(--color-gold)"
-                  : "var(--color-bg)",
+                color: inTrip ? "var(--color-gold)" : "var(--color-bg)",
                 border: inTrip
                   ? "1px solid var(--color-border-gold)"
                   : "1px solid var(--color-gold)",
@@ -1172,65 +1323,39 @@ function VenueSheet({
             >
               {inTrip ? (
                 <>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2">
                     <path d="M20 6L9 17l-5-5" />
                   </svg>
                   In My Trip
                 </>
               ) : (
                 <>
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                     <path d="M12 5v14M5 12h14" />
                   </svg>
                   Add to Trip
                 </>
               )}
             </button>
-            <a
-              href={waLink(`Hi! I'd like to know about ${venue.name}`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center w-14 h-14 rounded-2xl transition-transform active:scale-[0.97]"
-              style={{
-                background: "#25D366",
-              }}
-              aria-label="Ask via WhatsApp"
-            >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="#fff"
+            <Magnetic intensity={0.2} range={80}>
+              <a
+                href={waLink(`Hi! I'd like to know about ${venue.name}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-14 h-14 rounded-2xl transition-transform active:scale-[0.97]"
+                style={{ background: "#25D366" }}
+                aria-label="Ask via WhatsApp"
               >
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-              </svg>
-            </a>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                  <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.293 0-4.408-.764-6.108-2.052l-.424-.334-2.635.883.883-2.635-.334-.424A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+                </svg>
+              </a>
+            </Magnetic>
           </div>
         </div>
-      </div>
-
-      <style>{`
-        @keyframes sheetUp {
-          from { transform: translateY(100%) }
-          to { transform: translateY(0) }
-        }
-      `}</style>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -1247,7 +1372,11 @@ function BottomNav({
   setTab: (t: Tab) => void;
   tripCount: number;
 }) {
-  const items: { id: Tab; label: string; icon: (a: boolean) => React.ReactNode }[] = [
+  const items: {
+    id: Tab;
+    label: string;
+    icon: (a: boolean) => ReactNode;
+  }[] = [
     {
       id: "today",
       label: "Today",
@@ -1309,14 +1438,13 @@ function BottomNav({
           <button
             key={item.id}
             onClick={() => setTab(item.id)}
-            className="flex flex-col items-center gap-1 py-1.5 px-3 transition-colors duration-200 relative"
+            className="flex flex-col items-center gap-1 py-1.5 px-3 relative"
             style={{
-              color: active
-                ? "var(--color-gold)"
-                : "var(--color-text-muted)",
+              color: active ? "var(--color-gold)" : "var(--color-text-muted)",
               fontFamily: "var(--font-display)",
               background: "none",
               border: "none",
+              transition: "color 0.2s ease",
             }}
           >
             <span className="relative">
