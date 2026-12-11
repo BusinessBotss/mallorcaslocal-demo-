@@ -255,6 +255,7 @@ function TodayScreen({
             delay={0.2}
             className="text-[44px] leading-[1.0] tracking-[-0.04em] mb-3"
             as="h1"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
             Discover more. Plan less.
           </TextEffect>
@@ -527,6 +528,7 @@ function ExploreScreen({
           speedReveal={1.2}
           className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
           as="h1"
+          style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
         >
           Explore Mallorca
         </TextEffect>
@@ -638,6 +640,7 @@ function TripScreen({
             speedReveal={1.2}
             className="text-[32px] tracking-[-0.03em] leading-tight mb-1"
             as="h1"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
           >
             My Trip
           </TextEffect>
@@ -862,6 +865,7 @@ function GroupsScreen({
             delay={0.15}
             className="text-[38px] leading-[1.02] tracking-[-0.04em]"
             as="h1"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
             Your perfect weekend starts here
           </TextEffect>
