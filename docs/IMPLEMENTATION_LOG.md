@@ -140,13 +140,104 @@
 - Latest deployment: triggered from commit 72fb2ff
 - CI: passing
 
+---
+
+## Session: December 12, 2026
+
+### Starting State
+- Branch: claude/multi-page-vercel-app-uKGdm
+- Starting commit: 02cf578 (Refine creative direction: editorial layouts, balanced grids, scroll reveals)
+- 45 e2e tests passing, TypeScript clean, build passing
+
+### Changes Implemented
+
+#### Commit 2196335 — feat: commercial demo finalization — interactive journey, premium showcases, supplier architecture
+
+**New component: JourneyDemo** (`src/components/partners/JourneyDemo.tsx`)
+- Client component with 4-step interactive demo: Browse → Select → Save → Request
+- Step progress indicator bar with gold fill animation
+- Phone-frame mockup (9:16 aspect, 320px max-width, 480px max-height)
+- Three states: Browse (venue grid), Detail (venue detail with save), Request (trip summary + WhatsApp)
+- Uses AnimatePresence for smooth transitions between states
+- DemoCard sub-component for browse view venue cards
+- Save/unsave toggle, back navigation, reset button
+- Interaction hints that change per step
+- Disclaimer: "Interactive demonstration — try it yourself"
+
+**Commercial architecture** (`src/lib/preview-data.ts`)
+- Added `ActivityType` union type for 12 activity categories
+- Added `SupplierSlot` interface with activityType, label, description, category, groupFriendly, status fields
+- Added `ACTIVITY_TYPES` constant array mapping each ActivityType to its label and VenueCategory
+- Categories: cocktail-masterclass, brunch, bbq, private-boat, nightlife-package, beach-club-day, stag-package, hen-package, sunset-cruise, water-sports, cultural-tour, wellness
+
+**Partners page** (`src/app/[lang]/partners/page.tsx`)
+- Integrated JourneyDemo component
+- 2-column desktop layout: left side has step descriptions with vertical timeline (numbered circles connected by gold lines), right side has the JourneyDemo phone mockup
+- Mobile: compact 2x2 grid of steps above the demo
+- Added intro paragraph for the customer journey section
+
+**VenueSheet rewrite** (`src/components/preview/VenueSheet.tsx`)
+- Category badge overlay on hero image (top-left, glassmorphism style)
+- "Group friendly" badge when venue.groupFriendly is true
+- Enhanced editorial weight contrast: location (11px uppercase tracking), name (30-34px weight 200), tagline (14px weight 600 gold)
+- Description now uses weight 300 with secondary color
+- Backdrop blur on overlay, box-shadow on container
+- Increased hero image height to 300-320px
+- Added availability disclaimer
+
+**EditorialFeature** (`src/components/preview/EditorialFeature.tsx`)
+- Desktop hover scale effect: `group-hover:scale-[1.03]` on image
+- Responsive height: `h-[280px] md:h-[320px]`
+- Refined gradient opacity and responsive padding/text sizing
+
+**ExperienceCard** (`src/components/preview/ExperienceCard.tsx`)
+- Added hover gold glow shadow: `hover:shadow-[0_0_24px_rgba(201,169,110,0.08)]`
+
+**SectionHeader** (`src/components/preview/SectionHeader.tsx`)
+- Added 24px gold accent line above label text
+- Wrapped label and action in flex container below accent
+
+**Preview page** (`src/app/[lang]/preview/page.tsx`)
+- Added ScrollProgress bar (fixed top, gold, spring-animated, z-60)
+- Added "For Partners" navigation link in desktop nav (uses next/link)
+
+### Build Outcome
+- TypeScript: 0 errors
+- Production build: passing (warnings only — no-img-element, expected)
+- 45/45 e2e tests passing
+- Shared first-load JS: 103 kB
+
+### Deployment
+- Vercel deployment: dpl_7hFmsnTxmZgPcfHD1FjUq4ZhKJBW
+- State: READY
+- Preview URL: mallorcas-local-m5rdjleb0-business-bots-projects.vercel.app
+- Branch alias: mallorcas-local-git-claude-multi-976348-business-bots-projects.vercel.app
+
+### Screenshots Captured
+- preview-mobile-390.png, preview-tablet-768.png, preview-desktop-1440.png, preview-desktop-1920.png
+- partners-mobile-390.png, partners-tablet-768.png, partners-desktop-1440.png, partners-desktop-1920.png
+
+### Directive Completion Status
+| # | Item | Status |
+|---|---|---|
+| 1 | Preserve 45-test regression baseline | Done — 45/45 passing |
+| 2 | Refine visual identity | Done — weight contrast, gold accents, hover effects, glassmorphism |
+| 3 | Use creative component galleries | Done — ScrollProgress reactivated, AnimatePresence in JourneyDemo |
+| 4 | Reconcile Cloudinary assets | Pending — blocked by res.cloudinary.com in dev |
+| 5 | Configurable media/content slots | Done — SupplierSlot interface, 12 ActivityTypes |
+| 6 | Premium venue showcases | Done — VenueSheet rewrite with category badges, editorial contrast |
+| 7 | Interactive customer journey | Done — JourneyDemo 4-step phone mockup demo |
+| 8 | Group organizer flow | Done — Groups tab has planner, stag/hen, weekend builder |
+| 9 | Commercial architecture | Done — 12 activity types, supplier slot system |
+| 10 | Separate unconfirmed content | Done — SupplierSlot.status field, demo disclaimers |
+| 11 | Verify rendering/performance | Done — screenshots at 390/768/1440/1920, build clean |
+| 12 | Update documentation | Done — this log, project-status.json, PROJECT_MASTER_CONTEXT.md |
+
 ### Next Implementation Priorities
-1. Additional Playwright tests for preview route edge cases
+1. Cloudinary media reconciliation (requires res.cloudinary.com network access)
 2. Accessibility testing (WCAG 2.2 AA, keyboard nav, screen reader)
 3. Arabic RTL verification for preview route
 4. Performance measurement (Lighthouse, LCP, CLS, INP)
 5. SEO architecture (localized entry pages)
-6. Cloudinary media reconciliation (dxhef6dju vs dqje367sj)
-7. Improved loading states and skeleton screens
-8. Day organization in My Trip
-9. Friends sharing in My Trip
+6. Day organization in My Trip
+7. Friends sharing in My Trip

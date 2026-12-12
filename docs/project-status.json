@@ -7,7 +7,7 @@
   "repository": {
     "url": "https://github.com/BusinessBotss/mallorcaslocal-demo-",
     "branch": "claude/multi-page-vercel-app-uKGdm",
-    "latestCommit": "72fb2ff",
+    "latestCommit": "2196335",
     "openPR": 1,
     "prStatus": "open — do not merge or close"
   },
@@ -28,7 +28,7 @@
     "runtime": "React 19",
     "language": "TypeScript",
     "styling": "Tailwind CSS v4",
-    "animation": "motion 15.0.2, Motion Primitives (9 components)",
+    "animation": "motion 15.0.2, Motion Primitives (10 components)",
     "images": "Cloudinary (dxhef6dju)",
     "hosting": "Vercel",
     "testing": "Playwright",
@@ -111,8 +111,8 @@
     "motionPrimitives": {
       "status": "operational",
       "installed": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "morphing-dialog", "magnetic", "scroll-progress", "transition-panel"],
-      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel"],
-      "removed": ["scroll-progress", "magnetic"],
+      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel", "scroll-progress"],
+      "removed": ["magnetic"],
       "pendingActivation": ["morphing-dialog"]
     },
     "shadcn": {
@@ -166,15 +166,33 @@
     "rtlSupport": "ar",
     "routePattern": "/[lang]/..."
   },
+  "partners": {
+    "status": "implemented",
+    "components": ["partner-hero", "stats-ribbon", "example-venue-listing", "journey-demo-interactive", "category-showcase", "getting-started-steps", "venue-portfolio-grid", "whatsapp-cta"],
+    "motionPrimitives": ["AnimatePresence"],
+    "description": "Commercial partner showcase with interactive 4-step customer journey demo"
+  },
+  "commercialArchitecture": {
+    "status": "implemented",
+    "activityTypes": 12,
+    "categories": ["cocktail-masterclass", "brunch", "bbq", "private-boat", "nightlife-package", "beach-club-day", "stag-package", "hen-package", "sunset-cruise", "water-sports", "cultural-tour", "wellness"],
+    "supplierSlots": "configurable — SupplierSlot interface ready",
+    "description": "Extensible supplier/activity type system for onboarding new businesses"
+  },
   "performance": {
     "previewRouteJS": "66.4 kB",
     "sharedFirstLoadJS": "103 kB",
     "staticPages": 185,
     "typescriptErrors": 0,
     "buildStatus": "passing",
-    "measuredAt": "2026-12-11"
+    "measuredAt": "2026-12-12"
   },
   "tests": {
+    "total": {
+      "specs": 45,
+      "status": "passing — 45/45",
+      "lastRun": "2026-12-12"
+    },
     "e2e": {
       "specs": 30,
       "file": "e2e/regression.spec.ts",
@@ -183,15 +201,15 @@
     "preview": {
       "specs": 14,
       "file": "e2e/preview.spec.ts",
-      "status": "new — covers all 4 tabs, expense splitter, group planner"
+      "status": "passing — 14/14"
     },
     "typecheck": {
       "status": "passing",
-      "lastRun": "2026-12-11"
+      "lastRun": "2026-12-12"
     },
     "build": {
       "status": "passing",
-      "lastRun": "2026-12-11"
+      "lastRun": "2026-12-12"
     }
   },
   "security": {
@@ -235,5 +253,5 @@
       "Massimo Pizza reintroduction"
     ]
   },
-  "lastVerified": "2026-12-11"
+  "lastVerified": "2026-12-12"
 }
