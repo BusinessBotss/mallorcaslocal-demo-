@@ -11,6 +11,44 @@ export interface MediaSlot {
   avatar?: string;
 }
 
+export type ActivityType =
+  | "cocktail-masterclass"
+  | "brunch"
+  | "bbq"
+  | "private-boat"
+  | "nightlife-package"
+  | "beach-club-day"
+  | "stag-package"
+  | "hen-package"
+  | "sunset-cruise"
+  | "water-sports"
+  | "cultural-tour"
+  | "wellness";
+
+export interface SupplierSlot {
+  activityType: ActivityType;
+  label: string;
+  description: string;
+  category: VenueCategory;
+  groupFriendly: boolean;
+  status: "available" | "reserved" | "coming-soon";
+}
+
+export const ACTIVITY_TYPES: { id: ActivityType; label: string; category: VenueCategory }[] = [
+  { id: "cocktail-masterclass", label: "Cocktail Masterclass", category: "food-drinks" },
+  { id: "brunch", label: "Brunch Experience", category: "food-drinks" },
+  { id: "bbq", label: "BBQ & Grill", category: "food-drinks" },
+  { id: "private-boat", label: "Private Boat Charter", category: "experiences" },
+  { id: "nightlife-package", label: "Nightlife Package", category: "nightlife" },
+  { id: "beach-club-day", label: "Beach Club Day Pass", category: "beach-clubs" },
+  { id: "stag-package", label: "Stag Weekend", category: "experiences" },
+  { id: "hen-package", label: "Hen Weekend", category: "experiences" },
+  { id: "sunset-cruise", label: "Sunset Cruise", category: "experiences" },
+  { id: "water-sports", label: "Water Sports", category: "experiences" },
+  { id: "cultural-tour", label: "Cultural Tour", category: "experiences" },
+  { id: "wellness", label: "Wellness & Spa", category: "experiences" },
+];
+
 export interface PreviewVenue {
   slug: string;
   name: string;

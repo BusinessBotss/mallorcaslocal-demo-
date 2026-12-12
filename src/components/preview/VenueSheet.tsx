@@ -5,6 +5,13 @@ import { motion } from "motion/react";
 import { img, type PreviewVenue } from "@/lib/preview-data";
 import { waLink } from "./types";
 
+const CATEGORY_LABELS: Record<string, string> = {
+  "food-drinks": "Food & Drinks",
+  "beach-clubs": "Beach & Sea",
+  nightlife: "Nightlife",
+  experiences: "Experiences",
+};
+
 export function VenueSheet({
   venue,
   inTrip,
@@ -45,7 +52,7 @@ export function VenueSheet({
     >
       <div
         className="absolute inset-0"
-        style={{ background: "rgba(0,0,0,0.6)" }}
+        style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}
       />
       <motion.div
         initial={{ y: "100%" }}
@@ -53,7 +60,10 @@ export function VenueSheet({
         exit={{ y: "100%" }}
         transition={{ type: "spring", damping: 28, stiffness: 300 }}
         className="relative w-full max-w-[480px] md:max-w-[560px] max-h-[88vh] overflow-y-auto rounded-t-[22px] md:rounded-[22px]"
-        style={{ background: "var(--color-bg-elevated)" }}
+        style={{
+          background: "var(--color-bg-elevated)",
+          boxShadow: "0 -8px 40px rgba(0,0,0,0.4)",
+        }}
       >
         <div
           className="sticky top-0 z-10 pt-2.5 pb-1 flex justify-center"
@@ -65,9 +75,10 @@ export function VenueSheet({
           />
         </div>
 
-        <div className="relative h-[280px]">
+        {/* Hero image with gradient */}
+        <div className="relative h-[300px] md:h-[320px]">
           <img
-            src={img(venue.image, 960, 560)}
+            src={img(venue.image, 960, 640)}
             alt={venue.name}
             className="w-full h-full object-cover"
           />
@@ -75,15 +86,15 @@ export function VenueSheet({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, var(--color-bg-elevated) 0%, rgba(20,20,20,0.3) 50%, transparent 100%)",
+                "linear-gradient(to top, var(--color-bg-elevated) 0%, rgba(20,20,20,0.2) 50%, transparent 100%)",
             }}
           />
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full flex items-center justify-center"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90"
             style={{
-              background: "rgba(0,0,0,0.4)",
-              backdropFilter: "blur(8px)",
+              background: "rgba(0,0,0,0.5)",
+              backdropFilter: "blur(12px)",
             }}
             aria-label="Close"
           >
@@ -98,9 +109,25 @@ export function VenueSheet({
               <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
+          {/* Category badge */}
+          <div className="absolute top-4 left-4">
+            <span
+              className="px-3 py-1.5 rounded-full text-[10px] tracking-[0.08em] uppercase font-semibold"
+              style={{
+                fontFamily: "var(--font-display)",
+                background: "rgba(0,0,0,0.5)",
+                backdropFilter: "blur(12px)",
+                color: "var(--color-gold)",
+                border: "1px solid rgba(201,169,110,0.2)",
+              }}
+            >
+              {CATEGORY_LABELS[venue.category] ?? venue.category}
+            </span>
+          </div>
         </div>
 
-        <div className="px-5 pb-8 -mt-8 relative">
+        <div className="px-5 md:px-6 pb-8 -mt-6 relative">
+          {/* Status badges */}
           <div className="flex items-center gap-2.5 mb-4">
             <span
               className="inline-flex text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full"
@@ -112,28 +139,61 @@ export function VenueSheet({
             >
               On request
             </span>
-            <span
-              className="text-[11px] opacity-30"
-              style={{ fontFamily: "var(--font-body)" }}
-            >
-              {venue.location}
-            </span>
+            {venue.groupFriendly && (
+              <span
+                className="inline-flex text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  background: "var(--color-bg-card)",
+                  color: "var(--color-text-muted)",
+                  border: "1px solid var(--color-border)",
+                }}
+              >
+                Group friendly
+              </span>
+            )}
           </div>
 
+          {/* Venue name — editorial weight contrast */}
+          <p
+            className="text-[11px] tracking-[0.14em] uppercase mb-2"
+            style={{
+              fontFamily: "var(--font-display)",
+              color: "var(--color-text-muted)",
+              fontWeight: 500,
+            }}
+          >
+            {venue.location}
+          </p>
           <h2
-            className="text-[28px] tracking-[-0.03em] leading-tight mb-4"
+            className="text-[30px] md:text-[34px] tracking-[-0.03em] leading-[1.05] mb-2"
             style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
           >
             {venue.name}
           </h2>
+          <p
+            className="text-[14px] mb-5"
+            style={{
+              fontFamily: "var(--font-display)",
+              fontWeight: 600,
+              color: "var(--color-gold)",
+            }}
+          >
+            {venue.tagline}
+          </p>
 
           <p
-            className="text-[15px] leading-[1.6] opacity-70 mb-6"
-            style={{ fontFamily: "var(--font-body)" }}
+            className="text-[15px] leading-[1.65] mb-6"
+            style={{
+              fontFamily: "var(--font-body)",
+              color: "var(--color-text-secondary)",
+              fontWeight: 300,
+            }}
           >
             {venue.description}
           </p>
 
+          {/* Tags */}
           <div className="flex flex-wrap gap-2 mb-8">
             {venue.tags.map((tag) => (
               <span
@@ -151,6 +211,7 @@ export function VenueSheet({
             ))}
           </div>
 
+          {/* Action buttons */}
           <div className="flex gap-3">
             <button
               onClick={onToggle}
@@ -208,6 +269,18 @@ export function VenueSheet({
               </svg>
             </a>
           </div>
+
+          {/* Disclaimer */}
+          <p
+            className="text-center text-[11px] mt-4"
+            style={{
+              fontFamily: "var(--font-body)",
+              color: "var(--color-text-muted)",
+              fontWeight: 300,
+            }}
+          >
+            Availability and pricing confirmed upon response
+          </p>
         </div>
       </motion.div>
     </motion.div>

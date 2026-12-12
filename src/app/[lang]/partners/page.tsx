@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { CLOUDINARY_BASE, WHATSAPP_BASE_URL, SITE_NAME } from "@/lib/constants";
 import { VENUES, img } from "@/lib/preview-data";
+import { JourneyDemo } from "@/components/partners/JourneyDemo";
 
 export const metadata: Metadata = {
   title: `Partner with ${SITE_NAME} — Reach International Visitors`,
@@ -314,7 +315,7 @@ export default async function PartnersPage({
         </div>
       </section>
 
-      {/* ── Customer Journey ── */}
+      {/* ── Customer Journey — Interactive Demo ── */}
       <section
         className="py-14 md:py-20"
         style={{
@@ -334,7 +335,7 @@ export default async function PartnersPage({
             The Customer Journey
           </p>
           <h2
-            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-10 md:mb-14"
+            className="text-[26px] md:text-[36px] leading-[1.1] tracking-[-0.02em] mb-4"
             style={{
               fontFamily: "var(--font-display)",
               fontWeight: 800,
@@ -344,125 +345,148 @@ export default async function PartnersPage({
             <br />
             every step on request
           </h2>
+          <p
+            className="text-[14px] md:text-[15px] mb-10 md:mb-14 max-w-[520px] leading-relaxed"
+            style={{
+              fontWeight: 300,
+              color: "var(--color-text-secondary)",
+            }}
+          >
+            See exactly how visitors experience your venue on our platform. Try the interactive demo below.
+          </p>
 
-          {/* Mobile: vertical */}
-          <div className="md:hidden space-y-6">
-            {[
-              {
-                n: "01",
-                title: "Discover",
-                desc: "Visitors browse curated experiences by category, mood or group type — in their own language.",
-              },
-              {
-                n: "02",
-                title: "Explore",
-                desc: "Venue photography, descriptions and tags help visitors imagine the experience before they ask.",
-              },
-              {
-                n: "03",
-                title: "Add to trip",
-                desc: "Visitors save your venue to their personalised trip plan alongside other Mallorca experiences.",
-              },
-              {
-                n: "04",
-                title: "Request via WhatsApp",
-                desc: "One tap sends their plan to our concierge. We coordinate with you, confirm availability and details.",
-              },
-            ].map((step) => (
-              <div key={step.n} className="flex gap-4">
-                <div className="flex-shrink-0">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-[12px] font-bold"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      background: "var(--color-gold)",
-                      color: "var(--color-bg)",
-                    }}
-                  >
-                    {step.n}
+          <div className="md:grid md:grid-cols-[1fr_380px] md:gap-12 lg:gap-16 items-start">
+            {/* Left: step descriptions */}
+            <div>
+              {/* Mobile: compact steps above demo */}
+              <div className="md:hidden grid grid-cols-2 gap-4 mb-8">
+                {[
+                  {
+                    n: "01",
+                    title: "Discover",
+                    desc: "Visitors browse curated experiences by category, mood or group type.",
+                  },
+                  {
+                    n: "02",
+                    title: "Explore",
+                    desc: "Photography and descriptions help them imagine the experience.",
+                  },
+                  {
+                    n: "03",
+                    title: "Add to trip",
+                    desc: "Saved to their personalised trip plan alongside other experiences.",
+                  },
+                  {
+                    n: "04",
+                    title: "WhatsApp Request",
+                    desc: "One tap sends the plan to our concierge. We coordinate with you.",
+                  },
+                ].map((step) => (
+                  <div key={step.n}>
+                    <p
+                      className="text-[24px] font-bold tracking-tight leading-none mb-1.5"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        WebkitTextStroke: "1px var(--color-gold)",
+                        WebkitTextFillColor: "transparent",
+                      }}
+                    >
+                      {step.n}
+                    </p>
+                    <h3
+                      className="text-[13px] font-bold mb-0.5"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p
+                      className="text-[11px] leading-relaxed"
+                      style={{
+                        fontWeight: 300,
+                        color: "var(--color-text-secondary)",
+                      }}
+                    >
+                      {step.desc}
+                    </p>
                   </div>
-                </div>
-                <div>
-                  <h3
-                    className="text-[16px] font-bold mb-1"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p
-                    className="text-[13px] leading-relaxed"
-                    style={{
-                      fontWeight: 300,
-                      color: "var(--color-text-secondary)",
-                    }}
-                  >
-                    {step.desc}
-                  </p>
-                </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          {/* Desktop: horizontal with connectors */}
-          <div className="hidden md:grid md:grid-cols-4 gap-6">
-            {[
-              {
-                n: "01",
-                title: "Discover",
-                desc: "Visitors browse curated experiences by category, mood or group type — in their own language.",
-              },
-              {
-                n: "02",
-                title: "Explore",
-                desc: "Venue photography, descriptions and tags help visitors imagine the experience before they ask.",
-              },
-              {
-                n: "03",
-                title: "Add to trip",
-                desc: "Visitors save your venue to their personalised trip plan alongside other Mallorca experiences.",
-              },
-              {
-                n: "04",
-                title: "Request via WhatsApp",
-                desc: "One tap sends their plan to our concierge. We coordinate with you, confirm availability and details.",
-              },
-            ].map((step, i) => (
-              <div key={step.n}>
-                <div className="flex items-center mb-4">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 text-[12px] font-bold"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      background: "var(--color-gold)",
-                      color: "var(--color-bg)",
-                    }}
-                  >
-                    {step.n}
+              {/* Desktop: expanded steps */}
+              <div className="hidden md:block space-y-8">
+                {[
+                  {
+                    n: "01",
+                    title: "Discover",
+                    desc: "Visitors browse curated experiences by category, mood or group type — in their own language. Your venue appears alongside Magaluf's best.",
+                  },
+                  {
+                    n: "02",
+                    title: "Explore",
+                    desc: "Professional photography, descriptions and tags help visitors imagine the experience before they even ask. First impressions that convert.",
+                  },
+                  {
+                    n: "03",
+                    title: "Add to trip",
+                    desc: "Visitors save your venue to their personalised trip plan alongside other Mallorca experiences. Building intent before contact.",
+                  },
+                  {
+                    n: "04",
+                    title: "Request via WhatsApp",
+                    desc: "One tap sends their complete plan to our concierge. We coordinate with you, confirm availability and handle the details.",
+                  },
+                ].map((step, i) => (
+                  <div key={step.n} className="flex gap-5">
+                    <div className="flex flex-col items-center flex-shrink-0">
+                      <div
+                        className="w-10 h-10 rounded-full flex items-center justify-center text-[12px] font-bold"
+                        style={{
+                          fontFamily: "var(--font-display)",
+                          background: "var(--color-gold)",
+                          color: "var(--color-bg)",
+                        }}
+                      >
+                        {step.n}
+                      </div>
+                      {i < 3 && (
+                        <div
+                          className="w-px flex-1 mt-3"
+                          style={{ background: "var(--color-border-gold)" }}
+                        />
+                      )}
+                    </div>
+                    <div className="pb-2">
+                      <h3
+                        className="text-[16px] font-bold mb-1.5"
+                        style={{ fontFamily: "var(--font-display)" }}
+                      >
+                        {step.title}
+                      </h3>
+                      <p
+                        className="text-[13px] leading-relaxed"
+                        style={{
+                          fontWeight: 300,
+                          color: "var(--color-text-secondary)",
+                        }}
+                      >
+                        {step.desc}
+                      </p>
+                    </div>
                   </div>
-                  {i < 3 && (
-                    <div
-                      className="h-px flex-1 ml-3"
-                      style={{ background: "var(--color-border-gold)" }}
-                    />
-                  )}
-                </div>
-                <h3
-                  className="text-[16px] font-bold mb-1.5"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  {step.title}
-                </h3>
-                <p
-                  className="text-[13px] leading-relaxed"
-                  style={{
-                    fontWeight: 300,
-                    color: "var(--color-text-secondary)",
-                  }}
-                >
-                  {step.desc}
-                </p>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Right: interactive demo */}
+            <div>
+              <JourneyDemo />
+              <p
+                className="mt-3 text-[11px] text-center italic"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Interactive demonstration — try it yourself
+              </p>
+            </div>
           </div>
 
           <p

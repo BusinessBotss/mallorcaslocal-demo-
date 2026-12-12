@@ -22,7 +22,7 @@ export function ExperienceCard({
 
   return (
     <div
-      className="relative rounded-2xl overflow-hidden group cursor-pointer"
+      className="relative rounded-2xl overflow-hidden group cursor-pointer transition-shadow duration-500 hover:shadow-[0_0_24px_rgba(201,169,110,0.08)]"
       style={{ aspectRatio: aspect }}
     >
       <button onClick={onTap} className="absolute inset-0 w-full h-full">

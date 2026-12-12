@@ -2,8 +2,10 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
 import { getVenue } from "@/lib/preview-data";
 import { TransitionPanel } from "@/components/motion-primitives/transition-panel";
+import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
 import { VenueSheet } from "@/components/preview/VenueSheet";
 import { BottomNav } from "@/components/preview/BottomNav";
 import { type Tab, loadTrip, saveTrip } from "@/components/preview/types";
@@ -71,6 +73,10 @@ export default function PreviewPage() {
 
   return (
     <div className="relative min-h-dvh bg-[var(--color-bg)]">
+      <ScrollProgress
+        className="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-[var(--color-gold)]"
+        springOptions={{ stiffness: 300, damping: 30 }}
+      />
       {/* Desktop top nav */}
       <nav
         role="tablist"
@@ -135,7 +141,16 @@ export default function PreviewPage() {
             );
           })}
         </div>
-        <div className="w-[120px]" />
+        <Link
+          href="/en/partners"
+          className="text-[12px] font-semibold tracking-wide transition-colors duration-200 hover:opacity-80"
+          style={{
+            fontFamily: "var(--font-display)",
+            color: "var(--color-text-muted)",
+          }}
+        >
+          For Partners
+        </Link>
       </nav>
 
       {/* Content area */}
