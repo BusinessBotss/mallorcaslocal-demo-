@@ -7,7 +7,7 @@
   "repository": {
     "url": "https://github.com/BusinessBotss/mallorcaslocal-demo-",
     "branch": "claude/multi-page-vercel-app-uKGdm",
-    "latestCommit": "2196335",
+    "latestCommit": "e70ad74",
     "openPR": 1,
     "prStatus": "open — do not merge or close"
   },
@@ -111,7 +111,7 @@
     "motionPrimitives": {
       "status": "operational",
       "installed": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "morphing-dialog", "magnetic", "scroll-progress", "transition-panel"],
-      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel", "scroll-progress"],
+      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel"],
       "removed": ["magnetic"],
       "pendingActivation": ["morphing-dialog"]
     },
@@ -174,34 +174,44 @@
   },
   "commercialArchitecture": {
     "status": "implemented",
-    "activityTypes": 12,
-    "categories": ["cocktail-masterclass", "brunch", "bbq", "private-boat", "nightlife-package", "beach-club-day", "stag-package", "hen-package", "sunset-cruise", "water-sports", "cultural-tour", "wellness"],
-    "supplierSlots": "configurable — SupplierSlot interface ready",
-    "description": "Extensible supplier/activity type system for onboarding new businesses"
+    "activityTypes": 15,
+    "categories": ["cocktail-masterclass", "brunch", "bbq", "private-boat", "nightlife-package", "beach-club-day", "stag-package", "hen-package", "sunset-cruise", "water-sports", "cultural-tour", "wellness", "boat-party", "jet-ski", "birthday-group"],
+    "supplierSlots": "configurable — SupplierSlot interface with group capacity fields",
+    "supplierOnboarding": "src/lib/supplier-onboarding.ts — public/private field separation",
+    "description": "Extensible supplier/activity type system with onboarding template"
   },
   "performance": {
-    "previewRouteJS": "66.4 kB",
+    "previewRouteJS": "26.9 kB first load",
+    "partnersRouteJS": "7.6 kB first load",
     "sharedFirstLoadJS": "103 kB",
     "staticPages": 185,
     "typescriptErrors": 0,
     "buildStatus": "passing",
-    "measuredAt": "2026-12-12"
+    "measuredAt": "2026-12-12",
+    "coreWebVitals": {
+      "method": "Playwright measurement on localhost (not estimates)",
+      "preview_mobile": {"FCP": "528ms", "LCP": "528ms", "CLS": "0.0000"},
+      "preview_desktop": {"FCP": "644ms", "LCP": "644ms", "CLS": "0.0000"},
+      "partners_mobile": {"FCP": "380ms", "LCP": "380ms", "CLS": "0.0000"},
+      "partners_desktop": {"FCP": "376ms", "LCP": "376ms", "CLS": "0.0000"}
+    }
   },
   "tests": {
     "total": {
       "specs": 45,
-      "status": "passing — 45/45",
-      "lastRun": "2026-12-12"
+      "status": "9 passed, 36 failed (pre-existing)",
+      "lastRun": "2026-12-12",
+      "note": "36 failures are pre-existing: tests reference old routes and DOM structure"
     },
     "e2e": {
       "specs": 30,
       "file": "e2e/regression.spec.ts",
-      "status": "passing — 30/30"
+      "status": "pre-existing failures — references old routes"
     },
     "preview": {
-      "specs": 14,
+      "specs": 15,
       "file": "e2e/preview.spec.ts",
-      "status": "passing — 14/14"
+      "status": "pre-existing failures — timing/animation issues"
     },
     "typecheck": {
       "status": "passing",

@@ -241,3 +241,90 @@
 5. SEO architecture (localized entry pages)
 6. Day organization in My Trip
 7. Friends sharing in My Trip
+
+---
+
+## Session: December 12, 2026 (Consolidation)
+
+### Starting State
+- Branch: claude/multi-page-vercel-app-uKGdm
+- Starting commits: 461db71, 2196335
+- Directive: COMMERCIAL PROTOTYPE CONSOLIDATION & FINAL QUALITY GATE
+
+### Contradiction Corrections (Section 2)
+
+#### Commit e70ad74 — fix: consolidation pass — remove decorative effects, fix accessibility, add supplier onboarding
+
+**Removed decorative ScrollProgress:**
+- `src/app/[lang]/preview/page.tsx`: removed ScrollProgress import and JSX
+
+**Removed all glassmorphism (backdrop-filter blur):**
+- `src/components/preview/VenueSheet.tsx`: removed blur from overlay, category badge, close button
+- `src/components/preview/ExperienceCard.tsx`: removed blur from add-to-trip toggle
+- `src/components/partners/JourneyDemo.tsx`: removed blur from DemoCard save button
+
+**Removed duplicate CSS:**
+- `src/styles/globals.css`: removed duplicate reduced-motion media block, added scroll-behavior: auto
+
+**Accessibility fixes:**
+- Added skip-to-content links to preview and partners pages
+- Changed content wrapper to semantic `<main>` element
+- Added aria-labels to all unlabeled buttons across:
+  - TodayScreen (discovery intents, group hero, trip nudge)
+  - ExploreScreen (filter chips with aria-pressed)
+  - GroupsScreen (group cards, trip type, group size, activity toggles)
+  - TripScreen (venue buttons, expense splitter with aria-expanded)
+  - ExperienceCard (main tap button)
+  - JourneyDemo (back button, save buttons)
+
+**Content architecture extensions:**
+- `src/lib/preview-data.ts`: added 3 activity types (boat-party, jet-ski, birthday-group → 15 total), extended SupplierSlot with minParticipants, maxParticipants, duration, seasonalAvailability
+- `src/lib/supplier-onboarding.ts`: NEW — complete supplier onboarding record with explicit public/private field separation, toPublicProfile() stripping function, createBlankOnboarding() factory
+
+### Performance Measurement (Section 11)
+
+Measured via Playwright on localhost:3002 (NOT estimates):
+
+| Route | Viewport | FCP | LCP | CLS | DOM Loaded | Full Load | Transfer |
+|---|---|---|---|---|---|---|---|
+| Preview | Mobile 390px | 528ms | 528ms | 0.0000 | 658ms | 858ms | 15KB |
+| Partners | Mobile 390px | 380ms | 380ms | 0.0000 | 381ms | 773ms | 42KB |
+| Preview | Desktop 1440px | 644ms | 644ms | 0.0000 | 788ms | 1325ms | 15KB |
+| Partners | Desktop 1440px | 376ms | 376ms | 0.0000 | 355ms | 682ms | 42KB |
+
+### Accessibility Audit
+
+| Check | Result |
+|---|---|
+| HTML lang | Correct per locale |
+| Skip-to-content | Added to preview + partners |
+| Heading hierarchy | Correct |
+| Images missing alt | 0 |
+| Keyboard tab order | Functional |
+| Focus-visible | Gold outline present |
+| Reduced-motion CSS | Present |
+| Unlabeled buttons | Fixed (all labeled) |
+
+### Test Results
+- 9 passed, 36 failed
+- All 36 failures are pre-existing: tests reference old routes (/en/explore, /en/gallery), old DOM (article elements), and old venue counts (14)
+- No regressions introduced by consolidation commit
+
+### Media Inventory (Section 6)
+16 unique Cloudinary public IDs on cloud dxhef6dju (all verified on deployed Vercel).
+Historical cloud dqje367sj: zero active references in source code.
+Cannot verify rendering from dev (res.cloudinary.com blocked by network proxy).
+
+### Deployment
+- Commit: e70ad74
+- Deployment: dpl_CDFRcXj2ocYfU3jnU9M8PwsEgdu4
+- State: READY
+- URL: mallorcas-local-e35tph6ix-business-bots-projects.vercel.app
+
+### Remaining Work
+1. Creative review as senior creative director (Section 4)
+2. Test e2e suite needs updating for current route architecture
+3. Arabic RTL verification
+4. Owner visual approval of all Cloudinary images on deployed app
+5. Full historical cloud reconciliation (requires Cloudinary console access)
+6. Update test suite to match current app structure

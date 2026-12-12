@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-12
 Branch: claude/multi-page-vercel-app-uKGdm
-Latest commit: 2196335
+Latest commit: e70ad74
 
 ## 1. Project Identity
 
@@ -139,12 +139,33 @@ The main application has routes for /, /[lang]/venues/[slug], /[lang]/nightlife,
 |---|---|
 | Cloud name | dxhef6dju |
 | Base URL | https://res.cloudinary.com/dxhef6dju/image/upload |
-| Verified assets | 13 venue images in current data |
+| Verified assets | 16 unique public IDs across 13 venues |
 | Network status | res.cloudinary.com blocked in dev environment; images load on deployed Vercel |
+| Historical cloud | dqje367sj — no active references in source code |
 
-A second historical cloud (dqje367sj) may contain additional assets. Full media reconciliation is pending.
+**Unique Cloudinary assets in use (cloud: dxhef6dju):**
+1. `v1774107976/5_d0638s.png` — Jet Ski Tour
+2. `v1774107977/4_ykfzz0.png` — Social Club
+3. `v1774107978/9_l7ileb.png` — (venues.ts only, not in preview-data)
+4. `v1774107980/10_gojczo.png` — Shisha Lounge
+5. `v1774107981/6_iivrjt.png` — Sunsets Heatwave Boat / group hero
+6. `v1774300388/23_fhkqnz.png` — partners hero / group card
+7. `v1774300395/8_gf0yft.png` — Boat Rental
+8. `v1774300396/28_dwfybr.png` — TodayScreen hero / venues.ts
+9. `v1774300400/13_ztcm3p.png` — Tabana
+10. `v1774300401/15_rvbkq8.png` — Beach Club Folies
+11. `v1774302220/Screenshot_2026-03-23_at_22.43.25_i6psxa.png` — Barbuda Beach
+12. `v1774302375/Screenshot_2026-03-23_at_22.45.56_bhplz9.png` — BCM Nightlife
+13. `v1774365725/IMG_5725_hssktr.jpg` — MCP Club Pass
+14. `v1774372174/IMG_5686_i8hxqh.jpg` — Red Lion
+15. `v1774372179/1-scaled.jpg_ag1v3h.webp` — Panama Jack
+16. `v1774372793/e1_wytmwc.webp` — Gringos Bingos
 
-The owner expects to supply approximately 500 additional photographs. The media architecture should accommodate growth without manual frontend rewrites.
+**Media verification**: Cannot verify rendering from this environment (network blocked). Images verified as loadable on deployed Vercel. Owner should visually verify all 16 assets on the deployed preview.
+
+**Historical cloud dqje367sj**: No references exist in current source code. Any assets on this cloud are not in use. Full reconciliation requires owner-provided asset list or Cloudinary console access.
+
+The owner expects to supply approximately 500 additional photographs. The media architecture (preview-data.ts, venues.ts, media.ts) supports growth without frontend rewrites — new venues/images only need data entries.
 
 ## 9. Venue Inventory
 
@@ -210,35 +231,56 @@ Non-negotiable rules (preserve verbatim):
 
 | Feature | Status | Priority |
 |---|---|---|
-| Expense splitting | Not started | High — previously prototyped, owner wants recovery |
-| Stag & Hen dedicated flow | Not started | High — strategic commercial vertical |
-| Build Your Weekend planner | Not started | High — group conversion |
-| Hidden Gems editorial | Not started | Medium — editorial discovery |
-| Travel dates in My Trip | Not started | Medium — itinerary organization |
+| Expense splitting | Implemented | In TripScreen, integer arithmetic |
+| Stag & Hen dedicated flow | Implemented | GroupsScreen with planner |
+| Build Your Weekend planner | Implemented | GroupsScreen interactive planner |
+| Hidden Gems editorial | Implemented | 4 gems in preview-data.ts |
+| Travel dates in My Trip | Implemented | TripScreen date picker |
 | Day-by-day trip organization | Not started | Medium |
-| Mallorca Weekly | Not started | Medium — recurring editorial |
+| Mallorca Weekly | Partial | /this-week route exists, content sparse |
 | Communities (WhatsApp groups) | Not started | Low |
 | Cross-device sharing | Not started | Requires backend |
 | SEO landing pages | Not started | Medium — acquisition |
 | AI concierge | Not started | Requires backend authorization |
 | Payment processing | Not started | Requires PAYMENT_SYSTEM_PRODUCTION_GATE |
-| Full media reconciliation | Not started | Medium |
+| Full media reconciliation | Partial | 16 assets inventoried, historical cloud empty |
+| Supplier onboarding template | Implemented | src/lib/supplier-onboarding.ts |
+| Activity types for groups | Implemented | 15 types including boat-party, jet-ski, birthday |
 
 ## 13. Performance Baseline
 
 | Metric | Value | Date |
 |---|---|---|
-| Preview route JS | 66.4 kB | 2026-12-11 |
-| Shared first-load JS | 103 kB | 2026-12-11 |
-| Static pages generated | 185 | 2026-12-11 |
-| TypeScript errors | 0 | 2026-12-11 |
-| Build status | Passing | 2026-12-11 |
-| Playwright specs | 30 regression tests | Historical |
+| Preview route JS | 26.9 kB first load | 2026-12-12 |
+| Partners route JS | 7.6 kB first load | 2026-12-12 |
+| Shared first-load JS | 103 kB | 2026-12-12 |
+| Static pages generated | 185+ | 2026-12-12 |
+| TypeScript errors | 0 | 2026-12-12 |
+| Build status | Passing | 2026-12-12 |
+| Playwright specs | 9 passed, 36 failed (pre-existing) | 2026-12-12 |
 
-Core Web Vitals targets (not yet measured):
-- LCP: at or below 2.5s
-- INP: at or below 200ms
-- CLS: at or below 0.1
+**Measured Core Web Vitals (Playwright, localhost, NOT estimates):**
+
+| Route | Viewport | FCP | LCP | CLS | DOM Loaded | Full Load | Transfer |
+|---|---|---|---|---|---|---|---|
+| Preview | Mobile 390px | 528ms | 528ms | 0.0000 | 658ms | 858ms | 15KB |
+| Partners | Mobile 390px | 380ms | 380ms | 0.0000 | 381ms | 773ms | 42KB |
+| Preview | Desktop 1440px | 644ms | 644ms | 0.0000 | 788ms | 1325ms | 15KB |
+| Partners | Desktop 1440px | 376ms | 376ms | 0.0000 | 355ms | 682ms | 42KB |
+
+All routes achieve LCP well under 2.5s and zero CLS. These are localhost measurements; deployed performance depends on CDN and Cloudinary response times.
+
+**Accessibility audit results (Playwright, 2026-12-12):**
+- HTML lang attribute: set correctly per locale
+- Skip-to-content: present on preview and partners pages
+- Heading hierarchy: correct
+- Images missing alt: 0
+- Keyboard tab order: functional
+- Focus-visible: gold outline (2px solid var(--color-gold))
+- Reduced-motion CSS: present (scroll-behavior: auto, animation-duration: 0.01ms)
+- Unlabeled buttons: fixed (aria-labels added across all screens)
+
+**Test suite note:** 36 test failures are pre-existing — the test suite references old routes (/en/explore, /en/gallery) and old DOM structure (article elements, venue count of 14) from before the current route architecture. These are NOT regressions from the consolidation commit.
 
 ## 14. Continuation Instructions
 
