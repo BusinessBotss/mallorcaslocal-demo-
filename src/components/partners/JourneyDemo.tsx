@@ -150,6 +150,7 @@ export function JourneyDemo() {
                 />
                 <button
                   onClick={() => setSelected(null)}
+                  aria-label="Go back to venue list"
                   className="absolute top-3 left-3 w-7 h-7 rounded-full flex items-center justify-center"
                   style={{ background: "rgba(0,0,0,0.4)" }}
                 >
@@ -404,10 +405,10 @@ function DemoCard({
           e.stopPropagation();
           onSave();
         }}
+        aria-label={saved ? `Remove ${venue.name} from trip` : `Save ${venue.name} to trip`}
         className="absolute top-2.5 right-2.5 w-6 h-6 rounded-full flex items-center justify-center transition-all"
         style={{
           background: saved ? "var(--color-gold)" : "rgba(0,0,0,0.4)",
-          backdropFilter: saved ? "none" : "blur(6px)",
         }}
       >
         <svg

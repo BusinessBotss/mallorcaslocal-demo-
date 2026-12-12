@@ -120,6 +120,7 @@ export function GroupsScreen({
                 <button
                   key={card.label}
                   onClick={() => setShowPlanner(true)}
+                  aria-label={card.label}
                   className="relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden text-left group"
                 >
                   <img
@@ -415,6 +416,7 @@ function WeekendPlanner({
               <button
                 key={g.id}
                 onClick={() => setGroupType(g.id)}
+                aria-pressed={groupType === g.id}
                 className="px-3 py-1.5 rounded-full text-[12px] font-semibold transition-colors"
                 style={{
                   fontFamily: "var(--font-display)",
@@ -452,6 +454,8 @@ function WeekendPlanner({
               <button
                 key={s}
                 onClick={() => setGroupSize(s)}
+                aria-label={`Group size ${s}`}
+                aria-pressed={groupSize === s}
                 className="flex-1 py-2 rounded-xl text-[13px] font-semibold transition-colors"
                 style={{
                   fontFamily: "var(--font-display)",
@@ -491,6 +495,8 @@ function WeekendPlanner({
                 <button
                   key={v.slug}
                   onClick={() => toggleActivity(v.slug)}
+                  aria-pressed={selected.includes(v.slug)}
+                  aria-label={`${selected.includes(v.slug) ? "Remove" : "Add"} ${v.name}`}
                   className="flex items-center gap-2.5 p-2.5 rounded-xl text-left transition-colors"
                   style={{
                     background: isSelected

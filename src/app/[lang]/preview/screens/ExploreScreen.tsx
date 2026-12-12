@@ -62,6 +62,7 @@ export function ExploreScreen({
           <button
             key={c.id}
             onClick={() => setFilter(c.id)}
+            aria-pressed={filter === c.id}
             className="flex-shrink-0 px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200"
             style={{
               fontFamily: "var(--font-display)",

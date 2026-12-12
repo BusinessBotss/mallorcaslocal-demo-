@@ -5,7 +5,6 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { getVenue } from "@/lib/preview-data";
 import { TransitionPanel } from "@/components/motion-primitives/transition-panel";
-import { ScrollProgress } from "@/components/motion-primitives/scroll-progress";
 import { VenueSheet } from "@/components/preview/VenueSheet";
 import { BottomNav } from "@/components/preview/BottomNav";
 import { type Tab, loadTrip, saveTrip } from "@/components/preview/types";
@@ -34,7 +33,7 @@ export default function PreviewPage() {
   const [sheet, setSheet] = useState<string | null>(null);
   const [filter, setFilter] = useState("all");
   const [toast, setToast] = useState("");
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setTrip(loadTrip());
@@ -73,10 +72,13 @@ export default function PreviewPage() {
 
   return (
     <div className="relative min-h-dvh bg-[var(--color-bg)]">
-      <ScrollProgress
-        className="fixed top-0 left-0 right-0 h-[2px] z-[60] bg-[var(--color-gold)]"
-        springOptions={{ stiffness: 300, damping: 30 }}
-      />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold"
+        style={{ background: "var(--color-gold)", color: "var(--color-bg)", fontFamily: "var(--font-display)" }}
+      >
+        Skip to content
+      </a>
       {/* Desktop top nav */}
       <nav
         role="tablist"
@@ -154,7 +156,8 @@ export default function PreviewPage() {
       </nav>
 
       {/* Content area */}
-      <div
+      <main
+        id="main-content"
         ref={scrollRef}
         className="md:overflow-visible overflow-y-auto overflow-x-hidden"
         style={{ scrollbarWidth: "none" }}
@@ -197,7 +200,7 @@ export default function PreviewPage() {
             />
           </TransitionPanel>
         </div>
-      </div>
+      </main>
 
       {/* Mobile bottom nav */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 z-50">

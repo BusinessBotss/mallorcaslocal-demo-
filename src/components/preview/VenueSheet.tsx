@@ -52,7 +52,7 @@ export function VenueSheet({
     >
       <div
         className="absolute inset-0"
-        style={{ background: "rgba(0,0,0,0.65)", backdropFilter: "blur(4px)" }}
+        style={{ background: "rgba(0,0,0,0.65)" }}
       />
       <motion.div
         initial={{ y: "100%" }}
@@ -93,8 +93,7 @@ export function VenueSheet({
             onClick={onClose}
             className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90"
             style={{
-              background: "rgba(0,0,0,0.5)",
-              backdropFilter: "blur(12px)",
+              background: "rgba(0,0,0,0.6)",
             }}
             aria-label="Close"
           >
@@ -115,10 +114,8 @@ export function VenueSheet({
               className="px-3 py-1.5 rounded-full text-[10px] tracking-[0.08em] uppercase font-semibold"
               style={{
                 fontFamily: "var(--font-display)",
-                background: "rgba(0,0,0,0.5)",
-                backdropFilter: "blur(12px)",
+                background: "rgba(0,0,0,0.6)",
                 color: "var(--color-gold)",
-                border: "1px solid rgba(201,169,110,0.2)",
               }}
             >
               {CATEGORY_LABELS[venue.category] ?? venue.category}

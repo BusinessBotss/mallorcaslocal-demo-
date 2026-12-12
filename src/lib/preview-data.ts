@@ -16,10 +16,13 @@ export type ActivityType =
   | "brunch"
   | "bbq"
   | "private-boat"
+  | "boat-party"
+  | "jet-ski"
   | "nightlife-package"
   | "beach-club-day"
   | "stag-package"
   | "hen-package"
+  | "birthday-group"
   | "sunset-cruise"
   | "water-sports"
   | "cultural-tour"
@@ -31,6 +34,10 @@ export interface SupplierSlot {
   description: string;
   category: VenueCategory;
   groupFriendly: boolean;
+  minParticipants?: number;
+  maxParticipants?: number;
+  duration?: string;
+  seasonalAvailability?: string;
   status: "available" | "reserved" | "coming-soon";
 }
 
@@ -39,10 +46,13 @@ export const ACTIVITY_TYPES: { id: ActivityType; label: string; category: VenueC
   { id: "brunch", label: "Brunch Experience", category: "food-drinks" },
   { id: "bbq", label: "BBQ & Grill", category: "food-drinks" },
   { id: "private-boat", label: "Private Boat Charter", category: "experiences" },
+  { id: "boat-party", label: "Boat Party", category: "experiences" },
+  { id: "jet-ski", label: "Jet Ski", category: "experiences" },
   { id: "nightlife-package", label: "Nightlife Package", category: "nightlife" },
   { id: "beach-club-day", label: "Beach Club Day Pass", category: "beach-clubs" },
   { id: "stag-package", label: "Stag Weekend", category: "experiences" },
   { id: "hen-package", label: "Hen Weekend", category: "experiences" },
+  { id: "birthday-group", label: "Birthday Group", category: "experiences" },
   { id: "sunset-cruise", label: "Sunset Cruise", category: "experiences" },
   { id: "water-sports", label: "Water Sports", category: "experiences" },
   { id: "cultural-tour", label: "Cultural Tour", category: "experiences" },

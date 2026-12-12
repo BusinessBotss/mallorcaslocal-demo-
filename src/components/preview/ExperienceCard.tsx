@@ -25,7 +25,7 @@ export function ExperienceCard({
       className="relative rounded-2xl overflow-hidden group cursor-pointer transition-shadow duration-500 hover:shadow-[0_0_24px_rgba(201,169,110,0.08)]"
       style={{ aspectRatio: aspect }}
     >
-      <button onClick={onTap} className="absolute inset-0 w-full h-full">
+      <button onClick={onTap} aria-label={`View ${venue.name}`} className="absolute inset-0 w-full h-full">
         <img
           src={img(venue.image, w, h)}
           alt={venue.name}
@@ -50,7 +50,6 @@ export function ExperienceCard({
         className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center z-10 transition-all duration-200 active:scale-90"
         style={{
           background: inTrip ? "var(--color-gold)" : "rgba(0,0,0,0.4)",
-          backdropFilter: inTrip ? "none" : "blur(8px)",
         }}
         aria-label={inTrip ? "Remove from trip" : "Add to trip"}
       >

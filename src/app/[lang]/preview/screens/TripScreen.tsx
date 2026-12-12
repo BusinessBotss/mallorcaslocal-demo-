@@ -344,6 +344,7 @@ export function TripScreen({
                 >
                   <button
                     onClick={() => onVenue(v.slug)}
+                    aria-label={`View ${v.name}`}
                     className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0"
                   >
                     <img
@@ -354,6 +355,7 @@ export function TripScreen({
                   </button>
                   <button
                     onClick={() => onVenue(v.slug)}
+                    aria-label={`View details for ${v.name}`}
                     className="flex-1 min-w-0 text-left"
                   >
                     <p
@@ -406,6 +408,8 @@ export function TripScreen({
       <div className="px-5 md:px-12 lg:px-16 pt-6 pb-8 max-w-[800px]">
         <button
           onClick={() => setShowExpenses(!showExpenses)}
+          aria-expanded={showExpenses}
+          aria-label="Trip expense splitter"
           className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl"
           style={{
             background: "var(--color-bg-elevated)",

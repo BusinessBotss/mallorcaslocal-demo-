@@ -56,6 +56,13 @@ export default async function PartnersPage({
         fontFamily: "var(--font-body)",
       }}
     >
+      <a
+        href="#partners-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold"
+        style={{ background: "var(--color-gold)", color: "var(--color-bg)", fontFamily: "var(--font-display)" }}
+      >
+        Skip to content
+      </a>
       {/* ── Hero: cinematic photo with editorial overlay ── */}
       <section className="relative h-[520px] md:h-[600px] overflow-hidden">
         <img
@@ -121,6 +128,7 @@ export default async function PartnersPage({
 
       {/* ── Stats ribbon ── */}
       <section
+        id="partners-content"
         className="border-y"
         style={{ borderColor: "var(--color-border)" }}
       >

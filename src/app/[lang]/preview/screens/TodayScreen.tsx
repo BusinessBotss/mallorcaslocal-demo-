@@ -119,6 +119,7 @@ export function TodayScreen({
               <button
                 key={intent.id}
                 onClick={() => onTab("explore")}
+                aria-label={`Explore ${intent.label}`}
                 className="relative rounded-2xl overflow-hidden group text-left h-[150px] md:h-[200px]"
               >
                 <img
@@ -385,6 +386,7 @@ export function TodayScreen({
           <SectionHeader label="Group trips" />
           <button
             onClick={() => onTab("groups")}
+            aria-label="Plan your perfect group weekend"
             className="relative w-full h-[260px] md:h-[320px] rounded-2xl overflow-hidden text-left group"
           >
             <img
@@ -434,6 +436,7 @@ export function TodayScreen({
           >
             <button
               onClick={() => onTab("trip")}
+              aria-label="View your trip plan"
               className="w-full px-5 py-4 flex items-center justify-between"
             >
               <div>
