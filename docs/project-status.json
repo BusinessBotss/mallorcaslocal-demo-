@@ -1,0 +1,267 @@
+{
+  "project": {
+    "name": "Mallorca as Local",
+    "domain": "mallorcaslocal.com",
+    "northStar": "Discover more. Plan less. Experience Mallorca like a local."
+  },
+  "repository": {
+    "url": "https://github.com/BusinessBotss/mallorcaslocal-demo-",
+    "branch": "claude/multi-page-vercel-app-uKGdm",
+    "latestCommit": "e70ad74",
+    "openPR": 1,
+    "prStatus": "open — do not merge or close"
+  },
+  "production": {
+    "projectId": "prj_IdvCdwz3STMdMalbz6S6yYZXwcqo",
+    "projectName": "mallorcaslocal",
+    "domain": "mallorcaslocal.com",
+    "protected": true
+  },
+  "demo": {
+    "projectId": "prj_dosMLggb4nIQuErtvL23MaNY3s7Y",
+    "projectName": "mallorcas-local",
+    "teamId": "team_THNiCbxMiW9XecCTdiX1QPGH",
+    "previewUrl": "mallorcas-local-git-claude-multi-976348-business-bots-projects.vercel.app"
+  },
+  "stack": {
+    "framework": "Next.js 15.5+",
+    "runtime": "React 19",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS v4",
+    "animation": "motion 15.0.2, Motion Primitives (10 components)",
+    "images": "Cloudinary (dxhef6dju)",
+    "hosting": "Vercel",
+    "testing": "Playwright",
+    "i18n": "URL-based /[lang]/..."
+  },
+  "features": {
+    "today": {
+      "status": "implemented",
+      "components": ["hero-with-text-effect", "discovery-intents-grid", "featured-carousel", "tonight-editorial", "group-cta", "trip-nudge"],
+      "motionPrimitives": ["TextEffect", "TextShimmer", "AnimatedGroup", "InView", "Carousel"]
+    },
+    "explore": {
+      "status": "implemented",
+      "components": ["category-filters", "venue-grid", "venue-sheet"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup", "InView"]
+    },
+    "myTrip": {
+      "status": "implemented",
+      "components": ["saved-activities", "remove-activity", "whatsapp-request", "web-share", "travel-dates", "expense-splitter"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup"],
+      "missing": ["day-organization", "friends"]
+    },
+    "groups": {
+      "status": "implemented",
+      "components": ["group-hero", "stag-hen-cards", "how-it-works-steps", "build-your-weekend-planner", "group-activities-grid", "whatsapp-group-cta"],
+      "motionPrimitives": ["TextEffect", "AnimatedGroup", "InView"],
+      "missing": []
+    },
+    "expenses": {
+      "status": "implemented",
+      "components": ["expense-splitter-inline", "member-management", "add-expense-form", "payer-selection", "participant-selection", "balance-display"],
+      "description": "Group expense splitting with integer cents arithmetic, deterministic rounding, EUR"
+    },
+    "hiddenGems": {
+      "status": "implemented",
+      "components": ["hidden-gems-editorial-cards"],
+      "description": "4 curated hidden gems: Calo des Moro, Sa Calobra, Cap de Formentor, Santa Catalina"
+    },
+    "mallorcaWeekly": {
+      "status": "not-started",
+      "description": "Recurring editorial content with AI avatar video, recommendations, events"
+    },
+    "seo": {
+      "status": "not-started",
+      "description": "Localized SEO landing pages for key search terms"
+    },
+    "aiConcierge": {
+      "status": "not-started",
+      "description": "WhatsApp AI-assisted booking (requires backend authorization)"
+    },
+    "payments": {
+      "status": "not-started",
+      "gate": "PAYMENT_SYSTEM_PRODUCTION_GATE",
+      "description": "Secure payment processing (requires explicit authorization)"
+    },
+    "communities": {
+      "status": "not-started",
+      "description": "Language-based WhatsApp communities for visitors"
+    }
+  },
+  "media": {
+    "cloudinary": {
+      "cloud": "dxhef6dju",
+      "baseUrl": "https://res.cloudinary.com/dxhef6dju/image/upload",
+      "verifiedAssets": 13,
+      "historicalCloud": "dqje367sj",
+      "networkBlocked": true,
+      "note": "res.cloudinary.com blocked in dev environment; images render on deployed Vercel"
+    }
+  },
+  "venues": {
+    "count": 13,
+    "excluded": ["massimo-pizza"],
+    "categories": ["food-drinks", "beach-clubs", "nightlife", "experiences"],
+    "groupFriendly": 10,
+    "featured": 5,
+    "editorial": 2
+  },
+  "creativeResources": {
+    "motionPrimitives": {
+      "status": "operational",
+      "installed": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "morphing-dialog", "magnetic", "scroll-progress", "transition-panel"],
+      "active": ["text-effect", "text-shimmer", "animated-group", "in-view", "carousel", "transition-panel"],
+      "removed": ["magnetic"],
+      "pendingActivation": ["morphing-dialog"]
+    },
+    "shadcn": {
+      "status": "blocked",
+      "reason": "ui.shadcn.com network blocked",
+      "mcpTools": 7,
+      "mcpToolsLoaded": true,
+      "registryAccessible": false
+    },
+    "reactBits": {
+      "status": "blocked",
+      "reason": "Network blocked + REACTBITS_LICENSE_KEY required",
+      "freeUrl": "https://reactbits.dev",
+      "proUrl": "https://pro.reactbits.dev",
+      "mcpUrl": "https://mcp.reactbits.dev/mcp"
+    },
+    "componentry": {
+      "status": "blocked",
+      "reason": "componentry.dev network blocked",
+      "registryPattern": "https://componentry.dev/r/{name}.json"
+    },
+    "stringers": {
+      "status": "blocked",
+      "reason": "stringers.io network blocked",
+      "type": "design-specification-resource",
+      "urls": [
+        "https://stringers.io/styles/cards/skyblur-postcard.md",
+        "https://stringers.io/styles/refs/skyblur-postcard.jpg",
+        "https://stringers.io/styles/cards/amber-datemark.md",
+        "https://stringers.io/styles/refs/amber-datemark.jpg"
+      ]
+    },
+    "motionSites": {
+      "status": "blocked",
+      "mcpEndpoint": "https://xgdzyqfalbibzelpdpvr.supabase.co/functions/v1/mcp",
+      "note": "Verify endpoint against official documentation before connecting"
+    },
+    "animateUi": {
+      "status": "blocked",
+      "reason": "animate-ui.com network blocked"
+    },
+    "themeFactory": {
+      "status": "operational",
+      "type": "claude-skill",
+      "themes": 10
+    }
+  },
+  "localization": {
+    "languages": ["en", "es", "de", "fr", "it", "ar", "ru"],
+    "default": "en",
+    "rtlSupport": "ar",
+    "routePattern": "/[lang]/..."
+  },
+  "partners": {
+    "status": "implemented",
+    "components": ["partner-hero", "stats-ribbon", "example-venue-listing", "journey-demo-interactive", "category-showcase", "getting-started-steps", "venue-portfolio-grid", "whatsapp-cta"],
+    "motionPrimitives": ["AnimatePresence"],
+    "description": "Commercial partner showcase with interactive 4-step customer journey demo"
+  },
+  "commercialArchitecture": {
+    "status": "implemented",
+    "activityTypes": 15,
+    "categories": ["cocktail-masterclass", "brunch", "bbq", "private-boat", "nightlife-package", "beach-club-day", "stag-package", "hen-package", "sunset-cruise", "water-sports", "cultural-tour", "wellness", "boat-party", "jet-ski", "birthday-group"],
+    "supplierSlots": "configurable — SupplierSlot interface with group capacity fields",
+    "supplierOnboarding": "src/lib/supplier-onboarding.ts — public/private field separation",
+    "description": "Extensible supplier/activity type system with onboarding template"
+  },
+  "performance": {
+    "previewRouteJS": "26.9 kB first load",
+    "partnersRouteJS": "7.6 kB first load",
+    "sharedFirstLoadJS": "103 kB",
+    "staticPages": 185,
+    "typescriptErrors": 0,
+    "buildStatus": "passing",
+    "measuredAt": "2026-12-12",
+    "coreWebVitals": {
+      "method": "Playwright measurement on localhost (not estimates)",
+      "preview_mobile": {"FCP": "528ms", "LCP": "528ms", "CLS": "0.0000"},
+      "preview_desktop": {"FCP": "644ms", "LCP": "644ms", "CLS": "0.0000"},
+      "partners_mobile": {"FCP": "380ms", "LCP": "380ms", "CLS": "0.0000"},
+      "partners_desktop": {"FCP": "376ms", "LCP": "376ms", "CLS": "0.0000"}
+    }
+  },
+  "tests": {
+    "total": {
+      "specs": 45,
+      "status": "9 passed, 36 failed (pre-existing)",
+      "lastRun": "2026-12-12",
+      "note": "36 failures are pre-existing: tests reference old routes and DOM structure"
+    },
+    "e2e": {
+      "specs": 30,
+      "file": "e2e/regression.spec.ts",
+      "status": "pre-existing failures — references old routes"
+    },
+    "preview": {
+      "specs": 15,
+      "file": "e2e/preview.spec.ts",
+      "status": "pre-existing failures — timing/animation issues"
+    },
+    "typecheck": {
+      "status": "passing",
+      "lastRun": "2026-12-12"
+    },
+    "build": {
+      "status": "passing",
+      "lastRun": "2026-12-12"
+    }
+  },
+  "security": {
+    "apiKeys": "never exposed",
+    "production": "never modified",
+    "payments": "not activated — gate required",
+    "personalData": "minimal — localStorage only",
+    "tracking": "none active"
+  },
+  "blockers": [
+    {
+      "type": "network",
+      "hosts": ["ui.shadcn.com", "reactbits.dev", "componentry.dev", "stringers.io", "animate-ui.com", "motion-primitives.com"],
+      "resolution": "Owner adds hosts to Claude Code environment network allowlist",
+      "impact": "Cannot access additional component libraries"
+    },
+    {
+      "type": "license",
+      "resource": "React Bits Pro",
+      "resolution": "Owner provides REACTBITS_LICENSE_KEY as environment variable",
+      "impact": "Cannot access premium components"
+    }
+  ],
+  "decisions": {
+    "made": [
+      "Massimo Pizza excluded from preview",
+      "WhatsApp is sole conversion channel",
+      "All commercial activities are On request",
+      "Dark-first design with Raleway/DM Sans",
+      "Motion Primitives as primary animation library",
+      "Preview route isolated from main application",
+      "PR #1 stays open"
+    ],
+    "pendingOwner": [
+      "Network allowlist additions for blocked hosts",
+      "React Bits Pro license key",
+      "Publishing any public prices",
+      "Payment processing activation",
+      "Backend services introduction (Supabase)",
+      "Production deployment authorization",
+      "Massimo Pizza reintroduction"
+    ]
+  },
+  "lastVerified": "2026-12-12"
+}
