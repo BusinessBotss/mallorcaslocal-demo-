@@ -1,3 +1,13 @@
+# CEDE owner review
+
+The isolated branch is `codex/cede`. Start at `/en/cede` or substitute es, de, fr, it, ar or ru. The public homepage exits this review. A fresh tab opened directly at the legacy preview keeps its original experience.
+
+Phase 2 remains at `aef779873cf75f8c86d9bc2ea2014f4071689ef4`. Phase 3 remains at `1232637e6aaf794c0842e6f227e37d47600628dc`. The integration reuses their engine, photos, translations, booking actions and protected inventory. The Phase 4 production build generated 206 pages. All 203 localized page checks returned HTTP 200 and 50 unit tests passed. The historical source fingerprints match. This does not verify a database.
+
+Discover opens CEDE. Explore includes This Week, Gallery and Community. My Trip opens My Plan and its itinerary and expenses link. In this review the itinerary uses eligible My Plan selections, leaving the separate legacy trip store intact. Dates and expense features use their original stores. Groups opens the existing planner directly. The legacy itinerary and Groups content remains in English. The original Corporate photo needs owner restoration at its existing Cloudinary URL. Its fallback remains active on failure.
+
+Review the nonproduction deployment for this branch in the protected Vercel project `mallorcas-local`. Never promote this branch as part of owner review. To withdraw the review, stop sharing its URL and use the previous checkpoint. To undo this integration on the branch, revert the integration commit and any later review-only fixes in reverse order, then verify the baseline tests. Avoid rewriting history.
+
 # Project Status — Mallorca as Local V2
 
 Last updated: 2026-12-09

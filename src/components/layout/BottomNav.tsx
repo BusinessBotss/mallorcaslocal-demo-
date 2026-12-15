@@ -1,5 +1,6 @@
 "use client";
 
+import { ReviewNav, useReview } from "@/components/layout/CedeReview";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/lib/i18n/config";
@@ -70,6 +71,8 @@ const navItems = [
 export function BottomNav({ lang, dict }: BottomNavProps) {
   const pathname = usePathname();
   const { itemCount } = usePlan();
+  const {active} = useReview();
+  if (active) return <ReviewNav mobile lang={lang} dict={dict} />;
 
   function isActive(href: string): boolean {
     const fullPath = `/${lang}${href}`;

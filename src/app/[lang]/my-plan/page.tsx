@@ -1,3 +1,4 @@
+import { ReviewTools } from "@/components/layout/CedeReview";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { MyPlanContent } from "@/components/sections/MyPlanContent";
@@ -23,6 +24,7 @@ export default async function MyPlanPage({
             <h1 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-bold font-[var(--font-display)]">
               {dict.plan.title}
             </h1>
+            <ReviewTools lang={locale} dict={dict} plan />
           </div>
           <MyPlanContent lang={locale} dict={dict} />
         </div>

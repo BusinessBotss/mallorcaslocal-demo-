@@ -55,10 +55,12 @@ function saveDates(dates: TripDates | null) {
 export function TripScreen({
   trip,
   setTrip,
+  onClear,
   toggle,
   onVenue,
 }: {
   trip: string[];
+  onClear?: () => void;
   setTrip: (t: string[]) => void;
   toggle: (s: string) => void;
   onVenue: (s: string) => void;
@@ -100,6 +102,7 @@ export function TripScreen({
   );
 
   const clearAll = () => {
+    if (onClear) return onClear();
     setTrip([]);
     saveTrip([]);
   };

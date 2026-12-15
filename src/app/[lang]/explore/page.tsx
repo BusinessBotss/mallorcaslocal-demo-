@@ -1,3 +1,4 @@
+import { ReviewTools } from "@/components/layout/CedeReview";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { venues, categories } from "@/data/venues";
@@ -24,6 +25,7 @@ export default async function ExplorePage({
             <h1 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-bold font-[var(--font-display)]">
               {dict.nav.explore}
             </h1>
+            <ReviewTools lang={locale} dict={dict} />
           </div>
 
           <ExploreContent

@@ -1,5 +1,7 @@
 "use client";
 
+import { useReview } from "@/components/layout/CedeReview";
+import { CedePlanner } from "./CedePlanner";
 import { useState, useCallback, useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
@@ -28,6 +30,11 @@ const TAB_LABELS: { id: Tab; label: string }[] = [
 ];
 
 export default function PreviewPage() {
+  const {active, trip} = useReview();
+  return active ? <CedePlanner key={String(trip)} itinerary={trip} /> : <LegacyPreview />;
+}
+
+function LegacyPreview() {
   const [tab, setTab] = useState<Tab>("today");
   const [trip, setTrip] = useState<string[]>([]);
   const [sheet, setSheet] = useState<string | null>(null);
@@ -72,7 +79,7 @@ export default function PreviewPage() {
   const sheetVenue = sheet ? getVenue(sheet) : null;
 
   return (
-    <div className="relative min-h-dvh bg-[var(--color-bg)]">
+    <div data-legacy-preview className="relative min-h-dvh bg-[var(--color-bg)]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-2 focus:left-2 focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-semibold"

@@ -1,3 +1,4 @@
+import { ReviewBoundary } from "@/components/layout/CedeReview";
 import type { Metadata } from "next";
 import { locales, isRtl, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -55,10 +56,12 @@ export default async function LangLayout({
       </head>
       <body className="safe-bottom">
         <PlanProvider>
+          <ReviewBoundary>
           <Header lang={locale} dict={dict} />
           <main className="min-h-dvh pb-20 md:pb-0">{children}</main>
           <BottomNav lang={locale} dict={dict} />
           <ServiceWorkerRegistration />
+          </ReviewBoundary>
         </PlanProvider>
       </body>
     </html>

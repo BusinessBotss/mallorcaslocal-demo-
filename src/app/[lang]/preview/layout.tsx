@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 function HideParentNav() {
   return (
     <style>{`
-      header.fixed.top-0,
-      nav.fixed.bottom-0 {
+      body:has([data-legacy-preview]) header.fixed.top-0,
+      body:has([data-legacy-preview]) nav.fixed.bottom-0 {
         display: none !important;
       }
-      main.min-h-dvh {
+      body:has([data-legacy-preview]) main.min-h-dvh {
         padding-bottom: 0 !important;
       }
     `}</style>

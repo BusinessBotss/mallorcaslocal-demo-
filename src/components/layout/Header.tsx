@@ -1,5 +1,6 @@
 "use client";
 
+import { ReviewNav, useReview } from "@/components/layout/CedeReview";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
@@ -13,7 +14,8 @@ interface HeaderProps {
 }
 
 export function Header({ lang, dict }: HeaderProps) {
-  const discovery = usePathname() === `/${lang}/cede`;
+  const path = usePathname();
+  const {active: discovery, trip} = useReview();
   const [langOpen, setLangOpen] = useState(false);
 
   return (
@@ -21,7 +23,7 @@ export function Header({ lang, dict }: HeaderProps) {
       <div className="flex items-center justify-between h-[var(--nav-height)] px-[var(--gutter)] max-w-6xl mx-auto">
         {/* Logo */}
         <Link
-          href={`/${lang}`}
+          href={discovery ? `/${lang}/cede` : `/${lang}`}
           className="flex items-center gap-2 no-underline"
         >
           <span className="text-[var(--text-lg)] font-bold text-[var(--color-gold)] font-[var(--font-display)] tracking-tight">
@@ -33,7 +35,7 @@ export function Header({ lang, dict }: HeaderProps) {
         </Link>
 
         {/* Desktop nav — clean, spaced */}
-        <nav className="hidden md:flex items-center gap-8">
+        {discovery ? <ReviewNav lang={lang} dict={dict} /> : <nav className="hidden md:flex items-center gap-8">
           <Link
             href={`/${lang}`}
             className="text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
@@ -58,7 +60,7 @@ export function Header({ lang, dict }: HeaderProps) {
           >
             {dict.nav.myPlan}
           </Link>
-        </nav>
+        </nav>}
 
         {/* Language picker */}
         <div className="relative">
@@ -96,7 +98,7 @@ export function Header({ lang, dict }: HeaderProps) {
                 {locales.map((l) => (
                   <Link
                     key={l}
-                    href={discovery ? `/${l}/cede` : `/${l}`}
+                    href={discovery ? `/${l}${path.slice(lang.length+1)}${path.endsWith("/preview") ? trip ? "#trip" : "#groups" : ""}` : `/${l}`}
                     onClick={() => setLangOpen(false)}
                     className={`block px-4 py-2.5 text-[var(--text-sm)] no-underline transition-colors duration-200 ${
                       l === lang
