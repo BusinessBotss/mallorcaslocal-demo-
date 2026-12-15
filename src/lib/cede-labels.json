@@ -47,7 +47,18 @@
     "exact": "Based on catalogue details. Availability is not guaranteed.",
     "cocktail": "Cocktails",
     "premium": "Premium",
-    "chill": "Relaxed"
+    "chill": "Relaxed",
+    "picks": "Island picks",
+    "mood": "Explore by mood",
+    "prev": "Previous experience",
+    "next": "Next experience",
+    "notes": "Island notes",
+    "tip": "Go early for a quieter swim between the cliffs. For a change of pace, walk the streets of Santa Catalina in Palma.",
+    "together": "Plan together",
+    "shortlist": "Your shortlist",
+    "sample": "A boat for six",
+    "meal": "Dinner for two",
+    "ride": "Jet ski tomorrow"
   },
   "es": {
     "title": "¿Qué te gustaría vivir?",
@@ -97,7 +108,18 @@
     "exact": "Según el catálogo. Disponibilidad sin garantizar.",
     "cocktail": "Cócteles",
     "premium": "Prémium",
-    "chill": "Tranquilo"
+    "chill": "Tranquilo",
+    "picks": "Selección local",
+    "mood": "Elige tu plan",
+    "prev": "Experiencia anterior",
+    "next": "Siguiente experiencia",
+    "notes": "Notas de la isla",
+    "tip": "Ve temprano para nadar entre los acantilados con calma. Para cambiar de ritmo, pasea por Santa Catalina en Palma.",
+    "together": "Organizad un plan",
+    "shortlist": "Tu selección",
+    "sample": "Barco para seis",
+    "meal": "Cena para dos",
+    "ride": "Moto de agua mañana"
   },
   "de": {
     "title": "Was möchtest du erleben?",
@@ -147,7 +169,18 @@
     "exact": "Laut Katalog. Verfügbarkeit nicht garantiert.",
     "cocktail": "Cocktails",
     "premium": "Premium",
-    "chill": "Entspannt"
+    "chill": "Entspannt",
+    "picks": "Inseltipps",
+    "mood": "Nach Stimmung entdecken",
+    "prev": "Vorheriges Erlebnis",
+    "next": "Nächstes Erlebnis",
+    "notes": "Inselnotizen",
+    "tip": "Komm früh, um in Ruhe zwischen den Klippen zu schwimmen. Schlendere danach durch Santa Catalina in Palma.",
+    "together": "Zusammen planen",
+    "shortlist": "Deine Auswahl",
+    "sample": "",
+    "meal": "",
+    "ride": ""
   },
   "fr": {
     "title": "Que souhaitez-vous vivre ?",
@@ -197,7 +230,18 @@
     "exact": "Selon le catalogue. Disponibilité non garantie.",
     "cocktail": "Cocktails",
     "premium": "Haut de gamme",
-    "chill": "Détente"
+    "chill": "Détente",
+    "picks": "Notre sélection",
+    "mood": "Selon vos envies",
+    "prev": "Expérience précédente",
+    "next": "Expérience suivante",
+    "notes": "Carnet de l’île",
+    "tip": "Venez tôt pour nager au calme entre les falaises. Pour changer de rythme, explorez Santa Catalina à Palma.",
+    "together": "Organiser ensemble",
+    "shortlist": "Votre sélection",
+    "sample": "",
+    "meal": "",
+    "ride": ""
   },
   "it": {
     "title": "Cosa vorresti vivere?",
@@ -247,7 +291,18 @@
     "exact": "Secondo il catalogo. Disponibilità non garantita.",
     "cocktail": "Cocktail",
     "premium": "Premium",
-    "chill": "Relax"
+    "chill": "Relax",
+    "picks": "Scelte locali",
+    "mood": "Segui la tua voglia",
+    "prev": "Esperienza precedente",
+    "next": "Esperienza successiva",
+    "notes": "Appunti dall’isola",
+    "tip": "Arriva presto per nuotare in tranquillità tra le scogliere. Per cambiare ritmo, passeggia per Santa Catalina a Palma.",
+    "together": "Organizzate insieme",
+    "shortlist": "La tua selezione",
+    "sample": "",
+    "meal": "",
+    "ride": ""
   },
   "ar": {
     "title": "ما التجربة التي ترغب فيها؟",
@@ -297,7 +352,18 @@
     "exact": "حسب الدليل. التوفر غير مضمون.",
     "cocktail": "كوكتيلات",
     "premium": "فاخر",
-    "chill": "هادئ"
+    "chill": "هادئ",
+    "picks": "مختارات الجزيرة",
+    "mood": "اكتشف حسب مزاجك",
+    "prev": "التجربة السابقة",
+    "next": "التجربة التالية",
+    "notes": "من الجزيرة",
+    "tip": "تعال مبكرًا للسباحة بهدوء بين المنحدرات. ولتغيير الأجواء تجوّل في شوارع سانتا كاتالينا في بالما.",
+    "together": "خططوا معًا",
+    "shortlist": "اختياراتك",
+    "sample": "",
+    "meal": "",
+    "ride": ""
   },
   "ru": {
     "title": "Что вы хотите попробовать?",
@@ -347,6 +413,17 @@
     "exact": "По данным каталога. Наличие не гарантируется.",
     "cocktail": "Коктейли",
     "premium": "Премиум",
-    "chill": "Спокойный"
+    "chill": "Спокойный",
+    "picks": "Выбор местных",
+    "mood": "По настроению",
+    "prev": "Предыдущее занятие",
+    "next": "Следующее занятие",
+    "notes": "Заметки с острова",
+    "tip": "Приезжайте пораньше, чтобы спокойно поплавать среди скал. Для смены обстановки прогуляйтесь по району Санта-Каталина в Пальме.",
+    "together": "Планируйте вместе",
+    "shortlist": "Ваш выбор",
+    "sample": "",
+    "meal": "",
+    "ride": ""
   }
 }

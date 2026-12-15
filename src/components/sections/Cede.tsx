@@ -2,15 +2,25 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
-import { ArrowRight, SlidersHorizontal, RotateCcw, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  SlidersHorizontal,
+  RotateCcw,
+  Search,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  UsersRound,
+} from "lucide-react";
 import {
   categories,
   venues,
   HERO_IMAGE_ID,
   CLOUDINARY_BASE,
 } from "@/data/venues";
-import { VENUES } from "@/lib/preview-data";
+import { VENUES, HIDDEN_GEMS } from "@/lib/preview-data";
 import { catalogue, recommend } from "@/lib/cede";
 import {
   fields,
@@ -26,7 +36,7 @@ import { whatsappLink } from "@/lib/constants";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { AddToPlanButton } from "../ui/AddToPlanButton";
-import { AnimatedGroup } from "../motion-primitives/animated-group";
+import type { Venue } from "@/types";
 import styles from "./Cede.module.css";
 
 const offers = catalogue(venues, VENUES);
@@ -50,6 +60,110 @@ const options: Partial<Record<Field, string[]>> = {
   preference: ["private", "shared"],
 };
 
+const picks = [
+  "boat-rental",
+  "beach-club-folies",
+  "social-club",
+  "sunsets-heatwave-boat",
+].flatMap((slug) =>
+  offers.filter((o) => o.venue.slug === slug).map((o) => o.venue),
+);
+const covers = ["panama-jack", "barbuda-beach", "tabana", "jet-ski-tour"];
+function Photo({
+  venue,
+  priority = false,
+}: {
+  venue: Readonly<Venue>;
+  priority?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+  if (failed)
+    return <em aria-hidden="true" className={styles.fallback}>{venue.location} · Mallorca</em>;
+  return (
+    <Image
+      unoptimized
+      fill
+      priority={priority}
+      alt=""
+      onError={() => setFailed(true)}
+      src={CLOUDINARY_BASE + "/w_640,h_480,c_fill,q_auto,f_auto/" + venue.image}
+    />
+  );
+}
+
+function Reel({
+  lang,
+  open,
+}: {
+  lang: Locale;
+  open: (v: Readonly<Venue>) => void;
+}) {
+  const t = labels[lang];
+  const rail = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  function move(step: number) {
+    const el = rail.current;
+    if (!el) return;
+    const target = (index + step + picks.length) % picks.length;
+    el.scrollTo({ left: target * el.clientWidth * (lang === "ar" ? -1 : 1) });
+  }
+  if (!picks.length) return null;
+  return (
+    <section className={styles.reel} aria-label={t.picks}>
+      <div
+        className={styles.track}
+        ref={rail}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          setIndex(Math.round(Math.abs(el.scrollLeft) / el.clientWidth));
+        }}
+        onKeyDown={(e) => {
+          if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+            e.preventDefault();
+            const next = (e.key === "ArrowRight") !== (lang === "ar");
+            const target =
+              (index + (next ? 1 : -1) + picks.length) % picks.length;
+            (rail.current?.children[target] as HTMLElement)?.focus({
+              preventScroll: true,
+            });
+            move(next ? 1 : -1);
+          }
+        }}
+      >
+        {picks.map((v, i) => (
+          <button
+            key={v.slug}
+            tabIndex={i === index ? 0 : -1}
+            onClick={() => open(v)}
+          >
+            <Photo venue={v} priority={i === 0} />
+            <span>
+              <small aria-hidden="true">{v.location}</small>
+              {v.name} <ArrowUpRight aria-hidden />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className={styles.index}>
+        <span>{t.picks}</span>
+        <b dir="ltr" aria-live="polite">
+          0{index + 1} / 0{picks.length}
+        </b>
+      </div>
+      {picks.length > 1 && (
+        <div className={styles.arrows}>
+          <button aria-label={t.prev} onClick={() => move(-1)}>
+            <ChevronLeft />
+          </button>
+          <button aria-label={t.next} onClick={() => move(1)}>
+            <ChevronRight />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = labels[lang];
   const [state, setState] = useState(() => parseIntent());
@@ -58,8 +172,28 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const [guided, setGuided] = useState(!t.example);
   const [expanded, setExpanded] = useState(false);
   const [focus, setFocus] = useState<Field | null>(null);
+  const [detail, setDetail] = useState<Readonly<Venue> | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [notesPhoto, setNotesPhoto] = useState(true);
+  const [example, setExample] = useState(0);
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    if (detail) dialog.current?.showModal();
+  }, [detail]);
+  useEffect(() => {
+    if (
+      !t.example ||
+      draft ||
+      typing ||
+      active ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const id = setInterval(() => setExample((i) => (i + 1) % 3), 4500);
+    return () => clearInterval(id);
+  }, [draft, typing, active, t]);
   const results = active ? recommend(offers, state, lang) : [];
-  const unknown = unresolved(state);
+  const [asked, setAsked] = useState<Field[]>(fields);
   const sectionNames = ["verified", "confirmation", "alternatives"] as const;
   const translate = (key: string) =>
     key === "capacity"
@@ -79,9 +213,13 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     if (k === "restrictions") return state.restrictions;
     return label(String(state[k] ?? ""));
   }
-  const filled = fields.filter(
-    (k) => display(k) || state.confidence[k] === "ambiguous",
-  );
+  const filled = fields
+    .filter((k) => display(k) || state.confidence[k] === "ambiguous")
+    .sort(
+      (a, b) =>
+        Number(state.confidence[b] === "ambiguous") -
+        Number(state.confidence[a] === "ambiguous"),
+    );
   const firstChoice = results.find((r) => r.section !== "alternatives");
   const summary = filled
     .map((k) => t[k] + " · " + (display(k) || "?"))
@@ -96,6 +234,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       )
         next = edit(next, key, state[key]);
     }
+    setAsked(unresolved(next));
     setState(next);
     setActive(true);
     setGuided(false);
@@ -104,6 +243,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   }
   function toggleGuide() {
     if (!guided && draft.trim() && draft !== state.query) search();
+    else setAsked(unresolved(state));
     setGuided(!guided);
     setFocus(null);
   }
@@ -178,7 +318,9 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
       k === focus ||
       (focus === "budget" && ["currency", "scope"].includes(k)) ||
       (!focus &&
-        (!active || unknown.includes(k)) &&
+        (!active ||
+          asked.includes(k) ||
+          (asked.includes("budget") && ["scope", "currency"].includes(k))) &&
         [
           "categories",
           "participants",
@@ -188,85 +330,114 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
           "date",
         ].includes(k)),
   );
+  const samples = [t.sample, t.meal, t.ride];
+  const title = active
+    ? [t.shortlist, display("activity") || display("categories")]
+        .filter(Boolean)
+        .join(" · ")
+    : t.title;
+  const words = title.split(" ");
+  const split = Math.max(1, Math.floor(words.length * 0.55));
+  function choose(category: Venue["category"]) {
+    const base =
+      draft !== state.query && draft.trim() ? parseIntent(draft) : state;
+    const next = edit(base, "categories", [category]);
+    setState({
+      ...next,
+      activity: "",
+      confidence: { ...next.confidence, activity: "unknown" },
+    });
+    setDraft(next.query);
+    setActive(true);
+    setFocus(null);
+    setGuided(false);
+    window.scrollTo({ top: 0 });
+  }
   return (
     <div className={styles.page}>
       <section className={styles.hero} data-compact={active || guided}>
-        <Image
-          unoptimized
-          fill
-          priority
-          alt=""
-          src={CLOUDINARY_BASE + "/w_1400,q_auto,f_auto/" + HERO_IMAGE_ID}
-          className="object-cover"
-        />
         <div className={styles.center}>
-          <p className={styles.kicker}>
-            MALLORCA &nbsp; / &nbsp; ILLES BALEARS
-          </p>
-          <AnimatedGroup preset="fade">
-            <h1>{t.title}</h1>
-          </AnimatedGroup>
+          <div className={styles.top}>
+            <span className={styles.kicker}>
+              Mallorca <i /> Illes Balears
+            </span>
+            <Link href={`/${lang}/preview#groups`}>
+              <UsersRound size={17} />
+              {t.groups}
+            </Link>
+          </div>
+          <h1 key={title}>
+            <span>{words.slice(0, split).join(" ")} </span>
+            <strong>{words.slice(split).join(" ")}</strong>
+          </h1>
           {t.example && (
             <form
               className={styles.search}
               onSubmit={(e) => {
                 e.preventDefault();
+                e.currentTarget.querySelector("input")?.blur();
                 search();
               }}
             >
               <Search size={20} aria-hidden />
               <input
                 aria-label={t.title}
-                placeholder={t.example}
+                enterKeyHint="search"
+                onFocus={() => setTyping(true)}
+                onBlur={() => setTyping(false)}
                 maxLength={240}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
               />
+              {!typing && !draft && (
+                <span key={example} aria-hidden>
+                  {samples[example]}
+                </span>
+              )}
               <button aria-label={t.search} className={styles.gold}>
-                <span>{t.search}</span>
-                <ArrowRight size={20} />
+                <ArrowRight size={21} />
               </button>
             </form>
           )}
-          <div className={styles.row}>
-            {choices.map((c) => (
-              <button
-                key={c.key}
-                aria-pressed={state.categories.includes(c.key)}
-                onClick={() => {
-                  const base =
-                    draft !== state.query && draft.trim()
-                      ? parseIntent(draft)
-                      : state;
-                  const next = edit(base, "categories", [c.key]);
-                  setState({
-                    ...next,
-                    activity: "",
-                    confidence: { ...next.confidence, activity: "unknown" },
-                  });
-                  setDraft(next.query);
-                  setActive(true);
-                  setFocus(null);
-                }}
-              >
-                {c.label[lang]}
-              </button>
-            ))}
-          </div>
+          {!active && t.example && (
+            <div className={styles.suggestions}>
+              {samples.map((q) => (
+                <button
+                  key={q}
+                  onClick={() => {
+                    setDraft(q);
+                    setState(parseIntent(q));
+                    setExpanded(false);
+                    setActive(true);
+                    setGuided(false);
+                    setFocus(null);
+                  }}
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          )}
           <div className={styles.nav}>
             <button aria-expanded={guided} onClick={toggleGuide}>
               <SlidersHorizontal size={16} />
               {active ? t.edit : t.guide}
             </button>
-            <Link href={`/${lang}/explore`}>{dict.nav.explore}</Link>
-            <Link href={`/${lang}/preview#groups`}>{t.groups}</Link>
-            <Link href={`/${lang}/my-plan`}>{dict.nav.myPlan}</Link>
+            {!active && (
+              <Link href={`/${lang}/explore`}>
+                {dict.nav.explore} <ArrowUpRight size={15} />
+              </Link>
+            )}
+            <Link href={`/${lang}/my-plan`}>
+              {dict.nav.myPlan} <ArrowUpRight size={15} />
+            </Link>
           </div>
         </div>
+        {!active && !guided && <Reel lang={lang} open={setDetail} />}
       </section>
       <div className={styles.content}>
         {active && (
-          <div className={styles.row}>
+          <div className={styles.row} key={state.query}>
             {filled.map((k) => (
               <button
                 key={k}
@@ -285,6 +456,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 setDraft("");
                 setActive(false);
                 setGuided(!t.example);
+                setAsked(fields);
                 setExpanded(false);
                 setFocus(null);
               }}
@@ -324,30 +496,63 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
             </div>
           </form>
         )}
+        {!active && (
+          <>
+            <section className={styles.moods}>
+              <h2>{t.mood}</h2>
+              <div className={styles.tiles}>
+                {choices.map((c) => {
+                  const cover = offers.find(
+                    (o) =>
+                      o.venue.category === c.key &&
+                      covers.includes(o.venue.slug),
+                  )?.venue;
+                  if (!cover) return null;
+                  return (
+                    <button
+                      key={c.key}
+                      aria-label={c.label[lang]}
+                      onClick={() => choose(c.key)}
+                    >
+                      <Photo venue={cover} />
+                      <span>
+                        {c.label[lang]} <ArrowUpRight size={19} />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+            {guided && <Reel lang={lang} open={setDetail} />}
+            <aside className={styles.notes}>
+              {notesPhoto && (
+                <div>
+                  <Image
+                    unoptimized
+                    fill
+                    alt=""
+                    onError={() => setNotesPhoto(false)}
+                    src={
+                      CLOUDINARY_BASE + "/w_1400,q_auto,f_auto/" + HERO_IMAGE_ID
+                    }
+                  />
+                </div>
+              )}
+              <section>
+                <p className={styles.kicker}>{t.notes}</p>
+                <h2>
+                  {HIDDEN_GEMS[0].name} <span> / </span> {HIDDEN_GEMS[3].name}
+                </h2>
+                <p>{t.tip}</p>
+                <Link href={`/${lang}/preview#groups`}>
+                  {t.together} <ArrowUpRight size={18} />
+                </Link>
+              </section>
+            </aside>
+          </>
+        )}
         {active && (
           <>
-            <div role="status" className={styles.notice}>
-              {!results.some((r) => r.section === "verified") && (
-                <p>
-                  {t.empty}{" "}
-                  {Array.from(
-                    new Set(
-                      firstChoice?.pending ?? results.flatMap((r) => r.missing),
-                    ),
-                  )
-                    .map(label)
-                    .join(" · ")}
-                </p>
-              )}
-              <p>{t.exact}</p>
-              <a
-                href={whatsappLink([t.ask, summary].join("\n"))}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.ask} ↗
-              </a>
-            </div>
             {sectionNames.map((section) => {
               const list = results
                 .filter((r) => r.section === section)
@@ -358,22 +563,21 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                   <h2>
                     {t[section]} <small>{list.length}</small>
                   </h2>
-                  <div className={styles.cards}>
+                  <div className={styles.cards} data-size={list.length}>
                     {list.map(({ venue: v, signals, missing, pending }) => (
                       <article key={v.slug}>
-                        <Link href={`/${lang}/venues/${v.slug}`}>
+                        <Link
+                          aria-haspopup="dialog"
+                          href={`/${lang}/venues/${v.slug}`}
+                          onClick={(e) => {
+                            if (!e.metaKey && !e.ctrlKey && !e.shiftKey) {
+                              e.preventDefault();
+                              setDetail(v);
+                            }
+                          }}
+                        >
                           <div className={styles.photo}>
-                            <Image
-                              unoptimized
-                              fill
-                              className="object-cover"
-                              alt={v.name}
-                              src={
-                                CLOUDINARY_BASE +
-                                "/w_640,h_480,c_fill,q_auto,f_auto/" +
-                                v.image
-                              }
-                            />
+                            <Photo venue={v} />
                           </div>
                           <p className={styles.kicker}>
                             {v.location} · {categoryName(v.category)}
@@ -395,7 +599,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                         )}
                         <footer>
                           <Link href={`/${lang}/venues/${v.slug}`}>
-                            {dict.venue.viewDetails} ↗
+                            {dict.venue.viewDetails} <ArrowUpRight size={16} />
                           </Link>
                           <AddToPlanButton slug={v.slug} dict={dict} />
                         </footer>
@@ -405,10 +609,76 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 </section>
               );
             })}
-            <p className={styles.notice}>{dict.plan.disclaimer}</p>
+            <div role="status" className={styles.notice}>
+              {!firstChoice && (
+                <p>
+                  {t.empty}{" "}
+                  {Array.from(new Set(results.flatMap((r) => r.missing)))
+                    .map(label)
+                    .join(" · ")}
+                </p>
+              )}
+              <p>{t.exact}</p>
+              <a
+                href={whatsappLink([t.ask, summary].join("\n"))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.ask} <ArrowUpRight size={16} />
+              </a>
+            </div>
+            <p className={styles.disclaimer}>{dict.plan.disclaimer}</p>
           </>
         )}
       </div>
+      <dialog
+        ref={dialog}
+        className={styles.sheet}
+        aria-labelledby="venue-title"
+        onClose={() => setDetail(null)}
+      >
+        {detail && (
+          <>
+            <button
+              aria-label={dict.common.close}
+              onClick={() => dialog.current?.close()}
+            >
+              <X />
+            </button>
+            <div className={styles.photo}>
+              <Photo key={detail.slug} venue={detail} />
+            </div>
+            <section>
+              <p className={styles.kicker}>
+                {detail.location} · {categoryName(detail.category)}
+              </p>
+              <h2 id="venue-title">{detail.name}</h2>
+              <p>{detail.description[lang]}</p>
+              <Link href={`/${lang}/venues/${detail.slug}`}>
+                {dict.venue.viewDetails} <ArrowUpRight size={16} />
+              </Link>
+              <footer>
+                <AddToPlanButton slug={detail.slug} dict={dict} />
+                <a
+                  href={whatsappLink(
+                    [
+                      detail.whatsappMessage || t.ask + " · " + detail.name,
+                      summary,
+                    ]
+                      .filter(Boolean)
+                      .join("\n"),
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {dict.venue.requestViaWhatsapp} <ArrowUpRight size={16} />
+                </a>
+              </footer>
+              <small>{dict.plan.disclaimer}</small>
+            </section>
+          </>
+        )}
+      </dialog>
     </div>
   );
 }

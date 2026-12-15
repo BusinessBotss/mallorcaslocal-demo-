@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import { localeNames, locales } from "@/lib/i18n/config";
@@ -12,6 +13,7 @@ interface HeaderProps {
 }
 
 export function Header({ lang, dict }: HeaderProps) {
+  const discovery = usePathname() === `/${lang}/cede`;
   const [langOpen, setLangOpen] = useState(false);
 
   return (
@@ -63,7 +65,8 @@ export function Header({ lang, dict }: HeaderProps) {
           <button
             onClick={() => setLangOpen(!langOpen)}
             className="flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-full)] border border-[var(--color-border)] text-[var(--text-xs)] text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-secondary)] transition-all duration-300 bg-transparent cursor-pointer"
-            aria-label="Change language"
+            aria-label={`${lang.toUpperCase()} · ${localeNames[lang]}`}
+            aria-expanded={langOpen}
           >
             {lang.toUpperCase()}
             <svg
@@ -93,7 +96,7 @@ export function Header({ lang, dict }: HeaderProps) {
                 {locales.map((l) => (
                   <Link
                     key={l}
-                    href={`/${l}`}
+                    href={discovery ? `/${l}/cede` : `/${l}`}
                     onClick={() => setLangOpen(false)}
                     className={`block px-4 py-2.5 text-[var(--text-sm)] no-underline transition-colors duration-200 ${
                       l === lang
