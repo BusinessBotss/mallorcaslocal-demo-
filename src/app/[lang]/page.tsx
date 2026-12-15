@@ -1,4 +1,3 @@
-import { Cede } from "@/components/sections/Cede";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -20,7 +19,6 @@ export default async function HomePage({
   return (
     <>
       <HeroSection lang={locale} dict={dict} />
-      <Cede lang={locale} dict={dict} />
       <SectionDivider />
       <CategoriesSection lang={locale} dict={dict} />
       <SectionDivider />

@@ -37,6 +37,7 @@ export default function PreviewPage() {
 
   useEffect(() => {
     setTrip(loadTrip());
+    if (window.location.hash === "#groups") setTab("groups");
   }, []);
 
   const notify = useCallback((msg: string) => {

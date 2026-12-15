@@ -72,7 +72,7 @@ test.describe('Three-Interaction Value Rule', () => {
     // Interaction 3: Tap a venue to see details
     const venueCard = page.locator('button[aria-label^="View "]').first();
     await venueCard.waitFor({ timeout: 5000 });
-    await venueCard.click({ force: true });
+    await venueCard.click({ position: { x: 28, y: 28 } });
 
     const sheet = page.locator('[role="dialog"]');
     await sheet.waitFor({ timeout: 3000 });

@@ -1,88 +1,414 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
-import { categories, venues, CLOUDINARY_BASE } from "@/data/venues";
-import { recommend } from "@/lib/cede";
+import { ArrowRight, SlidersHorizontal, RotateCcw, Search } from "lucide-react";
+import {
+  categories,
+  venues,
+  HERO_IMAGE_ID,
+  CLOUDINARY_BASE,
+} from "@/data/venues";
+import { VENUES } from "@/lib/preview-data";
+import { catalogue, recommend } from "@/lib/cede";
+import {
+  fields,
+  parseIntent,
+  edit,
+  unresolved,
+  madridToday,
+  type Field,
+  type Discovery,
+} from "@/lib/cede-intent";
+import labels from "@/lib/cede-labels.json";
+import { whatsappLink } from "@/lib/constants";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import type { VenueCategory } from "@/types";
 import { AddToPlanButton } from "../ui/AddToPlanButton";
-import { VenueImage } from "../ui/VenueImage";
+import { AnimatedGroup } from "../motion-primitives/animated-group";
+import styles from "./Cede.module.css";
 
-const prompts = {
-  en: ["What are you in the mood for?", "Try pizza or cocktails", "Find", "Another idea", "Start over", "No matches. Try a different keyword or category."],
-  es: ["¿Qué te apetece?", "Prueba pizza o cócteles", "Buscar", "Otra idea", "Empezar de nuevo", "Sin resultados. Prueba otra palabra o categoría."],
-  de: ["Worauf hast du Lust?", "Pizza oder Cocktails", "Suchen", "Andere Idee", "Neu starten", "Keine Treffer. Versuche ein anderes Wort oder eine andere Kategorie."],
-  fr: ["De quoi avez-vous envie ?", "Pizza ou cocktails", "Chercher", "Autre idée", "Recommencer", "Aucun résultat. Essayez un autre mot ou une autre catégorie."],
-  it: ["Cosa ti va di fare?", "Pizza o cocktail", "Cerca", "Altra idea", "Ricomincia", "Nessun risultato. Prova un’altra parola o categoria."],
-  ar: ["ماذا تود أن تفعل؟", "بيتزا أو كوكتيلات", "بحث", "فكرة أخرى", "ابدأ من جديد", "لا توجد نتائج. جرب كلمة أو فئة أخرى."],
-  ru: ["Чего хочется?", "Пицца или коктейли", "Найти", "Ещё идея", "Сначала", "Ничего не найдено. Попробуйте другое слово или категорию."],
+const offers = catalogue(venues, VENUES);
+const choices = categories.filter((c) =>
+  offers.some((o) => o.venue.category === c.key),
+);
+const options: Partial<Record<Field, string[]>> = {
+  group: ["friends", "family", "couple", "solo"],
+  time: ["morning", "afternoon", "sunset", "night"],
+  scope: ["total", "person"],
+  currency: ["EUR", "USD", "GBP"],
+  activity: [
+    "boat",
+    "jet ski",
+    "water",
+    "boat party",
+    "cocktail",
+    "premium",
+    "chill",
+  ],
+  preference: ["private", "shared"],
 };
 
-const choices = categories.filter(c => venues.some(v => v.category === c.key));
-const chip = "rounded-full border border-[var(--color-border-gold)] px-4 py-3 text-sm cursor-pointer aria-pressed:bg-[var(--color-gold)] aria-pressed:text-[var(--color-text-inverse)]";
-
 export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
-  const [title, hint, find, next, reset, empty] = prompts[lang];
-  const [category, setCategory] = useState<VenueCategory | null>(null);
+  const t = labels[lang];
+  const [state, setState] = useState(() => parseIntent());
   const [draft, setDraft] = useState("");
-  const [query, setQuery] = useState("");
-  const [index, setIndex] = useState(0);
-  const active = category || query;
-  const results = active ? recommend(venues, lang, category, query) : [];
-  const venue = results[index];
-
-  function choose(key: VenueCategory | null, text: string) {
-    setCategory(key);
-    setQuery(text.trim());
-    setDraft(text);
-    setIndex(0);
+  const [active, setActive] = useState(false);
+  const [guided, setGuided] = useState(!t.example);
+  const [expanded, setExpanded] = useState(false);
+  const [focus, setFocus] = useState<Field | null>(null);
+  const results = active ? recommend(offers, state, lang) : [];
+  const unknown = unresolved(state);
+  const sectionNames = ["verified", "confirmation", "alternatives"] as const;
+  const translate = (key: string) =>
+    key === "capacity"
+      ? t.participants
+      : Object.hasOwn(t, key)
+        ? t[key as keyof typeof t]
+        : key;
+  const label = (key: string) =>
+    translate(key === "jet ski" ? "jet" : key === "boat party" ? "party" : key);
+  const categoryName = (key: string) =>
+    choices.find((c) => c.key === key)?.label[lang] ?? key;
+  function display(k: Field) {
+    if (k === "categories")
+      return state.categories.map(categoryName).join(", ");
+    if (k === "budget" && state.budget !== null)
+      return String(state.budget / 100);
+    if (k === "restrictions") return state.restrictions;
+    return label(String(state[k] ?? ""));
   }
-
+  const filled = fields.filter(
+    (k) => display(k) || state.confidence[k] === "ambiguous",
+  );
+  const firstChoice = results.find((r) => r.section !== "alternatives");
+  const summary = filled
+    .map((k) => t[k] + " · " + (display(k) || "?"))
+    .join("\n");
+  function search() {
+    let next = draft === state.query ? state : parseIntent(draft);
+    for (const key of fields) {
+      if (
+        state.confidence[key] === "confirmed" &&
+        (next.confidence[key] === "unknown" ||
+          next.confidence[key] === "ambiguous")
+      )
+        next = edit(next, key, state[key]);
+    }
+    setState(next);
+    setActive(true);
+    setGuided(false);
+    setFocus(null);
+    setExpanded(false);
+  }
+  function toggleGuide() {
+    if (!guided && draft.trim() && draft !== state.query) search();
+    setGuided(!guided);
+    setFocus(null);
+  }
+  function change(k: Field, value: string) {
+    setState((prev) => {
+      if (k === "categories") {
+        const category = choices.find((c) => c.key === value);
+        return edit(prev, k, category ? [category.key] : []);
+      }
+      if (k === "budget" || k === "participants") {
+        const n =
+          value === ""
+            ? null
+            : Math.round(Number(value) * (k === "budget" ? 100 : 1));
+        if (
+          n !== null &&
+          (!Number.isSafeInteger(n) || n < (k === "budget" ? 0 : 1))
+        )
+          return prev;
+        return edit(prev, k, n);
+      }
+      return edit(prev, k, value);
+    });
+  }
+  function control(k: Field) {
+    const values = k === "categories" ? choices.map((c) => c.key) : options[k];
+    const value =
+      k === "categories"
+        ? (state.categories[0] ?? "")
+        : k === "budget"
+          ? state.budget === null
+            ? ""
+            : state.budget / 100
+          : (state[k] ?? "");
+    const type =
+      k === "date" ? "date" : k === "restrictions" ? "text" : "number";
+    return (
+      <label key={k}>
+        {t[k]}
+        {state.confidence[k] === "ambiguous" ? " ?" : ""}
+        {values ? (
+          <select value={value} onChange={(e) => change(k, e.target.value)}>
+            <option value="">{t.flexible}</option>
+            {[...new Set([...values, ...(value ? [String(value)] : [])])].map(
+              (v) => (
+                <option key={v} value={v}>
+                  {k === "categories" ? categoryName(v) : label(v)}
+                </option>
+              ),
+            )}
+          </select>
+        ) : (
+          <input
+            type={type}
+            value={value}
+            min={k === "date" ? madridToday() : k === "budget" ? 0 : 1}
+            step={k === "budget" ? "0.01" : undefined}
+            maxLength={160}
+            placeholder={t.flexible}
+            onChange={(e) => change(k, e.target.value)}
+          />
+        )}
+      </label>
+    );
+  }
+  const visible = fields.filter(
+    (k) => !["currency", "scope"].includes(k) || state.budget !== null,
+  );
+  const questions = visible.filter(
+    (k) =>
+      expanded ||
+      k === focus ||
+      (focus === "budget" && ["currency", "scope"].includes(k)) ||
+      (!focus &&
+        (!active || unknown.includes(k)) &&
+        [
+          "categories",
+          "participants",
+          "budget",
+          "scope",
+          "currency",
+          "date",
+        ].includes(k)),
+  );
   return (
-    <section id="cede" className="px-[var(--gutter)] py-12 mx-auto max-w-4xl">
-      <p className="uppercase tracking-widest text-xs text-[var(--color-gold)]">Magaluf · Mallorca</p>
-      <h2 className="text-3xl font-bold mt-2 mb-6">{title}</h2>
-      <div className="flex flex-wrap gap-2">
-        {choices.map(c => (
-          <button key={c.key} className={chip} aria-pressed={category === c.key}
-            onClick={() => choose(category === c.key ? null : c.key, draft)}>
-            {c.label[lang]}
-          </button>
-        ))}
-      </div>
-      <form className="flex gap-2 my-4" onSubmit={event => {
-        event.preventDefault();
-        choose(category, draft);
-      }}>
-        <input className="min-w-0 flex-1 rounded-full bg-[var(--glass-bg)] border border-[var(--glass-border)] px-4"
-          aria-label={hint} placeholder={hint} maxLength={160} value={draft}
-          onChange={event => setDraft(event.target.value)} />
-        <button className={chip} disabled={!category && !draft.trim()}>{find}</button>
-      </form>
-      <div aria-live="polite" aria-atomic="true">
-        {venue ? (
-          <article className="grid sm:grid-cols-2 rounded-3xl overflow-hidden bg-[var(--glass-bg)] border border-[var(--glass-border)]">
-            <div className="relative min-h-52">
-              <VenueImage src={CLOUDINARY_BASE + "/w_640,h_640,c_fill,q_auto,f_auto/" + venue.image}
-                alt={venue.name} sizes="(max-width:640px) 100vw, 420px" className="object-cover" />
+    <div className={styles.page}>
+      <section className={styles.hero} data-compact={active || guided}>
+        <Image
+          unoptimized
+          fill
+          priority
+          alt=""
+          src={CLOUDINARY_BASE + "/w_1400,q_auto,f_auto/" + HERO_IMAGE_ID}
+          className="object-cover"
+        />
+        <div className={styles.center}>
+          <p className={styles.kicker}>
+            MALLORCA &nbsp; / &nbsp; ILLES BALEARS
+          </p>
+          <AnimatedGroup preset="fade">
+            <h1>{t.title}</h1>
+          </AnimatedGroup>
+          {t.example && (
+            <form
+              className={styles.search}
+              onSubmit={(e) => {
+                e.preventDefault();
+                search();
+              }}
+            >
+              <Search size={20} aria-hidden />
+              <input
+                aria-label={t.title}
+                placeholder={t.example}
+                maxLength={240}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+              />
+              <button aria-label={t.search} className={styles.gold}>
+                <span>{t.search}</span>
+                <ArrowRight size={20} />
+              </button>
+            </form>
+          )}
+          <div className={styles.row}>
+            {choices.map((c) => (
+              <button
+                key={c.key}
+                aria-pressed={state.categories.includes(c.key)}
+                onClick={() => {
+                  const base =
+                    draft !== state.query && draft.trim()
+                      ? parseIntent(draft)
+                      : state;
+                  const next = edit(base, "categories", [c.key]);
+                  setState({
+                    ...next,
+                    activity: "",
+                    confidence: { ...next.confidence, activity: "unknown" },
+                  });
+                  setDraft(next.query);
+                  setActive(true);
+                  setFocus(null);
+                }}
+              >
+                {c.label[lang]}
+              </button>
+            ))}
+          </div>
+          <div className={styles.nav}>
+            <button aria-expanded={guided} onClick={toggleGuide}>
+              <SlidersHorizontal size={16} />
+              {active ? t.edit : t.guide}
+            </button>
+            <Link href={`/${lang}/explore`}>{dict.nav.explore}</Link>
+            <Link href={`/${lang}/preview#groups`}>{t.groups}</Link>
+            <Link href={`/${lang}/my-plan`}>{dict.nav.myPlan}</Link>
+          </div>
+        </div>
+      </section>
+      <div className={styles.content}>
+        {active && (
+          <div className={styles.row}>
+            {filled.map((k) => (
+              <button
+                key={k}
+                onClick={() => {
+                  setGuided(true);
+                  setExpanded(false);
+                  setFocus(k);
+                }}
+              >
+                {t[k]} · {display(k) || "?"}
+              </button>
+            ))}
+            <button
+              onClick={() => {
+                setState(parseIntent());
+                setDraft("");
+                setActive(false);
+                setGuided(!t.example);
+                setExpanded(false);
+                setFocus(null);
+              }}
+            >
+              <RotateCcw size={14} />
+              {t.reset}
+            </button>
+          </div>
+        )}
+        {guided && (
+          <form
+            className={styles.guide}
+            onSubmit={(e) => {
+              e.preventDefault();
+              setActive(true);
+              setGuided(false);
+              setFocus(null);
+              setExpanded(false);
+            }}
+          >
+            <div className={styles.grid}>{questions.map(control)}</div>
+            <div className={styles.nav}>
+              <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => {
+                  setFocus(null);
+                  setExpanded(!expanded);
+                }}
+              >
+                {expanded ? t.guide : t.more}
+              </button>
+              <button className={styles.gold}>
+                {t.search}
+                <ArrowRight size={18} />
+              </button>
             </div>
-            <div className="p-6 space-y-4">
-              <p className="text-sm text-[var(--color-gold)]">{index + 1} / {results.length} · {venue.location}</p>
-              <h3 className="text-2xl font-bold">{venue.name}</h3>
-              <p>{venue.tagline[lang]}</p>
-              <Link className="block underline" href={`/${lang}/venues/${venue.slug}`}>{dict.venue.viewDetails}</Link>
-              <AddToPlanButton slug={venue.slug} dict={dict} />
+          </form>
+        )}
+        {active && (
+          <>
+            <div role="status" className={styles.notice}>
+              {!results.some((r) => r.section === "verified") && (
+                <p>
+                  {t.empty}{" "}
+                  {Array.from(
+                    new Set(
+                      firstChoice?.pending ?? results.flatMap((r) => r.missing),
+                    ),
+                  )
+                    .map(label)
+                    .join(" · ")}
+                </p>
+              )}
+              <p>{t.exact}</p>
+              <a
+                href={whatsappLink([t.ask, summary].join("\n"))}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.ask} ↗
+              </a>
             </div>
-          </article>
-        ) : active ? <p>{empty}</p> : null}
+            {sectionNames.map((section) => {
+              const list = results
+                .filter((r) => r.section === section)
+                .slice(0, section === "alternatives" ? 3 : undefined);
+              if (!list.length) return null;
+              return (
+                <section key={section} data-section={section}>
+                  <h2>
+                    {t[section]} <small>{list.length}</small>
+                  </h2>
+                  <div className={styles.cards}>
+                    {list.map(({ venue: v, signals, missing, pending }) => (
+                      <article key={v.slug}>
+                        <Link href={`/${lang}/venues/${v.slug}`}>
+                          <div className={styles.photo}>
+                            <Image
+                              unoptimized
+                              fill
+                              className="object-cover"
+                              alt={v.name}
+                              src={
+                                CLOUDINARY_BASE +
+                                "/w_640,h_480,c_fill,q_auto,f_auto/" +
+                                v.image
+                              }
+                            />
+                          </div>
+                          <p className={styles.kicker}>
+                            {v.location} · {categoryName(v.category)}
+                          </p>
+                          <h3>{v.name}</h3>
+                          <p>{v.tagline[lang]}</p>
+                        </Link>
+                        {[
+                          [t.why, signals],
+                          [t.changed, missing],
+                          [t.pending, pending],
+                        ].map(([title, items]) =>
+                          Array.isArray(items) && items.length > 0 ? (
+                            <p key={String(title)}>
+                              <strong>{title}</strong> ·{" "}
+                              {items.map(label).join(", ")}
+                            </p>
+                          ) : null,
+                        )}
+                        <footer>
+                          <Link href={`/${lang}/venues/${v.slug}`}>
+                            {dict.venue.viewDetails} ↗
+                          </Link>
+                          <AddToPlanButton slug={v.slug} dict={dict} />
+                        </footer>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+            <p className={styles.notice}>{dict.plan.disclaimer}</p>
+          </>
+        )}
       </div>
-      {active && <div className="flex flex-wrap items-center gap-4 mt-4">
-        {results.length > 1 && <button className={chip} onClick={() => setIndex((index + 1) % results.length)}>{next}</button>}
-        <button className="underline py-3" onClick={() => choose(null, "")}>{reset}</button>
-        <Link className="ms-auto underline" href={`/${lang}/my-plan`}>{dict.nav.myPlan}</Link>
-      </div>}
-    </section>
+    </div>
   );
 }
