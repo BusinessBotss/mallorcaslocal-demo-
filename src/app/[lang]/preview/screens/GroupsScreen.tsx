@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { UsersRound } from "lucide-react";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { InView } from "@/components/motion-primitives/in-view";
@@ -62,6 +63,7 @@ export function GroupsScreen({
   toggle: (s: string) => void;
 }) {
   const groupVenues = getGroupFriendly();
+  const [missingPhotos, setMissingPhotos] = useState<Set<string>>(() => new Set());
   const [showPlanner, setShowPlanner] = useState(false);
 
   return (
@@ -123,11 +125,21 @@ export function GroupsScreen({
                   aria-label={card.label}
                   className="relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden text-left group"
                 >
-                  <img
-                    src={img(card.img, 500, 440)}
-                    alt={card.alt}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
-                  />
+                  {missingPhotos.has(card.img) ? (
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-br from-teal-800 to-stone-900 p-5 text-amber-100"
+                    >
+                      <UsersRound size={42} strokeWidth={1.25} />
+                    </div>
+                  ) : (
+                    <img
+                      src={img(card.img, 500, 440)}
+                      alt={card.alt}
+                      onError={() => setMissingPhotos((photos) => new Set(photos).add(card.img))}
+                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+                    />
+                  )}
                   <div
                     className="absolute inset-0"
                     style={{

@@ -108,3 +108,13 @@ test("language switch stays in discovery", async ({ page }) => {
     "¿Qué te gustaría vivir?",
   );
 });
+
+test("group options remain usable when photography fails", async ({ page }) => {
+  await page.route("**/23_fhkqnz.png", (route) => route.abort());
+  await page.goto("/en/preview#groups");
+  const card = page.getByRole("button", { name: "Corporate", exact: true });
+  await expect(card.locator("svg")).toBeVisible();
+  await expect(card.locator("img")).toHaveCount(0);
+  await card.click();
+  await expect(page.getByText("Group Size", { exact: false }).first()).toBeVisible();
+});
