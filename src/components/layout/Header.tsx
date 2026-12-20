@@ -38,25 +38,25 @@ export function Header({ lang, dict }: HeaderProps) {
         {discovery ? <ReviewNav lang={lang} dict={dict} /> : <nav className="hidden md:flex items-center gap-8">
           <Link
             href={`/${lang}`}
-            className="text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
             {dict.nav.home}
           </Link>
           <Link
             href={`/${lang}/explore`}
-            className="text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
             {dict.nav.explore}
           </Link>
           <Link
             href={`/${lang}/this-week`}
-            className="text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
             {dict.nav.thisWeek}
           </Link>
           <Link
             href={`/${lang}/my-plan`}
-            className="text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
             {dict.nav.myPlan}
           </Link>

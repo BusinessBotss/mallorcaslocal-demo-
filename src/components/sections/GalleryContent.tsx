@@ -44,7 +44,7 @@ export function GalleryContent({
           role="tab"
           aria-selected={activeCategory === null}
           onClick={() => setActiveCategory(null)}
-          className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
+          className={`flex-shrink-0 px-4 py-2.5 min-h-[44px] rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
             activeCategory === null
               ? "bg-[var(--color-gold)] text-[var(--color-text-inverse)] border-transparent"
               : "bg-transparent border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)]"
@@ -60,7 +60,7 @@ export function GalleryContent({
             onClick={() =>
               setActiveCategory(activeCategory === cat.key ? null : cat.key)
             }
-            className={`flex-shrink-0 px-4 py-2 rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
+            className={`flex-shrink-0 px-4 py-2.5 min-h-[44px] rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
               activeCategory === cat.key
                 ? "bg-[var(--color-gold)] text-[var(--color-text-inverse)] border-transparent"
                 : "bg-transparent border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)]"

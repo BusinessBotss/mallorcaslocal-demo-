@@ -46,17 +46,17 @@ export function FooterSection({ lang, dict }: FooterSectionProps) {
             <h4 className="text-[var(--text-xs)] font-semibold text-[var(--color-text-primary)] mb-5 uppercase tracking-[0.15em]">
               {dict.nav.explore}
             </h4>
-            <nav className="flex flex-col gap-3">
-              <Link href={`/${lang}/explore`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+            <nav className="flex flex-col">
+              <Link href={`/${lang}/explore`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.nav.explore}
               </Link>
-              <Link href={`/${lang}/this-week`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/this-week`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.nav.thisWeek}
               </Link>
-              <Link href={`/${lang}/my-plan`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/my-plan`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.nav.myPlan}
               </Link>
-              <Link href={`/${lang}/gallery`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/gallery`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 Gallery
               </Link>
             </nav>
@@ -67,17 +67,17 @@ export function FooterSection({ lang, dict }: FooterSectionProps) {
             <h4 className="text-[var(--text-xs)] font-semibold text-[var(--color-text-primary)] mb-5 uppercase tracking-[0.15em]">
               {dict.footer.legal}
             </h4>
-            <nav className="flex flex-col gap-3">
-              <Link href={`/${lang}/legal/terms`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+            <nav className="flex flex-col">
+              <Link href={`/${lang}/legal/terms`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.footer.terms}
               </Link>
-              <Link href={`/${lang}/legal/privacy`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/legal/privacy`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.footer.privacy}
               </Link>
-              <Link href={`/${lang}/legal/cookies`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/legal/cookies`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.footer.cookies}
               </Link>
-              <Link href={`/${lang}/legal/booking`} className="text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
+              <Link href={`/${lang}/legal/booking`} className="py-2 text-[var(--text-sm)] text-[var(--color-text-secondary)] no-underline hover:text-[var(--color-text-primary)] transition-colors duration-300">
                 {dict.footer.booking}
               </Link>
             </nav>
