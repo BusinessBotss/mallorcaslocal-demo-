@@ -24,7 +24,7 @@ export function Header({ lang, dict }: HeaderProps) {
         {/* Logo */}
         <Link
           href={discovery ? `/${lang}/cede` : `/${lang}`}
-          className="flex items-center gap-2 no-underline"
+          className="flex items-center gap-2 no-underline min-h-[44px]"
         >
           <span className="text-[var(--text-lg)] font-bold text-[var(--color-gold)] font-[var(--font-display)] tracking-tight">
             Mallorca
@@ -66,7 +66,7 @@ export function Header({ lang, dict }: HeaderProps) {
         <div className="relative">
           <button
             onClick={() => setLangOpen(!langOpen)}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-full)] border border-[var(--color-border)] text-[var(--text-xs)] text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-secondary)] transition-all duration-300 bg-transparent cursor-pointer"
+            className="flex items-center gap-1 px-3 py-1.5 min-h-[44px] rounded-[var(--radius-full)] border border-[var(--color-border)] text-[var(--text-xs)] text-[var(--color-text-muted)] hover:border-[var(--color-border-hover)] hover:text-[var(--color-text-secondary)] transition-all duration-300 bg-transparent cursor-pointer"
             aria-label={`${lang.toUpperCase()} · ${localeNames[lang]}`}
             aria-expanded={langOpen}
           >

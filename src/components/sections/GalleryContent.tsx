@@ -81,9 +81,9 @@ export function GalleryContent({
             <button
               key={venue.slug}
               onClick={() => setSelectedVenue(venue)}
-              className={`block w-full bg-transparent border-none p-0 cursor-pointer group ${spanClass}`}
+              className={`block w-full min-w-0 bg-transparent border-none p-0 cursor-pointer group ${spanClass}`}
             >
-              <div className={`relative ${aspectClass} overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] group-hover:border-[var(--color-border-gold)] transition-all duration-300 h-full`}>
+              <div className={`relative ${aspectClass} overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] group-hover:border-[var(--color-border-gold)] transition-all duration-300 h-full max-w-full`}>
                 <VenueImage
                   src={`${CLOUDINARY_BASE}/w_800,c_fill,q_auto,f_auto/${venue.image}`}
                   alt={venue.name}
