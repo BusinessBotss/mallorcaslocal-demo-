@@ -35,9 +35,9 @@ export function ReviewBoundary({ children }: { children: ReactNode }) {
   useEffect(() => {
     let enabled = active;
     try {
-      const key = "cede-review-path";
-      enabled ||= !home && sessionStorage.getItem(key) === path;
-      if (enabled) sessionStorage.setItem(key, path);
+      const key = "cede-review";
+      enabled ||= !home && sessionStorage.getItem(key) === "1";
+      if (enabled) sessionStorage.setItem(key, "1");
       else sessionStorage.removeItem(key);
     } catch { /* Navigation still works with storage blocked. */ }
     setStarted(enabled);
