@@ -236,3 +236,69 @@ for (const route of ["/en", "/en/explore", "/en/this-week", "/en/my-plan", "/en/
     expect(title.length).toBeGreaterThan(0);
   });
 }
+
+// --- 27–33. ReviewBoundary regression tests ---
+
+test.describe("ReviewBoundary", () => {
+  test("Direct /cede navigation activates review mode", async ({ page }) => {
+    await page.goto("/en/cede");
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBe("1");
+    const nav = page.locator("nav:visible");
+    await expect(nav.locator("a")).toHaveCount(4);
+  });
+
+  test("CEDE → Explore preserves review state", async ({ page }) => {
+    await page.goto("/en/cede");
+    const nav = page.locator("nav:visible");
+    await nav.getByText("Explore").click();
+    await expect(page).toHaveURL(/\/en\/explore/);
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBe("1");
+  });
+
+  test("Refresh preserves review via sessionStorage", async ({ page }) => {
+    await page.goto("/en/cede");
+    await page.locator("nav:visible").getByText("Explore").click();
+    await expect(page).toHaveURL(/\/en\/explore/);
+    await page.reload();
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBe("1");
+  });
+
+  test("Home navigation exits review mode", async ({ page }) => {
+    await page.goto("/en/cede");
+    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+    await page.goto("/en");
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBeNull();
+  });
+
+  test("Language switch preserves review structure", async ({ page }) => {
+    await page.goto("/en/cede");
+    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+    await page.goto("/es/cede");
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBe("1");
+    const nav = page.locator("nav:visible");
+    await expect(nav.locator("a")).toHaveCount(4);
+  });
+
+  test("Back/forward navigation retains review context", async ({ page }) => {
+    await page.goto("/en/cede");
+    await page.locator("nav:visible").getByText("Explore").click();
+    await expect(page).toHaveURL(/\/en\/explore/);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/cede/);
+    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+    await page.goForward();
+    await expect(page).toHaveURL(/\/en\/explore/);
+    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+  });
+
+  test("New tab direct to /explore without /cede has no review state", async ({ page }) => {
+    await page.goto("/en/explore");
+    const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
+    expect(storage).toBeNull();
+  });
+});
