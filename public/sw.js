@@ -1,6 +1,9 @@
-const CACHE_VERSION = "mal-v1";
+const CACHE_VERSION = "mal-v2";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
+const MAX_STATIC_ENTRIES = 150;
+const MAX_PAGES_ENTRIES = 30;
+const STATIC_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
 const PRECACHE_URLS = ["/offline.html"];
 
@@ -12,17 +15,28 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  const allowed = new Set([STATIC_CACHE, PAGES_CACHE]);
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => !key.startsWith(CACHE_VERSION))
+          .filter((key) => !allowed.has(key))
           .map((key) => caches.delete(key))
       )
     )
   );
   self.clients.claim();
 });
+
+async function trimCache(cacheName, maxEntries) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length > maxEntries) {
+    await Promise.all(
+      keys.slice(0, keys.length - maxEntries).map((k) => cache.delete(k))
+    );
+  }
+}
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -31,7 +45,8 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   if (url.protocol !== "https:" && url.protocol !== "http:") return;
 
-  // Static assets: cache-first
+  if (url.origin !== self.location.origin) return;
+
   if (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/icons/") ||
@@ -43,7 +58,10 @@ self.addEventListener("fetch", (event) => {
           (cached) =>
             cached ||
             fetch(request).then((response) => {
-              if (response.ok) cache.put(request, response.clone());
+              if (response.ok) {
+                cache.put(request, response.clone());
+                trimCache(STATIC_CACHE, MAX_STATIC_ENTRIES);
+              }
               return response;
             })
         )
@@ -52,7 +70,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Page navigations: network-first with offline fallback
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -61,6 +78,7 @@ self.addEventListener("fetch", (event) => {
             const clone = response.clone();
             caches.open(PAGES_CACHE).then((cache) => {
               cache.put(request, clone);
+              trimCache(PAGES_CACHE, MAX_PAGES_ENTRIES);
             });
           }
           return response;

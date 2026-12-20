@@ -25,18 +25,32 @@ interface PlanContextValue {
   getWhatsAppUrl: (
     lang: Locale,
     venues: Venue[],
-    preferences?: { dates?: string; guests?: string; notes?: string }
+    preferences?: { dates?: string; guests?: string; notes?: string; referrer?: string }
   ) => string;
 }
 
 const PlanContext = createContext<PlanContextValue | null>(null);
 
+function isValidPlanItem(item: unknown): item is PlanItem {
+  if (typeof item !== "object" || item === null) return false;
+  const obj = item as Record<string, unknown>;
+  return (
+    typeof obj.venueSlug === "string" &&
+    obj.venueSlug.length > 0 &&
+    obj.venueSlug.length <= 200 &&
+    typeof obj.addedAt === "number" &&
+    Number.isFinite(obj.addedAt)
+  );
+}
+
 function loadItems(): PlanItem[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
+    if (!raw || raw.length > 50_000) return [];
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
+    if (!Array.isArray(parsed)) return [];
+    const valid = parsed.filter(isValidPlanItem);
+    return valid.slice(0, 50);
   } catch {
     // localStorage unavailable or corrupt — start fresh
   }
@@ -178,7 +192,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
     (
       lang: Locale,
       venues: Venue[],
-      preferences?: { dates?: string; guests?: string; notes?: string }
+      preferences?: { dates?: string; guests?: string; notes?: string; referrer?: string }
     ) => {
       const h = messageHeaders[lang] || messageHeaders.en;
       const cats = categoryLabels[lang] || categoryLabels.en;
@@ -205,6 +219,9 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       }
       if (preferences?.notes) {
         lines.push("", `📝 ${preferences.notes}`);
+      }
+      if (preferences?.referrer) {
+        lines.push("", `🤝 Referred by: ${preferences.referrer}`);
       }
 
       lines.push("", h.closing);

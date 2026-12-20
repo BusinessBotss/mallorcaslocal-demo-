@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePlan } from "@/lib/plan-context";
 import { venues, CLOUDINARY_BASE } from "@/data/venues";
+import { approvedReferrers, referralLabels } from "@/data/referrals";
 import { VenueImage } from "@/components/ui/VenueImage";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
@@ -18,6 +19,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("");
   const [notes, setNotes] = useState("");
+  const [referrer, setReferrer] = useState("");
 
   if (itemCount === 0) {
     return (
@@ -63,10 +65,21 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
     }
   }
 
+  const refLabel = referralLabels[lang] || referralLabels.en;
+
+  const prefsLabels: Record<string, Record<string, string>> = {
+    preferences: { en: "Preferences", es: "Preferencias", de: "Präferenzen", fr: "Préférences", it: "Preferenze", ar: "التفضيلات", ru: "Предпочтения" },
+    dates: { en: "Preferred dates", es: "Fechas preferidas", de: "Bevorzugte Termine", fr: "Dates souhaitées", it: "Date preferite", ar: "التواريخ المفضلة", ru: "Предпочтительные даты" },
+    guests: { en: "Number of guests", es: "Número de invitados", de: "Anzahl der Gäste", fr: "Nombre d'invités", it: "Numero di ospiti", ar: "عدد الضيوف", ru: "Количество гостей" },
+    datesPlaceholder: { en: "e.g. Dec 15-20", es: "ej. 15-20 Dic", de: "z.B. 15.-20. Dez", fr: "ex. 15-20 déc.", it: "es. 15-20 Dic", ar: "مثال: 15-20 ديسمبر", ru: "напр. 15-20 дек" },
+    guestsPlaceholder: { en: "e.g. 2 adults", es: "ej. 2 adultos", de: "z.B. 2 Erwachsene", fr: "ex. 2 adultes", it: "es. 2 adulti", ar: "مثال: بالغين 2", ru: "напр. 2 взрослых" },
+  };
+
   const waUrl = getWhatsAppUrl(lang, venues, {
     dates: dates || undefined,
     guests: guests || undefined,
     notes: notes || undefined,
+    referrer: referrer || undefined,
   });
 
   return (
@@ -166,7 +179,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
       {/* Preferences */}
       <div className="bg-[var(--glass-bg)] border border-[var(--glass-border)] rounded-[var(--radius-xl)] p-5 mb-8">
         <h3 className="text-[var(--text-base)] font-semibold mb-4">
-          Preferences
+          {prefsLabels.preferences[lang] || "Preferences"}
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
           <div>
@@ -174,14 +187,14 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               htmlFor="plan-dates"
               className="block text-[var(--text-xs)] text-[var(--color-text-muted)] mb-1.5"
             >
-              Preferred dates
+              {prefsLabels.dates[lang] || "Preferred dates"}
             </label>
             <input
               id="plan-dates"
               type="text"
               value={dates}
               onChange={(e) => setDates(e.target.value)}
-              placeholder="e.g. Dec 15-20"
+              placeholder={prefsLabels.datesPlaceholder[lang] || "e.g. Dec 15-20"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
             />
           </div>
@@ -190,17 +203,38 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               htmlFor="plan-guests"
               className="block text-[var(--text-xs)] text-[var(--color-text-muted)] mb-1.5"
             >
-              Number of guests
+              {prefsLabels.guests[lang] || "Number of guests"}
             </label>
             <input
               id="plan-guests"
               type="text"
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              placeholder="e.g. 2 adults"
+              placeholder={prefsLabels.guestsPlaceholder[lang] || "e.g. 2 adults"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
             />
           </div>
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="plan-referrer"
+            className="block text-[var(--text-xs)] text-[var(--color-text-muted)] mb-1.5"
+          >
+            {refLabel.label}
+          </label>
+          <select
+            id="plan-referrer"
+            value={referrer}
+            onChange={(e) => setReferrer(e.target.value)}
+            className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] focus:border-[var(--color-gold)] focus:outline-none transition-colors appearance-none"
+          >
+            <option value="">{refLabel.placeholder}</option>
+            {approvedReferrers.map((r) => (
+              <option key={r.id} value={r.id}>
+                {r.displayName}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label
