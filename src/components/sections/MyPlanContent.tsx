@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePlan } from "@/lib/plan-context";
 import { venues, CLOUDINARY_BASE } from "@/data/venues";
-import { approvedReferrers, referralLabels } from "@/data/referrals";
 import { VenueImage } from "@/components/ui/VenueImage";
+import { ReferralSelector, getStoredReferral } from "@/components/ui/ReferralSelector";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -19,7 +19,6 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
   const [dates, setDates] = useState("");
   const [guests, setGuests] = useState("");
   const [notes, setNotes] = useState("");
-  const [referrer, setReferrer] = useState("");
 
   if (itemCount === 0) {
     return (
@@ -65,8 +64,6 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
     }
   }
 
-  const refLabel = referralLabels[lang] || referralLabels.en;
-
   const prefsLabels: Record<string, Record<string, string>> = {
     preferences: { en: "Preferences", es: "Preferencias", de: "Präferenzen", fr: "Préférences", it: "Preferenze", ar: "التفضيلات", ru: "Предпочтения" },
     dates: { en: "Preferred dates", es: "Fechas preferidas", de: "Bevorzugte Termine", fr: "Dates souhaitées", it: "Date preferite", ar: "التواريخ المفضلة", ru: "Предпочтительные даты" },
@@ -75,6 +72,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
     guestsPlaceholder: { en: "e.g. 2 adults", es: "ej. 2 adultos", de: "z.B. 2 Erwachsene", fr: "ex. 2 adultes", it: "es. 2 adulti", ar: "مثال: بالغين 2", ru: "напр. 2 взрослых" },
   };
 
+  const referrer = getStoredReferral();
   const waUrl = getWhatsAppUrl(lang, venues, {
     dates: dates || undefined,
     guests: guests || undefined,
@@ -193,7 +191,8 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               id="plan-dates"
               type="text"
               value={dates}
-              onChange={(e) => setDates(e.target.value)}
+              onChange={(e) => setDates(e.target.value.slice(0, 100))}
+              maxLength={100}
               placeholder={prefsLabels.datesPlaceholder[lang] || "e.g. Dec 15-20"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
             />
@@ -209,32 +208,15 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               id="plan-guests"
               type="text"
               value={guests}
-              onChange={(e) => setGuests(e.target.value)}
+              onChange={(e) => setGuests(e.target.value.slice(0, 50))}
+              maxLength={50}
               placeholder={prefsLabels.guestsPlaceholder[lang] || "e.g. 2 adults"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
             />
           </div>
         </div>
         <div className="mb-4">
-          <label
-            htmlFor="plan-referrer"
-            className="block text-[var(--text-xs)] text-[var(--color-text-muted)] mb-1.5"
-          >
-            {refLabel.label}
-          </label>
-          <select
-            id="plan-referrer"
-            value={referrer}
-            onChange={(e) => setReferrer(e.target.value)}
-            className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] focus:border-[var(--color-gold)] focus:outline-none transition-colors appearance-none"
-          >
-            <option value="">{refLabel.placeholder}</option>
-            {approvedReferrers.map((r) => (
-              <option key={r.id} value={r.id}>
-                {r.displayName}
-              </option>
-            ))}
-          </select>
+          <ReferralSelector lang={lang} />
         </div>
         <div>
           <label
@@ -246,7 +228,8 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
           <textarea
             id="plan-notes"
             value={notes}
-            onChange={(e) => setNotes(e.target.value)}
+            onChange={(e) => setNotes(e.target.value.slice(0, 500))}
+            maxLength={500}
             rows={3}
             className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors resize-none"
           />

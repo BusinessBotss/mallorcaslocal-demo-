@@ -21,24 +21,6 @@ interface GalleryContentProps {
   destinationPhotos?: DestinationPhoto[];
 }
 
-const DESTINATION_CATEGORY_LABELS: Record<string, Record<string, string>> = {
-  beach: { en: "Beaches", es: "Playas", de: "Strände", fr: "Plages", it: "Spiagge", ar: "شواطئ", ru: "Пляжи" },
-  sunset: { en: "Sunsets", es: "Atardeceres", de: "Sonnenuntergänge", fr: "Couchers de soleil", it: "Tramonti", ar: "غروب الشمس", ru: "Закаты" },
-  viewpoint: { en: "Viewpoints", es: "Miradores", de: "Aussichtspunkte", fr: "Points de vue", it: "Panorami", ar: "نقاط المشاهدة", ru: "Смотровые" },
-  sailing: { en: "Sailing", es: "Navegación", de: "Segeln", fr: "Voile", it: "Vela", ar: "إبحار", ru: "Парусный спорт" },
-  "hidden-gem": { en: "Hidden Gems", es: "Joyas ocultas", de: "Geheimtipps", fr: "Pépites cachées", it: "Gemme nascoste", ar: "جواهر مخفية", ru: "Скрытые жемчужины" },
-  nightscape: { en: "Nightscapes", es: "Nocturnos", de: "Nachtansichten", fr: "Nocturnes", it: "Notturni", ar: "مشاهد ليلية", ru: "Ночные пейзажи" },
-};
-
-const DESTINATION_CATEGORY_ICONS: Record<string, string> = {
-  beach: "🏖️",
-  sunset: "🌅",
-  viewpoint: "🏔️",
-  sailing: "⛵",
-  "hidden-gem": "💎",
-  nightscape: "🌙",
-};
-
 export function GalleryContent({
   lang,
   dict,
@@ -58,35 +40,19 @@ export function GalleryContent({
     (c) => c.key !== "explore" && c.key !== "events"
   );
 
-  const destinationCategoryKeys = useMemo(() => {
-    const keys = new Set(publishedPhotos.map((p) => p.category));
-    return Array.from(keys);
-  }, [publishedPhotos]);
-
   const galleryItems: GalleryItem[] = useMemo(() => {
     const venueItems: GalleryItem[] = venues
       .filter((v) => !activeCategory || v.category === activeCategory)
       .map((v) => ({ type: "venue" as const, venue: v }));
 
-    const photoItems: GalleryItem[] = publishedPhotos
-      .filter((p) => !activeCategory || p.category === activeCategory)
-      .map((p) => ({ type: "destination" as const, photo: p }));
+    if (activeCategory) return venueItems;
 
-    const merged: GalleryItem[] = [];
-    let vi = 0;
-    let pi = 0;
-    let count = 0;
-    while (vi < venueItems.length || pi < photoItems.length) {
-      if (count % 5 === 3 && pi < photoItems.length) {
-        merged.push(photoItems[pi++]);
-      } else if (vi < venueItems.length) {
-        merged.push(venueItems[vi++]);
-      } else if (pi < photoItems.length) {
-        merged.push(photoItems[pi++]);
-      }
-      count++;
-    }
-    return merged;
+    const photoItems: GalleryItem[] = publishedPhotos.map((p) => ({
+      type: "destination" as const,
+      photo: p,
+    }));
+
+    return [...venueItems, ...photoItems];
   }, [venues, publishedPhotos, activeCategory]);
 
   function getItemImageUrl(item: GalleryItem, width: number): string {
@@ -147,24 +113,6 @@ export function GalleryContent({
             }`}
           >
             {cat.icon} {cat.label[lang]}
-          </button>
-        ))}
-        {destinationCategoryKeys.map((key) => (
-          <button
-            key={`dest-${key}`}
-            role="tab"
-            aria-selected={activeCategory === key}
-            onClick={() =>
-              setActiveCategory(activeCategory === key ? null : key)
-            }
-            className={`flex-shrink-0 px-4 py-2.5 min-h-[44px] rounded-[var(--radius-full)] text-[var(--text-sm)] font-medium snap-start cursor-pointer border transition-colors ${
-              activeCategory === key
-                ? "bg-[var(--color-gold)] text-[var(--color-text-inverse)] border-transparent"
-                : "bg-transparent border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-gold)] hover:text-[var(--color-gold)]"
-            }`}
-          >
-            {DESTINATION_CATEGORY_ICONS[key] || "📷"}{" "}
-            {DESTINATION_CATEGORY_LABELS[key]?.[lang] || key}
           </button>
         ))}
       </div>

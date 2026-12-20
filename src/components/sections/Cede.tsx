@@ -33,6 +33,7 @@ import {
 } from "@/lib/cede-intent";
 import labels from "@/lib/cede-labels.json";
 import { whatsappLink } from "@/lib/constants";
+import { appendReferral } from "@/components/ui/ReferralSelector";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { AddToPlanButton } from "../ui/AddToPlanButton";
@@ -620,7 +621,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
               )}
               <p>{t.exact}</p>
               <a
-                href={whatsappLink([t.ask, summary].join("\n"))}
+                href={whatsappLink(appendReferral([t.ask, summary].join("\n")))}
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -661,12 +662,14 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <AddToPlanButton slug={detail.slug} dict={dict} />
                 <a
                   href={whatsappLink(
-                    [
-                      detail.whatsappMessage || t.ask + " · " + detail.name,
-                      summary,
-                    ]
-                      .filter(Boolean)
-                      .join("\n"),
+                    appendReferral(
+                      [
+                        detail.whatsappMessage || t.ask + " · " + detail.name,
+                        summary,
+                      ]
+                        .filter(Boolean)
+                        .join("\n"),
+                    ),
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
