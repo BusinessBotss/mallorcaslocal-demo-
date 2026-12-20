@@ -2,6 +2,7 @@ import { ReviewTools } from "@/components/layout/CedeReview";
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { venues, categories } from "@/data/venues";
+import { getPhotosByPlacement } from "@/data/destination-photos";
 import { ExploreContent } from "@/components/sections/ExploreContent";
 import { FooterSection } from "@/components/sections/FooterSection";
 
@@ -13,6 +14,7 @@ export default async function ExplorePage({
   const { lang } = await params;
   const locale = lang as Locale;
   const dict = await getDictionary(locale);
+  const explorePhotos = getPhotosByPlacement("explore");
 
   return (
     <>
@@ -33,6 +35,7 @@ export default async function ExplorePage({
             dict={dict}
             venues={venues}
             categories={categories}
+            destinationPhotos={explorePhotos}
           />
         </div>
       </div>

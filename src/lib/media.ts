@@ -41,7 +41,14 @@ export function cloudinaryUrl(
 const mediaRegistry: MediaItem[] = [];
 
 export function registerMedia(items: MediaItem[]): void {
-  mediaRegistry.push(...items);
+  for (const item of items) {
+    const idx = mediaRegistry.findIndex((m) => m.id === item.id);
+    if (idx >= 0) {
+      mediaRegistry[idx] = item;
+    } else {
+      mediaRegistry.push(item);
+    }
+  }
 }
 
 export function getVenueImages(slug: string): MediaItem[] {
