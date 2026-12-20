@@ -272,11 +272,14 @@ export const DISCOVERY_INTENTS = [
   },
 ];
 
-export function img(publicId: string, w = 800, h?: number): string {
+export function img(publicId: string, w = 800, h?: number, cloudName?: string): string {
   const transforms = h
     ? `w_${w},h_${h},c_fill,q_auto,f_auto`
     : `w_${w},q_auto,f_auto`;
-  return `${CLOUDINARY_BASE}/${transforms}/${publicId}`;
+  const base = cloudName
+    ? `https://res.cloudinary.com/${cloudName}/image/upload`
+    : CLOUDINARY_BASE;
+  return `${base}/${transforms}/${publicId}`;
 }
 
 export function getVenuesByCategory(category: string): PreviewVenue[] {
@@ -312,6 +315,7 @@ export interface HiddenGem {
   tagline: string;
   description: string;
   image: string;
+  cloudName?: string;
   collection: "beaches" | "mountains" | "sunsets" | "palma" | "restaurants";
 }
 
@@ -322,7 +326,8 @@ export const HIDDEN_GEMS: HiddenGem[] = [
     tagline: "A secluded turquoise cove",
     description:
       "One of Mallorca's most beautiful hidden beaches, tucked between dramatic cliffs with crystal-clear turquoise water. Arrive early for the best spots.",
-    image: "v1774300395/8_gf0yft.png",
+    image: "v1797797707/DC645AB5-246C-40DD-A069-2916400F193E-48BB5C06-315D-4BC0-938F-70EA2CFE45D1_gglckw.jpg",
+    cloudName: "dqje367sj",
     collection: "beaches",
   },
   {
@@ -331,7 +336,8 @@ export const HIDDEN_GEMS: HiddenGem[] = [
     tagline: "Where the mountains meet the sea",
     description:
       "A remote beach at the mouth of the Torrent de Pareis gorge, reached by one of the most spectacular drives in Europe.",
-    image: "v1774107981/6_iivrjt.png",
+    image: "v1797797558/IMG_7345_vneuah.jpg",
+    cloudName: "dqje367sj",
     collection: "mountains",
   },
   {
@@ -340,7 +346,8 @@ export const HIDDEN_GEMS: HiddenGem[] = [
     tagline: "The meeting point of the winds",
     description:
       "The dramatic northernmost point of Mallorca offers breathtaking cliff views, a historic lighthouse, and unforgettable sunsets.",
-    image: "v1774300401/15_rvbkq8.png",
+    image: "v1797797584/IMG_2397_sc6aem.jpg",
+    cloudName: "dqje367sj",
     collection: "sunsets",
   },
   {
@@ -349,7 +356,8 @@ export const HIDDEN_GEMS: HiddenGem[] = [
     tagline: "Palma's vibrant local quarter",
     description:
       "A colorful neighborhood in Palma filled with independent restaurants, rooftop bars, and a genuine local atmosphere away from the tourist crowds.",
-    image: "v1774372179/1-scaled.jpg_ag1v3h.webp",
+    image: "v1797797628/IMG_3190_bsfqjj.jpg",
+    cloudName: "dqje367sj",
     collection: "palma",
   },
 ];

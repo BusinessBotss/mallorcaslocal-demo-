@@ -45,10 +45,10 @@ const GROUP_CARDS = [
 ];
 
 const STEPS = [
-  { n: 1, label: "Discover", desc: "Browse experiences by category or group type" },
-  { n: 2, label: "Select", desc: "Pick activities for your perfect weekend" },
-  { n: 3, label: "Plan", desc: "Build your itinerary, we handle the rest" },
-  { n: 4, label: "Request", desc: "Confirm on request via WhatsApp" },
+  { n: 1, label: "Tell us", desc: "Share your dates, group size and what you're after" },
+  { n: 2, label: "We curate", desc: "A tailored itinerary from venues we know personally" },
+  { n: 3, label: "You choose", desc: "Adjust anything — add, swap or remove experiences" },
+  { n: 4, label: "We confirm", desc: "Reservations, logistics and timing handled for you" },
 ];
 
 export function GroupsScreen({
@@ -72,14 +72,14 @@ export function GroupsScreen({
       <div className="relative h-[400px] md:h-[500px]">
         <img
           src={img("v1774107981/6_iivrjt.png", 1920, 1040)}
-          alt="Group celebrations on the Mediterranean"
+          alt="Sunset boat on the Mediterranean coast"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to bottom, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.1) 30%, rgba(5,5,5,0.65) 70%, var(--color-bg) 100%)",
+              "linear-gradient(to bottom, rgba(5,5,5,0.35) 0%, rgba(5,5,5,0.08) 30%, rgba(5,5,5,0.6) 65%, var(--color-bg) 100%)",
           }}
         />
         <div className="absolute bottom-8 md:bottom-12 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
@@ -103,6 +103,15 @@ export function GroupsScreen({
           >
             Your perfect weekend starts here
           </TextEffect>
+          <p
+            className="text-[13px] md:text-[15px] mt-4 leading-relaxed max-w-[520px]"
+            style={{
+              fontFamily: "var(--font-body)",
+              color: "rgba(255,255,255,0.55)",
+            }}
+          >
+            Stag weekends, hen parties, birthdays — we coordinate with every venue so your group only has to show up.
+          </p>
         </div>
       </div>
 
@@ -177,7 +186,7 @@ export function GroupsScreen({
           viewOptions={{ once: true, margin: "-40px" }}
         >
           <div className="pb-8 md:pb-10">
-            <SectionHeader label="How it works" />
+            <SectionHeader label="Your concierge process" />
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 mt-4 md:mt-5">
               {STEPS.map((s, i) => (
                 <div key={s.n}>
@@ -261,7 +270,7 @@ export function GroupsScreen({
           viewOptions={{ once: true, margin: "-40px" }}
         >
           <div>
-            <SectionHeader label="Group Activities" />
+            <SectionHeader label="Popular with groups" />
             {/* Mobile: 2-col, Desktop: balanced grid */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 pb-6">
               {groupVenues.slice(0, 6).map((v) => (
@@ -289,7 +298,7 @@ export function GroupsScreen({
             viewOptions={{ once: true, margin: "-40px" }}
           >
             <div className="pb-6">
-              <SectionHeader label="More for your group" />
+              <SectionHeader label="Also worth considering" />
               <div
                 className="flex gap-3 md:gap-4 overflow-x-auto pb-4"
                 style={{ scrollbarWidth: "none" }}

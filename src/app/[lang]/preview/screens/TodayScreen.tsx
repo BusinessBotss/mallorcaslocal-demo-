@@ -284,7 +284,7 @@ export function TodayScreen({
                 className="relative rounded-2xl overflow-hidden group h-[200px]"
               >
                 <img
-                  src={img(gem.image, 800, 400)}
+                  src={img(gem.image, 800, 400, gem.cloudName)}
                   alt={gem.name}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
@@ -331,7 +331,7 @@ export function TodayScreen({
                 className="relative rounded-2xl overflow-hidden group h-[280px]"
               >
                 <img
-                  src={img(gem.image, 800, 560)}
+                  src={img(gem.image, 800, 560, gem.cloudName)}
                   alt={gem.name}
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   loading="lazy"

@@ -118,30 +118,32 @@ test.describe("Preview — Groups screen", () => {
     await expect(page.getByText("Hen Party")).toBeVisible();
   });
 
-  test("How it works steps render", async ({ page }) => {
+  test("Concierge process steps render", async ({ page }) => {
     await page.goto("/en/preview");
     await nav(page).getByRole("tab", { name: "Groups" }).click();
     const main = page.getByRole("main");
     await expect(
-      main.locator("p").filter({ hasText: "Discover" })
+      main.locator("p").filter({ hasText: "Tell us" })
     ).toBeVisible();
     await expect(
-      main.locator("p").filter({ hasText: "Select" })
+      main.locator("p").filter({ hasText: "We curate" })
     ).toBeVisible();
     await expect(
-      main.locator("p").filter({ hasText: "Plan" })
+      main.locator("p").filter({ hasText: "You choose" })
     ).toBeVisible();
     await expect(
-      page.getByText("Request", { exact: true })
+      main.locator("p").filter({ hasText: "We confirm" })
     ).toBeVisible();
   });
 
   test("Build Your Weekend button opens planner", async ({ page }) => {
     await page.goto("/en/preview");
     await nav(page).getByRole("tab", { name: "Groups" }).click();
-    await page.click('button:has-text("Build Your Weekend")');
+    const btn = page.locator('button:has-text("Build Your Weekend")');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
     await expect(page.getByText("What type of trip?")).toBeVisible();
-    await expect(page.getByText("Group size")).toBeVisible();
+    await expect(page.getByText("Group size", { exact: true })).toHaveCount(1);
   });
 });
 

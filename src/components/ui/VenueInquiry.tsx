@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { whatsappLink } from "@/lib/constants";
-import { ReferralSelector, appendReferral } from "@/components/ui/ReferralSelector";
+import { approvedReferrers, referralLabels } from "@/data/referrals";
 
 interface VenueInquiryProps {
   lang: Locale;
@@ -13,22 +13,35 @@ interface VenueInquiryProps {
 }
 
 export function VenueInquiry({ lang, dict, message }: VenueInquiryProps) {
-  const [href, setHref] = useState(() => whatsappLink(message));
+  const [referral, setReferral] = useState("");
 
-  useEffect(() => {
-    setHref(whatsappLink(appendReferral(message)));
-  }, [message]);
+  const buildHref = useCallback(() => {
+    if (!referral) return whatsappLink(message);
+    const name = approvedReferrers.find((r) => r.id === referral)?.displayName || referral;
+    return whatsappLink(`${message}\n🤝 Referred by: ${name}`);
+  }, [message, referral]);
 
-  function handleClick() {
-    setHref(whatsappLink(appendReferral(message)));
-  }
+  const labels = referralLabels[lang] || referralLabels.en;
 
   return (
     <div className="flex flex-col gap-4">
-      <ReferralSelector lang={lang} />
+      <label className="flex flex-col gap-1.5 text-[var(--text-sm)]">
+        <span className="text-[var(--color-text-muted)]">{labels.label}</span>
+        <select
+          value={referral}
+          onChange={(e) => setReferral(e.target.value)}
+          className="w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--glass-bg)] px-3 py-2.5 text-[var(--color-text-primary)] min-h-[44px]"
+        >
+          <option value="">{labels.placeholder}</option>
+          {approvedReferrers.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.displayName}
+            </option>
+          ))}
+        </select>
+      </label>
       <a
-        href={href}
-        onClick={handleClick}
+        href={buildHref()}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#25D366] text-white font-semibold rounded-[var(--radius-full)] text-[var(--text-sm)] no-underline transition-all duration-500 ease-[var(--ease-spring)] hover:brightness-110 hover:shadow-[0_0_30px_rgba(37,211,102,0.15)] active:scale-[0.98]"
