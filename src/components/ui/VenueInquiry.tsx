@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useCallback } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { whatsappLink } from "@/lib/constants";
 import { approvedReferrers, referralLabels } from "@/data/referrals";
+import { useDiscovery } from "@/lib/discovery-context";
 
 interface VenueInquiryProps {
   lang: Locale;
@@ -13,13 +14,18 @@ interface VenueInquiryProps {
 }
 
 export function VenueInquiry({ lang, dict, message }: VenueInquiryProps) {
-  const [referral, setReferral] = useState("");
+  const { referrer: referral, setReferrer: setReferral, dates, guestCount } = useDiscovery();
 
   const buildHref = useCallback(() => {
-    if (!referral) return whatsappLink(message);
-    const name = approvedReferrers.find((r) => r.id === referral)?.displayName || referral;
-    return whatsappLink(`${message}\n🤝 Referred by: ${name}`);
-  }, [message, referral]);
+    const parts = [message];
+    if (dates) parts.push(`\n📅 ${dates.arrival}${dates.departure ? ` – ${dates.departure}` : ""}`);
+    if (guestCount) parts.push(`👥 ${guestCount}`);
+    if (referral) {
+      const name = approvedReferrers.find((r) => r.id === referral)?.displayName || referral;
+      parts.push(`\n🤝 Referred by: ${name}`);
+    }
+    return whatsappLink(parts.join("\n"));
+  }, [message, referral, dates, guestCount]);
 
   const labels = referralLabels[lang] || referralLabels.en;
 

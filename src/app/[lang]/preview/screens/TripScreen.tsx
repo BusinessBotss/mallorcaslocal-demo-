@@ -13,12 +13,8 @@ import {
   formatCents,
 } from "@/lib/preview-data";
 import { WhatsAppCTA } from "@/components/preview/WhatsAppCTA";
-import {
-  saveTrip,
-  EXPENSE_STORAGE_KEY,
-  TRIP_DATES_KEY,
-  type TripDates,
-} from "@/components/preview/types";
+import { saveTrip, EXPENSE_STORAGE_KEY } from "@/components/preview/types";
+import { useDiscovery } from "@/lib/discovery-context";
 
 function loadExpenses(): ExpenseState {
   try {
@@ -31,24 +27,6 @@ function loadExpenses(): ExpenseState {
 function saveExpenses(state: ExpenseState) {
   try {
     localStorage.setItem(EXPENSE_STORAGE_KEY, JSON.stringify(state));
-  } catch {}
-}
-
-function loadDates(): TripDates | null {
-  try {
-    const raw = localStorage.getItem(TRIP_DATES_KEY);
-    if (raw) return JSON.parse(raw);
-  } catch {}
-  return null;
-}
-
-function saveDates(dates: TripDates | null) {
-  try {
-    if (dates) {
-      localStorage.setItem(TRIP_DATES_KEY, JSON.stringify(dates));
-    } else {
-      localStorage.removeItem(TRIP_DATES_KEY);
-    }
   } catch {}
 }
 
@@ -67,20 +45,17 @@ export function TripScreen({
 }) {
   const venues = trip.map(getVenue).filter(Boolean) as PreviewVenue[];
 
-  const [dates, setDates] = useState<TripDates | null>(null);
+  const discovery = useDiscovery();
+  const dates = discovery.dates;
+
   const [expState, setExpState] = useState<ExpenseState>(loadExpenses);
   const [showExpenses, setShowExpenses] = useState(false);
   const [addExpForm, setAddExpForm] = useState(false);
   const [newMember, setNewMember] = useState("");
 
-  useEffect(() => {
-    setDates(loadDates());
-  }, []);
-
-  const updateDates = useCallback((d: TripDates | null) => {
-    setDates(d);
-    saveDates(d);
-  }, []);
+  const updateDates = useCallback((d: { arrival: string; departure: string } | null) => {
+    discovery.setDates(d);
+  }, [discovery]);
 
   const addMember = useCallback(() => {
     const name = newMember.trim();

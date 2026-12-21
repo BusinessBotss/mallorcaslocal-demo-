@@ -270,6 +270,7 @@ test.describe("ReviewBoundary", () => {
     await page.goto("/en/cede");
     expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
     await page.goto("/en");
+    await page.waitForFunction(() => sessionStorage.getItem("cede-review") === null, null, { timeout: 5000 });
     const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
     expect(storage).toBeNull();
   });

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { locales, isRtl, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { PlanProvider } from "@/lib/plan-context";
+import { DiscoveryProvider } from "@/lib/discovery-context";
 import { Header } from "@/components/layout/Header";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { ServiceWorkerRegistration } from "@/components/pwa/ServiceWorkerRegistration";
@@ -55,6 +56,7 @@ export default async function LangLayout({
         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
       </head>
       <body className="safe-bottom">
+        <DiscoveryProvider>
         <PlanProvider>
           <ReviewBoundary>
           <Header lang={locale} dict={dict} />
@@ -63,6 +65,7 @@ export default async function LangLayout({
           <ServiceWorkerRegistration />
           </ReviewBoundary>
         </PlanProvider>
+        </DiscoveryProvider>
       </body>
     </html>
   );

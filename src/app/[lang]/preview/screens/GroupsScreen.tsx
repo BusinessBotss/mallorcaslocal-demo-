@@ -16,6 +16,7 @@ import { SectionHeader } from "@/components/preview/SectionHeader";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { WhatsAppCTA } from "@/components/preview/WhatsAppCTA";
 import type { Tab } from "@/components/preview/types";
+import { useDiscovery } from "@/lib/discovery-context";
 
 const GROUP_CARDS = [
   {
@@ -357,8 +358,11 @@ function WeekendPlanner({
   onVenue: (s: string) => void;
   onClose: () => void;
 }) {
-  const [groupType, setGroupType] = useState<GroupType>("stag");
-  const [groupSize, setGroupSize] = useState("6");
+  const discovery = useDiscovery();
+  const groupType = (discovery.groupType || "stag") as GroupType;
+  const groupSize = discovery.guestCount || "6";
+  const setGroupType = (t: GroupType) => discovery.setGroupType(t);
+  const setGroupSize = (s: string) => discovery.setGuestCount(s);
   const [selected, setSelected] = useState<string[]>([]);
 
   const toggleActivity = useCallback(

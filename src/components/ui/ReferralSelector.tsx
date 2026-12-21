@@ -1,16 +1,17 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { approvedReferrers, referralLabels } from "@/data/referrals";
-
-const STORAGE_KEY = "mal-referral";
+import { useDiscovery } from "@/lib/discovery-context";
 
 export function getStoredReferral(): string {
   try {
-    return typeof window !== "undefined"
-      ? localStorage.getItem(STORAGE_KEY) || ""
-      : "";
+    const raw = typeof window !== "undefined"
+      ? sessionStorage.getItem("mal-discovery")
+      : null;
+    if (!raw) return "";
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.referrer === "string" ? parsed.referrer : "";
   } catch {
     return "";
   }
@@ -24,19 +25,7 @@ export function appendReferral(message: string): string {
 }
 
 export function ReferralSelector({ lang }: { lang: Locale }) {
-  const [value, setValue] = useState("");
-
-  useEffect(() => {
-    setValue(getStoredReferral());
-  }, []);
-
-  function handleChange(v: string) {
-    setValue(v);
-    try {
-      if (v) localStorage.setItem(STORAGE_KEY, v);
-      else localStorage.removeItem(STORAGE_KEY);
-    } catch {}
-  }
+  const { referrer, setReferrer } = useDiscovery();
 
   const labels = referralLabels[lang] || referralLabels.en;
 
@@ -44,8 +33,8 @@ export function ReferralSelector({ lang }: { lang: Locale }) {
     <label className="flex flex-col gap-1.5 text-[var(--text-sm)]">
       <span className="text-[var(--color-text-muted)]">{labels.label}</span>
       <select
-        value={value}
-        onChange={(e) => handleChange(e.target.value)}
+        value={referrer}
+        onChange={(e) => setReferrer(e.target.value)}
         className="w-full rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--glass-bg)] px-3 py-2.5 text-[var(--color-text-primary)] min-h-[44px]"
       >
         <option value="">{labels.placeholder}</option>

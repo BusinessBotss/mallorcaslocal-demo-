@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePlan } from "@/lib/plan-context";
+import { useDiscovery } from "@/lib/discovery-context";
 import { venues, CLOUDINARY_BASE } from "@/data/venues";
 import { VenueImage } from "@/components/ui/VenueImage";
-import { ReferralSelector, getStoredReferral } from "@/components/ui/ReferralSelector";
+import { ReferralSelector } from "@/components/ui/ReferralSelector";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -16,9 +16,10 @@ interface MyPlanContentProps {
 
 export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
   const { items, removeItem, clearPlan, itemCount, getWhatsAppUrl } = usePlan();
-  const [dates, setDates] = useState("");
-  const [guests, setGuests] = useState("");
-  const [notes, setNotes] = useState("");
+  const discovery = useDiscovery();
+  const dates = discovery.dates ? `${discovery.dates.arrival} – ${discovery.dates.departure}` : "";
+  const guests = discovery.guestCount;
+  const notes = discovery.notes;
 
   if (itemCount === 0) {
     return (
@@ -72,12 +73,11 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
     guestsPlaceholder: { en: "e.g. 2 adults", es: "ej. 2 adultos", de: "z.B. 2 Erwachsene", fr: "ex. 2 adultes", it: "es. 2 adulti", ar: "مثال: بالغين 2", ru: "напр. 2 взрослых" },
   };
 
-  const referrer = getStoredReferral();
   const waUrl = getWhatsAppUrl(lang, venues, {
     dates: dates || undefined,
     guests: guests || undefined,
     notes: notes || undefined,
-    referrer: referrer || undefined,
+    referrer: discovery.referrer || undefined,
   });
 
   return (
@@ -191,7 +191,10 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               id="plan-dates"
               type="text"
               value={dates}
-              onChange={(e) => setDates(e.target.value.slice(0, 100))}
+              onChange={(e) => {
+                const v = e.target.value.slice(0, 100);
+                discovery.setDates(v ? { arrival: v, departure: "" } : null);
+              }}
               maxLength={100}
               placeholder={prefsLabels.datesPlaceholder[lang] || "e.g. Dec 15-20"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
@@ -208,7 +211,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
               id="plan-guests"
               type="text"
               value={guests}
-              onChange={(e) => setGuests(e.target.value.slice(0, 50))}
+              onChange={(e) => discovery.setGuestCount(e.target.value.slice(0, 50))}
               maxLength={50}
               placeholder={prefsLabels.guestsPlaceholder[lang] || "e.g. 2 adults"}
               className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors"
@@ -228,7 +231,7 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
           <textarea
             id="plan-notes"
             value={notes}
-            onChange={(e) => setNotes(e.target.value.slice(0, 500))}
+            onChange={(e) => discovery.setNotes(e.target.value.slice(0, 500))}
             maxLength={500}
             rows={3}
             className="w-full px-3 py-2.5 bg-[var(--color-bg-elevated)] border border-[var(--color-border)] rounded-[var(--radius-md)] text-[var(--text-sm)] text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)] focus:border-[var(--color-gold)] focus:outline-none transition-colors resize-none"
