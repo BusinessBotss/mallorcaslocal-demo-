@@ -75,7 +75,7 @@ export function JourneyDemo() {
               style={{
                 fontFamily: "var(--font-body)",
                 color: "var(--color-text-muted)",
-                fontWeight: 300,
+                fontWeight: 400,
               }}
             >
               {s.desc}
@@ -191,7 +191,7 @@ export function JourneyDemo() {
                 </p>
                 <p
                   className="text-[10px] leading-relaxed opacity-60 mt-2.5"
-                  style={{ fontFamily: "var(--font-body)", fontWeight: 300 }}
+                  style={{ fontFamily: "var(--font-body)", fontWeight: 400 }}
                 >
                   {selectedVenue.description.slice(0, 120)}...
                 </p>
@@ -330,7 +330,7 @@ export function JourneyDemo() {
             color: "var(--color-text-muted)",
             fontFamily: "var(--font-body)",
             fontStyle: "italic",
-            fontWeight: 300,
+            fontWeight: 400,
           }}
         >
           {step === 0

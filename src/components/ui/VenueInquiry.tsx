@@ -6,6 +6,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { whatsappLink } from "@/lib/constants";
 import { approvedReferrers, referralLabels } from "@/data/referrals";
 import { useDiscovery } from "@/lib/discovery-context";
+import { useInquiryReferrer } from "@/lib/inquiry-referrer";
 
 interface VenueInquiryProps {
   lang: Locale;
@@ -14,7 +15,8 @@ interface VenueInquiryProps {
 }
 
 export function VenueInquiry({ lang, dict, message }: VenueInquiryProps) {
-  const { referrer: referral, setReferrer: setReferral, dates, guestCount } = useDiscovery();
+  const { dates, guestCount } = useDiscovery();
+  const { referrer: referral, setReferrer: setReferral } = useInquiryReferrer();
 
   const buildHref = useCallback(() => {
     const parts = [message];

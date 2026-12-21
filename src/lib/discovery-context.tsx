@@ -16,7 +16,6 @@ export interface DiscoveryState {
   dates: { arrival: string; departure: string } | null;
   guestCount: string;
   groupType: string;
-  referrer: string;
   notes: string;
 }
 
@@ -24,15 +23,14 @@ interface DiscoveryContextValue extends DiscoveryState {
   setDates: (d: DiscoveryState["dates"]) => void;
   setGuestCount: (g: string) => void;
   setGroupType: (t: string) => void;
-  setReferrer: (r: string) => void;
   setNotes: (n: string) => void;
+  resetDiscovery: () => void;
 }
 
 const EMPTY: DiscoveryState = {
   dates: null,
   guestCount: "",
   groupType: "",
-  referrer: "",
   notes: "",
 };
 
@@ -53,7 +51,6 @@ function load(): DiscoveryState {
           : null,
       guestCount: typeof parsed.guestCount === "string" ? parsed.guestCount.slice(0, 50) : "",
       groupType: typeof parsed.groupType === "string" ? parsed.groupType.slice(0, 50) : "",
-      referrer: typeof parsed.referrer === "string" ? parsed.referrer.slice(0, 100) : "",
       notes: typeof parsed.notes === "string" ? parsed.notes.slice(0, 500) : "",
     };
   } catch {
@@ -92,12 +89,13 @@ export function DiscoveryProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, groupType: t.slice(0, 50) }));
   }, []);
 
-  const setReferrer = useCallback((r: string) => {
-    setState((prev) => ({ ...prev, referrer: r.slice(0, 100) }));
-  }, []);
-
   const setNotes = useCallback((n: string) => {
     setState((prev) => ({ ...prev, notes: n.slice(0, 500) }));
+  }, []);
+
+  const resetDiscovery = useCallback(() => {
+    setState({ ...EMPTY });
+    try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
   }, []);
 
   const value = useMemo<DiscoveryContextValue>(
@@ -106,10 +104,10 @@ export function DiscoveryProvider({ children }: { children: ReactNode }) {
       setDates,
       setGuestCount,
       setGroupType,
-      setReferrer,
       setNotes,
+      resetDiscovery,
     }),
-    [state, setDates, setGuestCount, setGroupType, setReferrer, setNotes]
+    [state, setDates, setGuestCount, setGroupType, setNotes, resetDiscovery]
   );
 
   return (

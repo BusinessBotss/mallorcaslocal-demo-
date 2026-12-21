@@ -34,6 +34,7 @@ import {
 import labels from "@/lib/cede-labels.json";
 import { whatsappLink } from "@/lib/constants";
 import { appendReferral } from "@/components/ui/ReferralSelector";
+import { useDiscovery } from "@/lib/discovery-context";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { AddToPlanButton } from "../ui/AddToPlanButton";
@@ -167,6 +168,7 @@ function Reel({
 
 export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const t = labels[lang];
+  const discovery = useDiscovery();
   const [state, setState] = useState(() => parseIntent());
   const [draft, setDraft] = useState("");
   const [active, setActive] = useState(false);
@@ -193,6 +195,23 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     const id = setInterval(() => setExample((i) => (i + 1) % 3), 4500);
     return () => clearInterval(id);
   }, [draft, typing, active, t]);
+  // Seed CEDE state from DiscoveryContext on mount (if user set values via My Plan)
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (seeded.current || active) return;
+    seeded.current = true;
+    setState((prev) => {
+      let next = prev;
+      if (discovery.guestCount) {
+        const n = parseInt(discovery.guestCount, 10);
+        if (n > 0 && Number.isSafeInteger(n)) next = edit(next, "participants", n);
+      }
+      if (discovery.groupType) next = edit(next, "group", discovery.groupType);
+      if (discovery.dates?.arrival) next = edit(next, "date", discovery.dates.arrival);
+      return next === prev ? prev : next;
+    });
+  }, [discovery.guestCount, discovery.groupType, discovery.dates, active]);
+
   const results = active ? recommend(offers, state, lang) : [];
   const [asked, setAsked] = useState<Field[]>(fields);
   const sectionNames = ["verified", "confirmation", "alternatives"] as const;
@@ -225,6 +244,11 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
   const summary = filled
     .map((k) => t[k] + " · " + (display(k) || "?"))
     .join("\n");
+  function syncToDiscovery(s: Discovery) {
+    if (s.participants !== null) discovery.setGuestCount(String(s.participants));
+    if (s.group) discovery.setGroupType(s.group);
+    if (s.date) discovery.setDates({ arrival: s.date, departure: "" });
+  }
   function search() {
     let next = draft === state.query ? state : parseIntent(draft);
     for (const key of fields) {
@@ -237,6 +261,7 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     }
     setAsked(unresolved(next));
     setState(next);
+    syncToDiscovery(next);
     setActive(true);
     setGuided(false);
     setFocus(null);
@@ -343,11 +368,13 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
     const base =
       draft !== state.query && draft.trim() ? parseIntent(draft) : state;
     const next = edit(base, "categories", [category]);
-    setState({
+    const final = {
       ...next,
       activity: "",
-      confidence: { ...next.confidence, activity: "unknown" },
-    });
+      confidence: { ...next.confidence, activity: "unknown" as const },
+    };
+    setState(final);
+    syncToDiscovery(final);
     setDraft(next.query);
     setActive(true);
     setFocus(null);
@@ -406,8 +433,10 @@ export function Cede({ lang, dict }: { lang: Locale; dict: Dictionary }) {
                 <button
                   key={q}
                   onClick={() => {
+                    const parsed = parseIntent(q);
                     setDraft(q);
-                    setState(parseIntent(q));
+                    setState(parsed);
+                    syncToDiscovery(parsed);
                     setExpanded(false);
                     setActive(true);
                     setGuided(false);

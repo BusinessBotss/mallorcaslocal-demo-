@@ -6,6 +6,8 @@ import { useDiscovery } from "@/lib/discovery-context";
 import { venues, CLOUDINARY_BASE } from "@/data/venues";
 import { VenueImage } from "@/components/ui/VenueImage";
 import { ReferralSelector } from "@/components/ui/ReferralSelector";
+import { useInquiryReferrer } from "@/lib/inquiry-referrer";
+import { approvedReferrers } from "@/data/referrals";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 
@@ -17,6 +19,7 @@ interface MyPlanContentProps {
 export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
   const { items, removeItem, clearPlan, itemCount, getWhatsAppUrl } = usePlan();
   const discovery = useDiscovery();
+  const { referrer } = useInquiryReferrer();
   const dates = discovery.dates ? `${discovery.dates.arrival} – ${discovery.dates.departure}` : "";
   const guests = discovery.guestCount;
   const notes = discovery.notes;
@@ -73,11 +76,14 @@ export function MyPlanContent({ lang, dict }: MyPlanContentProps) {
     guestsPlaceholder: { en: "e.g. 2 adults", es: "ej. 2 adultos", de: "z.B. 2 Erwachsene", fr: "ex. 2 adultes", it: "es. 2 adulti", ar: "مثال: بالغين 2", ru: "напр. 2 взрослых" },
   };
 
+  const referrerName = referrer
+    ? (approvedReferrers.find((r) => r.id === referrer)?.displayName || referrer)
+    : undefined;
   const waUrl = getWhatsAppUrl(lang, venues, {
     dates: dates || undefined,
     guests: guests || undefined,
     notes: notes || undefined,
-    referrer: discovery.referrer || undefined,
+    referrer: referrerName,
   });
 
   return (

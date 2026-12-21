@@ -164,7 +164,7 @@ export function VenueSheet({
           </p>
           <h2
             className="text-[30px] md:text-[34px] tracking-[-0.03em] leading-[1.05] mb-2"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
           >
             {venue.name}
           </h2>
@@ -184,7 +184,7 @@ export function VenueSheet({
             style={{
               fontFamily: "var(--font-body)",
               color: "var(--color-text-secondary)",
-              fontWeight: 300,
+              fontWeight: 400,
             }}
           >
             {venue.description}
@@ -273,7 +273,7 @@ export function VenueSheet({
             style={{
               fontFamily: "var(--font-body)",
               color: "var(--color-text-muted)",
-              fontWeight: 300,
+              fontWeight: 400,
             }}
           >
             Availability and pricing confirmed upon response

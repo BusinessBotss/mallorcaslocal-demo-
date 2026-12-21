@@ -42,7 +42,7 @@ export function EditorialFeature({
         </p>
         <h3
           className="text-[26px] md:text-[30px] text-white tracking-[-0.03em] leading-tight"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
+          style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
         >
           {headline}
         </h3>

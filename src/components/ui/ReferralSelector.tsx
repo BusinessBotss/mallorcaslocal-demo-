@@ -2,30 +2,21 @@
 
 import type { Locale } from "@/lib/i18n/config";
 import { approvedReferrers, referralLabels } from "@/data/referrals";
-import { useDiscovery } from "@/lib/discovery-context";
+import { useInquiryReferrer, getStoredInquiryReferrer } from "@/lib/inquiry-referrer";
 
 export function getStoredReferral(): string {
-  try {
-    const raw = typeof window !== "undefined"
-      ? sessionStorage.getItem("mal-discovery")
-      : null;
-    if (!raw) return "";
-    const parsed = JSON.parse(raw);
-    return typeof parsed?.referrer === "string" ? parsed.referrer : "";
-  } catch {
-    return "";
-  }
+  return getStoredInquiryReferrer();
 }
 
 export function appendReferral(message: string): string {
-  const ref = getStoredReferral();
+  const ref = getStoredInquiryReferrer();
   if (!ref) return message;
   const name = approvedReferrers.find((r) => r.id === ref)?.displayName || ref;
   return `${message}\n🤝 Referred by: ${name}`;
 }
 
 export function ReferralSelector({ lang }: { lang: Locale }) {
-  const { referrer, setReferrer } = useDiscovery();
+  const { referrer, setReferrer } = useInquiryReferrer();
 
   const labels = referralLabels[lang] || referralLabels.en;
 

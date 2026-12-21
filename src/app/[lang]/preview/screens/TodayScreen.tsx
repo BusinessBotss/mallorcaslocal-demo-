@@ -18,6 +18,7 @@ import {
   getVenue,
   getHiddenGems,
 } from "@/lib/preview-data";
+import { getPhotosByPlacement } from "@/data/destination-photos";
 import { SectionHeader } from "@/components/preview/SectionHeader";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { EditorialFeature } from "@/components/preview/EditorialFeature";
@@ -77,7 +78,7 @@ export function TodayScreen({
             delay={0.2}
             className="text-[42px] md:text-[64px] lg:text-[72px] leading-[0.96] tracking-[-0.04em] mb-4"
             as="h1"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
           >
             Discover more. Plan less.
           </TextEffect>
@@ -373,6 +374,68 @@ export function TodayScreen({
         </div>
       </InView>
 
+      {/* Destination Photography — editorial spread */}
+      <InView
+        variants={{
+          hidden: { opacity: 0, y: 24 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        viewOptions={{ once: true, margin: "-60px" }}
+      >
+        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+          <SectionHeader label="The island" />
+          <p
+            className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            Sunsets, hidden beaches, local viewpoints
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+            {getPhotosByPlacement("discover")
+              .concat(getPhotosByPlacement("explore").slice(0, 4))
+              .map((photo, i) => (
+                <div
+                  key={photo.id}
+                  className={`relative rounded-2xl overflow-hidden ${
+                    i === 0 ? "col-span-2 md:col-span-2 h-[220px] md:h-[280px]" : "h-[180px] md:h-[220px]"
+                  }`}
+                >
+                  <img
+                    src={`${photo.originalUrl.replace("/upload/", "/upload/w_800,h_600,c_fill,q_auto,f_auto/")}`}
+                    alt={photo.alt.en}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 50%, transparent 100%)",
+                    }}
+                  />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <p
+                      className="text-[13px] md:text-[14px] font-bold text-white tracking-tight"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {photo.title}
+                    </p>
+                    {photo.location && (
+                      <p
+                        className="text-[10px] opacity-50 mt-0.5"
+                        style={{ fontFamily: "var(--font-body)" }}
+                      >
+                        {photo.location}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div>
+      </InView>
+
       {/* Groups CTA — full width banner */}
       <InView
         variants={{
@@ -415,7 +478,7 @@ export function TodayScreen({
               </p>
               <h3
                 className="text-[26px] md:text-[36px] tracking-[-0.03em] text-white leading-tight"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
+                style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
               >
                 Plan your perfect weekend
               </h3>

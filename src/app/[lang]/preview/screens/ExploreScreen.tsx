@@ -4,6 +4,7 @@ import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { CATEGORIES, getVenuesByCategory } from "@/lib/preview-data";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
+import { getPhotosByPlacement } from "@/data/destination-photos";
 
 function balancedSpan(index: number, total: number): string {
   const remainder = total % 3;
@@ -31,26 +32,44 @@ export function ExploreScreen({
   toggle: (s: string) => void;
 }) {
   const venues = getVenuesByCategory(filter);
+  const heroPhoto = getPhotosByPlacement("explore").find((p) => p.category === "viewpoint");
 
   return (
-    <div className="pt-[max(16px,env(safe-area-inset-top,16px))] md:pt-4">
-      <div className="px-5 md:px-12 lg:px-16 pt-4 pb-5">
-        <TextEffect
-          per="word"
-          preset="fade-in-blur"
-          speedReveal={1.2}
-          className="text-[32px] md:text-[42px] tracking-[-0.03em] leading-tight mb-1"
-          as="h1"
-          style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
-        >
-          Explore Mallorca
-        </TextEffect>
-        <p
-          className="text-sm opacity-50"
-          style={{ fontFamily: "var(--font-body)" }}
-        >
-          All experiences on request
-        </p>
+    <div className="pt-0 md:pt-0">
+      {/* Hero — destination photo */}
+      <div className="relative h-[240px] md:h-[320px]">
+        {heroPhoto && (
+          <img
+            src={`${heroPhoto.originalUrl.replace("/upload/", "/upload/w_1600,h_640,c_fill,q_auto,f_auto/")}`}
+            alt={heroPhoto.alt.en}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        )}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(5,5,5,0.4) 0%, rgba(5,5,5,0.1) 30%, rgba(5,5,5,0.6) 65%, var(--color-bg) 100%)",
+          }}
+        />
+        <div className="absolute bottom-6 md:bottom-10 left-5 md:left-12 lg:left-16 right-5 md:right-12">
+          <TextEffect
+            per="word"
+            preset="fade-in-blur"
+            speedReveal={1.2}
+            className="text-[32px] md:text-[42px] tracking-[-0.03em] leading-tight mb-1"
+            as="h1"
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
+          >
+            Explore Mallorca
+          </TextEffect>
+          <p
+            className="text-sm opacity-50"
+            style={{ fontFamily: "var(--font-body)" }}
+          >
+            All experiences on request
+          </p>
+        </div>
       </div>
 
       {/* Filter chips */}

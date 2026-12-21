@@ -17,6 +17,7 @@ import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { WhatsAppCTA } from "@/components/preview/WhatsAppCTA";
 import type { Tab } from "@/components/preview/types";
 import { useDiscovery } from "@/lib/discovery-context";
+import { getPhotosByCategory } from "@/data/destination-photos";
 
 const GROUP_CARDS = [
   {
@@ -100,7 +101,7 @@ export function GroupsScreen({
             delay={0.15}
             className="text-[36px] md:text-[52px] leading-[0.96] tracking-[-0.04em]"
             as="h1"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
           >
             Your perfect weekend starts here
           </TextEffect>
@@ -323,6 +324,56 @@ export function GroupsScreen({
             </div>
           </InView>
         )}
+
+        {/* Destination photography — group-relevant scenes */}
+        <InView
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0 },
+          }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          viewOptions={{ once: true, margin: "-40px" }}
+        >
+          <div className="pb-6">
+            <SectionHeader label="The setting" />
+            <div
+              className="flex gap-3 overflow-x-auto pb-3"
+              style={{ scrollbarWidth: "none", scrollSnapType: "x mandatory" }}
+            >
+              {getPhotosByCategory("sailing")
+                .concat(getPhotosByCategory("beach").slice(0, 2))
+                .map((photo) => (
+                  <div
+                    key={photo.id}
+                    className="flex-shrink-0 w-[280px] md:w-[340px] relative h-[180px] md:h-[220px] rounded-2xl overflow-hidden"
+                    style={{ scrollSnapAlign: "start" }}
+                  >
+                    <img
+                      src={`${photo.originalUrl.replace("/upload/", "/upload/w_680,h_440,c_fill,q_auto,f_auto/")}`}
+                      alt={photo.alt.en}
+                      className="absolute inset-0 w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%)",
+                      }}
+                    />
+                    <div className="absolute bottom-3 left-3">
+                      <p
+                        className="text-[12px] font-bold text-white"
+                        style={{ fontFamily: "var(--font-display)" }}
+                      >
+                        {photo.title}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </div>
+        </InView>
 
         {/* WhatsApp CTA */}
         <InView

@@ -92,17 +92,17 @@ export default async function PartnersPage({
             className="text-[34px] md:text-[52px] lg:text-[60px] leading-[1.02] tracking-[-0.03em] mb-4 md:mb-5"
             style={{
               fontFamily: "var(--font-display)",
-              fontWeight: 200,
+              fontWeight: 800,
             }}
           >
             Put your venue in front of
             <br className="hidden md:block" />
-            <span style={{ fontWeight: 800 }}>international visitors</span>
+            <span style={{ fontWeight: 900 }}>international visitors</span>
           </h1>
           <p
             className="text-[15px] md:text-[17px] leading-relaxed max-w-[520px] mb-8"
             style={{
-              fontWeight: 300,
+              fontWeight: 400,
               color: "var(--color-text-secondary)",
             }}
           >
@@ -225,7 +225,7 @@ export default async function PartnersPage({
                   <p
                     className="text-[13px] mt-1.5 leading-relaxed"
                     style={{
-                      fontWeight: 300,
+                      fontWeight: 400,
                       color: "var(--color-text-secondary)",
                     }}
                   >
@@ -309,7 +309,7 @@ export default async function PartnersPage({
                     <p
                       className="text-[13px] leading-relaxed"
                       style={{
-                        fontWeight: 300,
+                        fontWeight: 400,
                         color: "var(--color-text-secondary)",
                       }}
                     >
@@ -356,7 +356,7 @@ export default async function PartnersPage({
           <p
             className="text-[14px] md:text-[15px] mb-10 md:mb-14 max-w-[520px] leading-relaxed"
             style={{
-              fontWeight: 300,
+              fontWeight: 400,
               color: "var(--color-text-secondary)",
             }}
           >
@@ -410,7 +410,7 @@ export default async function PartnersPage({
                     <p
                       className="text-[11px] leading-relaxed"
                       style={{
-                        fontWeight: 300,
+                        fontWeight: 400,
                         color: "var(--color-text-secondary)",
                       }}
                     >
@@ -473,7 +473,7 @@ export default async function PartnersPage({
                       <p
                         className="text-[13px] leading-relaxed"
                         style={{
-                          fontWeight: 300,
+                          fontWeight: 400,
                           color: "var(--color-text-secondary)",
                         }}
                       >
@@ -604,7 +604,7 @@ export default async function PartnersPage({
                 <p
                   className="text-[13px]"
                   style={{
-                    fontWeight: 300,
+                    fontWeight: 400,
                     color: "var(--color-text-secondary)",
                   }}
                 >
@@ -696,7 +696,7 @@ export default async function PartnersPage({
                 <p
                   className="text-[13px] leading-relaxed"
                   style={{
-                    fontWeight: 300,
+                    fontWeight: 400,
                     color: "var(--color-text-secondary)",
                   }}
                 >
@@ -743,7 +743,7 @@ export default async function PartnersPage({
           <p
             className="text-[14px] mb-10 md:mb-14 max-w-[460px]"
             style={{
-              fontWeight: 300,
+              fontWeight: 400,
               color: "var(--color-text-secondary)",
             }}
           >
@@ -827,7 +827,7 @@ export default async function PartnersPage({
             <p
               className="text-[14px] md:text-[16px] mb-8 leading-relaxed"
               style={{
-                fontWeight: 300,
+                fontWeight: 400,
                 color: "var(--color-text-secondary)",
               }}
             >
@@ -852,7 +852,7 @@ export default async function PartnersPage({
               className="mt-6 text-[12px]"
               style={{
                 color: "var(--color-text-muted)",
-                fontWeight: 300,
+                fontWeight: 400,
               }}
             >
               Or see how visitors experience the platform:{" "}
@@ -878,7 +878,7 @@ export default async function PartnersPage({
             className="text-[11px]"
             style={{
               color: "var(--color-text-muted)",
-              fontWeight: 300,
+              fontWeight: 400,
             }}
           >
             Mallorca as Local — Connecting premium Mediterranean venues with
