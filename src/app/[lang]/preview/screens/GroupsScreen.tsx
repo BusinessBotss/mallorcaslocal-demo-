@@ -100,7 +100,7 @@ export function GroupsScreen({
             delay={0.15}
             className="text-[36px] md:text-[52px] leading-[0.96] tracking-[-0.04em]"
             as="h1"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
           >
             Your perfect weekend starts here
           </TextEffect>

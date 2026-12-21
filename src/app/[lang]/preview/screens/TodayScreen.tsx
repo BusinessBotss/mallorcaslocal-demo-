@@ -77,7 +77,7 @@ export function TodayScreen({
             delay={0.2}
             className="text-[42px] md:text-[64px] lg:text-[72px] leading-[0.96] tracking-[-0.04em] mb-4"
             as="h1"
-            style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+            style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
           >
             Discover more. Plan less.
           </TextEffect>
@@ -415,7 +415,7 @@ export function TodayScreen({
               </p>
               <h3
                 className="text-[26px] md:text-[36px] tracking-[-0.03em] text-white leading-tight"
-                style={{ fontFamily: "var(--font-display)", fontWeight: 200 }}
+                style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}
               >
                 Plan your perfect weekend
               </h3>

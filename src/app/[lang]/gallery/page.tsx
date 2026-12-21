@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { venues, categories } from "@/data/venues";
-import { getPhotosByPlacement } from "@/data/destination-photos";
+import { getPublishedDestinationPhotos } from "@/data/destination-photos";
 import { GalleryContent } from "@/components/sections/GalleryContent";
 import { FooterSection } from "@/components/sections/FooterSection";
 
@@ -13,7 +13,7 @@ export default async function GalleryPage({
   const { lang } = await params;
   const locale = lang as Locale;
   const dict = await getDictionary(locale);
-  const galleryPhotos = getPhotosByPlacement("gallery");
+  const galleryPhotos = getPublishedDestinationPhotos();
 
   return (
     <>
