@@ -5,6 +5,7 @@ import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { CATEGORIES, getVenuesByCategory } from "@/lib/preview-data";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { getPhotosByPlacement } from "@/data/destination-photos";
+import StaggeredText from "@/components/react-bits/staggered-text";
 
 function balancedSpan(index: number, total: number): string {
   const remainder = total % 3;
@@ -53,16 +54,17 @@ export function ExploreScreen({
           }}
         />
         <div className="absolute bottom-6 md:bottom-10 left-5 md:left-12 lg:left-16 right-5 md:right-12">
-          <TextEffect
-            per="word"
-            preset="fade-in-blur"
-            speedReveal={1.2}
+          <StaggeredText
+            text="Explore Mallorca"
+            segmentBy="words"
+            direction="bottom"
+            blur
+            delay={70}
+            duration={0.6}
             className="text-[32px] md:text-[42px] tracking-[-0.03em] leading-tight mb-1"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
-          >
-            Explore Mallorca
-          </TextEffect>
+          />
           <p
             className="text-sm opacity-50"
             style={{ fontFamily: "var(--font-body)" }}

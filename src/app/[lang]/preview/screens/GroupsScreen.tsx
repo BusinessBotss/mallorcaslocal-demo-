@@ -5,6 +5,7 @@ import { UsersRound } from "lucide-react";
 import { TextEffect } from "@/components/motion-primitives/text-effect";
 import { AnimatedGroup } from "@/components/motion-primitives/animated-group";
 import { InView } from "@/components/motion-primitives/in-view";
+import StaggeredText from "@/components/react-bits/staggered-text";
 import {
   img,
   getGroupFriendly,
@@ -94,17 +95,18 @@ export function GroupsScreen({
           >
             Groups &amp; Celebrations
           </p>
-          <TextEffect
-            per="word"
-            preset="fade-in-blur"
-            speedReveal={1.1}
-            delay={0.15}
+          <StaggeredText
+            text="Your perfect weekend starts here"
+            segmentBy="words"
+            direction="bottom"
+            blur
+            delay={80}
+            duration={0.7}
+            staggerDirection="forward"
             className="text-[36px] md:text-[52px] leading-[0.96] tracking-[-0.04em]"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
-          >
-            Your perfect weekend starts here
-          </TextEffect>
+          />
           <p
             className="text-[13px] md:text-[15px] mt-4 leading-relaxed max-w-[520px]"
             style={{

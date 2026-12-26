@@ -22,6 +22,8 @@ import { getPhotosByPlacement } from "@/data/destination-photos";
 import { SectionHeader } from "@/components/preview/SectionHeader";
 import { ExperienceCard } from "@/components/preview/ExperienceCard";
 import { EditorialFeature } from "@/components/preview/EditorialFeature";
+import StaggeredText from "@/components/react-bits/staggered-text";
+import { ScrollStack, type ScrollStackItem } from "@/components/react-bits/scroll-stack";
 import type { Tab } from "@/components/preview/types";
 
 const HERO_IMG = "v1774300396/28_dwfybr.png";
@@ -71,17 +73,18 @@ export function TodayScreen({
           </TextShimmer>
         </div>
         <div className="absolute bottom-12 md:bottom-16 left-5 md:left-12 lg:left-16 right-5 md:right-12 max-w-[720px]">
-          <TextEffect
-            per="word"
-            preset="fade-in-blur"
-            speedReveal={1.1}
-            delay={0.2}
+          <StaggeredText
+            text="Discover more. Plan less."
+            segmentBy="words"
+            direction="bottom"
+            blur
+            delay={80}
+            duration={0.7}
+            staggerDirection="forward"
             className="text-[42px] md:text-[64px] lg:text-[72px] leading-[0.96] tracking-[-0.04em] mb-4"
             as="h1"
             style={{ fontFamily: "var(--font-display)", fontWeight: 800 }}
-          >
-            Discover more. Plan less.
-          </TextEffect>
+          />
           <motion.div
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
@@ -374,67 +377,42 @@ export function TodayScreen({
         </div>
       </InView>
 
-      {/* Destination Photography — editorial spread */}
-      <InView
-        variants={{
-          hidden: { opacity: 0, y: 24 },
-          visible: { opacity: 1, y: 0 },
-        }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        viewOptions={{ once: true, margin: "-60px" }}
-      >
-        <div className="px-5 md:px-12 lg:px-16 pt-20 pb-2">
+      {/* Destination Photography — scroll-stacking editorial */}
+      <div className="pt-20 pb-2">
+        <div className="px-5 md:px-12 lg:px-16 mb-6">
           <SectionHeader label="The island" />
           <p
-            className="text-[13px] opacity-40 -mt-3 mb-6 leading-relaxed"
+            className="text-[13px] opacity-40 -mt-3 mb-0 leading-relaxed"
             style={{ fontFamily: "var(--font-body)" }}
           >
             Sunsets, hidden beaches, local viewpoints
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-            {getPhotosByPlacement("discover")
-              .concat(getPhotosByPlacement("explore").slice(0, 4))
-              .map((photo, i) => (
-                <div
-                  key={photo.id}
-                  className={`relative rounded-2xl overflow-hidden ${
-                    i === 0 ? "col-span-2 md:col-span-2 h-[220px] md:h-[280px]" : "h-[180px] md:h-[220px]"
-                  }`}
-                >
-                  <img
-                    src={`${photo.originalUrl.replace("/upload/", "/upload/w_800,h_600,c_fill,q_auto,f_auto/")}`}
-                    alt={photo.alt.en}
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.15) 50%, transparent 100%)",
-                    }}
-                  />
-                  <div className="absolute bottom-3 left-3 right-3">
-                    <p
-                      className="text-[13px] md:text-[14px] font-bold text-white tracking-tight"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {photo.title}
-                    </p>
-                    {photo.location && (
-                      <p
-                        className="text-[10px] opacity-50 mt-0.5"
-                        style={{ fontFamily: "var(--font-body)" }}
-                      >
-                        {photo.location}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-          </div>
         </div>
-      </InView>
+        <ScrollStack
+          items={getPhotosByPlacement("discover")
+            .concat(getPhotosByPlacement("explore").slice(0, 4))
+            .slice(0, 5)
+            .map((photo): ScrollStackItem => ({
+              image: photo.originalUrl.replace(
+                "/upload/",
+                "/upload/w_1200,h_800,c_fill,q_auto,f_auto/"
+              ),
+              alt: photo.alt.en,
+              title: photo.title,
+              body: photo.location,
+            }))}
+          variant="stack"
+          theme="dark"
+          cardWidth={1100}
+          cardHeight={0.65}
+          borderRadius={16}
+          imageZoom={0.15}
+          showCounter
+          caption="overlay"
+          titleFont="var(--font-display)"
+          className="mx-auto"
+        />
+      </div>
 
       {/* Groups CTA — full width banner */}
       <InView
