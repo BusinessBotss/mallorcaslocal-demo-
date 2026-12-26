@@ -297,3 +297,18 @@ img {
   50% { transform: translateY(-6px); }
 }
 
+/* Concierge CTA gold glow */
+.concierge-cta-glow {
+  box-shadow: 0 0 30px rgba(201, 169, 110, 0.15), 0 0 60px rgba(201, 169, 110, 0.08);
+  animation: ctaGlow 3s ease-in-out infinite;
+}
+
+.concierge-cta-glow:hover {
+  box-shadow: 0 0 40px rgba(201, 169, 110, 0.3), 0 0 80px rgba(201, 169, 110, 0.15);
+}
+
+@keyframes ctaGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(201, 169, 110, 0.15), 0 0 60px rgba(201, 169, 110, 0.08); }
+  50% { box-shadow: 0 0 40px rgba(201, 169, 110, 0.25), 0 0 80px rgba(201, 169, 110, 0.12); }
+}
+

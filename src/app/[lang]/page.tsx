@@ -1,11 +1,10 @@
 import type { Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
-import { HeroSection } from "@/components/sections/HeroSection";
-import { CategoriesSection } from "@/components/sections/CategoriesSection";
-import { FeaturedSection } from "@/components/sections/FeaturedSection";
-import { HowItWorksSection } from "@/components/sections/HowItWorksSection";
-import { FooterSection } from "@/components/sections/FooterSection";
-import { SectionDivider } from "@/components/ui/SectionDivider";
+import { ConciergeHero } from "@/components/concierge/ConciergeHero";
+import { ConciergeServices } from "@/components/concierge/ConciergeServices";
+import { ConciergeGallery } from "@/components/concierge/ConciergeGallery";
+import { ConciergeHowItWorks } from "@/components/concierge/ConciergeHowItWorks";
+import { ConciergeContact } from "@/components/concierge/ConciergeContact";
 
 export default async function HomePage({
   params,
@@ -18,14 +17,11 @@ export default async function HomePage({
 
   return (
     <>
-      <HeroSection lang={locale} dict={dict} />
-      <SectionDivider />
-      <CategoriesSection lang={locale} dict={dict} />
-      <SectionDivider />
-      <FeaturedSection lang={locale} dict={dict} />
-      <SectionDivider />
-      <HowItWorksSection lang={locale} dict={dict} />
-      <FooterSection lang={locale} dict={dict} />
+      <ConciergeHero lang={locale} dict={dict} />
+      <ConciergeServices lang={locale} dict={dict} />
+      <ConciergeGallery lang={locale} dict={dict} />
+      <ConciergeHowItWorks lang={locale} dict={dict} />
+      <ConciergeContact lang={locale} dict={dict} />
     </>
   );
 }
