@@ -7,7 +7,7 @@ import {
   useEffect,
   useMemo,
   useState,
-  type ReactNode,
+  type ReactNode
 } from "react";
 import type { PlanItem, Venue } from "@/types";
 import type { Locale } from "@/lib/i18n/config";
@@ -68,32 +68,20 @@ function saveItems(items: PlanItem[]) {
 const messageHeaders: Record<Locale, { greeting: string; closing: string }> = {
   en: {
     greeting: "Hi! Here's my Mallorca plan:",
-    closing: "Please help me arrange these experiences!",
+    closing: "Please help me arrange these experiences!"
   },
   es: {
     greeting: "Hola! Aquí está mi plan para Mallorca:",
-    closing: "Por favor, ayúdame a organizar estas experiencias!",
+    closing: "Por favor, ayúdame a organizar estas experiencias!"
   },
   de: {
     greeting: "Hallo! Hier ist mein Mallorca-Plan:",
-    closing: "Bitte helfen Sie mir, diese Erlebnisse zu organisieren!",
-  },
-  fr: {
-    greeting: "Bonjour! Voici mon plan pour Majorque:",
-    closing: "Aidez-moi à organiser ces expériences s'il vous plaît!",
-  },
-  it: {
-    greeting: "Ciao! Ecco il mio piano per Maiorca:",
-    closing: "Per favore aiutatemi a organizzare queste esperienze!",
+    closing: "Bitte helfen Sie mir, diese Erlebnisse zu organisieren!"
   },
   ar: {
     greeting: "مرحبا! إليكم خطتي لمايوركا:",
-    closing: "ساعدوني في ترتيب هذه التجارب من فضلكم!",
-  },
-  ru: {
-    greeting: "Привет! Вот мой план по Майорке:",
-    closing: "Пожалуйста, помогите мне организовать эти впечатления!",
-  },
+    closing: "ساعدوني في ترتيب هذه التجارب من فضلكم!"
+  }
 };
 
 const categoryLabels: Record<Locale, Record<string, string>> = {
@@ -103,7 +91,7 @@ const categoryLabels: Record<Locale, Record<string, string>> = {
     nightlife: "Nightlife",
     experiences: "Experiences",
     explore: "Explore",
-    events: "Events",
+    events: "Events"
   },
   es: {
     "food-drinks": "Gastronomía",
@@ -111,7 +99,7 @@ const categoryLabels: Record<Locale, Record<string, string>> = {
     nightlife: "Vida Nocturna",
     experiences: "Experiencias",
     explore: "Explorar",
-    events: "Eventos",
+    events: "Eventos"
   },
   de: {
     "food-drinks": "Essen & Trinken",
@@ -119,23 +107,7 @@ const categoryLabels: Record<Locale, Record<string, string>> = {
     nightlife: "Nachtleben",
     experiences: "Erlebnisse",
     explore: "Entdecken",
-    events: "Events",
-  },
-  fr: {
-    "food-drinks": "Gastronomie",
-    "beach-clubs": "Beach Clubs",
-    nightlife: "Vie Nocturne",
-    experiences: "Expériences",
-    explore: "Explorer",
-    events: "Événements",
-  },
-  it: {
-    "food-drinks": "Cibo e Bevande",
-    "beach-clubs": "Beach Club",
-    nightlife: "Vita Notturna",
-    experiences: "Esperienze",
-    explore: "Esplorare",
-    events: "Eventi",
+    events: "Events"
   },
   ar: {
     "food-drinks": "مأكولات",
@@ -143,16 +115,8 @@ const categoryLabels: Record<Locale, Record<string, string>> = {
     nightlife: "الحياة الليلية",
     experiences: "تجارب",
     explore: "استكشاف",
-    events: "فعاليات",
-  },
-  ru: {
-    "food-drinks": "Еда и напитки",
-    "beach-clubs": "Пляжные клубы",
-    nightlife: "Ночная жизнь",
-    experiences: "Впечатления",
-    explore: "Исследовать",
-    events: "Мероприятия",
-  },
+    events: "فعاليات"
+  }
 };
 
 export function PlanProvider({ children }: { children: ReactNode }) {
@@ -239,7 +203,7 @@ export function PlanProvider({ children }: { children: ReactNode }) {
       clearPlan,
       isInPlan,
       itemCount: items.length,
-      getWhatsAppUrl,
+      getWhatsAppUrl
     }),
     [items, addItem, removeItem, clearPlan, isInPlan, getWhatsAppUrl]
   );

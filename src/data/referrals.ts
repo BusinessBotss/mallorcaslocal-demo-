@@ -20,10 +20,7 @@ export const referralLabels: Record<Locale, { label: string; placeholder: string
   en: { label: "Referred by", placeholder: "Select who referred you (optional)" },
   es: { label: "Referido por", placeholder: "Selecciona quién te refirió (opcional)" },
   de: { label: "Empfohlen von", placeholder: "Wer hat Sie empfohlen? (optional)" },
-  fr: { label: "Recommandé par", placeholder: "Qui vous a recommandé ? (optionnel)" },
-  it: { label: "Consigliato da", placeholder: "Chi ti ha consigliato? (opzionale)" },
   ar: { label: "بتوصية من", placeholder: "اختر من أوصاك (اختياري)" },
-  ru: { label: "По рекомендации", placeholder: "Кто вас направил? (необязательно)" },
 };
 
 export function getReferrerById(id: string): Referrer | undefined {

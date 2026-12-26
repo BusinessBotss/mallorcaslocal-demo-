@@ -7,9 +7,8 @@ import StaggeredText from "@/components/react-bits/staggered-text";
 import { conciergeImg, CONCIERGE_GALLERY, type ConciergeImage } from "@/data/concierge-gallery";
 import { whatsappLink } from "@/lib/constants";
 
-type ConciergeLocale = "en" | "es" | "de" | "ar";
-function localText(map: ConciergeImage["alt"], lang: string): string {
-  return map[lang as ConciergeLocale] ?? map.en;
+function localText(map: ConciergeImage["alt"], lang: Locale): string {
+  return map[lang] ?? map.en;
 }
 
 interface ConciergeHeroProps {

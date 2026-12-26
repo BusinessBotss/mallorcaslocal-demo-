@@ -25,15 +25,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Son Matias Beach with turquoise waters and sandy shore",
       es: "Playa de Son Matias con aguas turquesas y arena",
       de: "Strand Son Matias mit türkisem Wasser und Sandstrand",
-      fr: "Plage de Son Matias aux eaux turquoises et sable fin",
-      it: "Spiaggia di Son Matias con acque turchesi e sabbia",
-      ar: "شاطئ سون ماتياس بمياهه الفيروزية والرمال",
-      ru: "Пляж Сон Матиас с бирюзовой водой и песчаным берегом",
+      ar: "شاطئ سون ماتياس بمياهه الفيروزية والرمال"
     },
     category: "beach",
     placement: "explore",
     location: "Son Matias",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-002",
@@ -45,14 +42,11 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sunset through a natural rock arch over the Mediterranean",
       es: "Puesta de sol a través de un arco de roca natural sobre el Mediterráneo",
       de: "Sonnenuntergang durch einen natürlichen Felsbogen über dem Mittelmeer",
-      fr: "Coucher de soleil à travers une arche rocheuse naturelle sur la Méditerranée",
-      it: "Tramonto attraverso un arco di roccia naturale sul Mediterraneo",
-      ar: "غروب الشمس عبر قوس صخري طبيعي فوق البحر المتوسط",
-      ru: "Закат через природную каменную арку над Средиземным морем",
+      ar: "غروب الشمس عبر قوس صخري طبيعي فوق البحر المتوسط"
     },
     category: "viewpoint",
     placement: "discover",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-003",
@@ -64,15 +58,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sailing boat at sunset near Malgrats islands",
       es: "Velero al atardecer cerca de las islas Malgrats",
       de: "Segelboot bei Sonnenuntergang nahe der Malgrats-Inseln",
-      fr: "Voilier au coucher du soleil près des îles Malgrats",
-      it: "Barca a vela al tramonto vicino alle isole Malgrats",
-      ar: "قارب شراعي عند غروب الشمس بالقرب من جزر مالغراتس",
-      ru: "Парусник на закате у островов Мальгратс",
+      ar: "قارب شراعي عند غروب الشمس بالقرب من جزر مالغراتس"
     },
     category: "sailing",
     placement: "explore",
     location: "Malgrats",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-004",
@@ -84,14 +75,11 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Rocky coastal cliffs along the Mallorca shore",
       es: "Acantilados rocosos a lo largo de la costa de Mallorca",
       de: "Felsige Klippen entlang der Küste Mallorcas",
-      fr: "Falaises rocheuses le long du littoral de Majorque",
-      it: "Scogliere rocciose lungo la costa di Maiorca",
-      ar: "منحدرات صخرية على طول ساحل مايوركا",
-      ru: "Скалистые утёсы вдоль побережья Майорки",
+      ar: "منحدرات صخرية على طول ساحل مايوركا"
     },
     category: "viewpoint",
     placement: "explore",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-005",
@@ -103,14 +91,11 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "View of Ibiza from the Mallorca coast at sunset",
       es: "Vista de Ibiza desde la costa de Mallorca al atardecer",
       de: "Blick auf Ibiza von der Küste Mallorcas bei Sonnenuntergang",
-      fr: "Vue d'Ibiza depuis la côte de Majorque au coucher du soleil",
-      it: "Vista di Ibiza dalla costa di Maiorca al tramonto",
-      ar: "منظر إيبيزا من ساحل مايوركا عند غروب الشمس",
-      ru: "Вид на Ибицу с побережья Майорки на закате",
+      ar: "منظر إيبيزا من ساحل مايوركا عند غروب الشمس"
     },
     category: "viewpoint",
     placement: "explore",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-006",
@@ -122,15 +107,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Early morning sunrise over Magaluf",
       es: "Amanecer temprano sobre Magaluf",
       de: "Früher Sonnenaufgang über Magaluf",
-      fr: "Lever de soleil matinal sur Magaluf",
-      it: "Alba mattutina su Magaluf",
-      ar: "شروق الشمس المبكر فوق ماغالوف",
-      ru: "Ранний рассвет над Магалуфом",
+      ar: "شروق الشمس المبكر فوق ماغالوف"
     },
     category: "sunset",
     placement: "discover",
     location: "Magaluf",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-007",
@@ -142,15 +124,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Golden sunset over a bay with anchored sailboats",
       es: "Atardecer dorado sobre una bahía con veleros anclados",
       de: "Goldener Sonnenuntergang über einer Bucht mit verankerten Segelbooten",
-      fr: "Coucher de soleil doré sur une baie avec des voiliers ancrés",
-      it: "Tramonto dorato su una baia con barche a vela ancorate",
-      ar: "غروب شمس ذهبي فوق خليج مع قوارب شراعية راسية",
-      ru: "Золотой закат над бухтой с пришвартованными парусниками",
+      ar: "غروب شمس ذهبي فوق خليج مع قوارب شراعية راسية"
     },
     category: "sailing",
     placement: "gallery",
     location: "Palmanova",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-008",
@@ -162,15 +141,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Harbor marina with moored boats at dusk",
       es: "Puerto deportivo con barcos amarrados al anochecer",
       de: "Yachthafen mit festgemachten Booten in der Abenddämmerung",
-      fr: "Port de plaisance avec bateaux amarrés au crépuscule",
-      it: "Porto turistico con barche ormeggiate al crepuscolo",
-      ar: "ميناء مع قوارب راسية عند الغسق",
-      ru: "Марина с пришвартованными лодками в сумерках",
+      ar: "ميناء مع قوارب راسية عند الغسق"
     },
     category: "viewpoint",
     placement: "gallery",
     location: "Palmanova",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-009",
@@ -182,15 +158,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Santa Ponça coastline at sunset",
       es: "Costa de Santa Ponça al atardecer",
       de: "Küste von Santa Ponça bei Sonnenuntergang",
-      fr: "Côte de Santa Ponça au coucher du soleil",
-      it: "Costa di Santa Ponça al tramonto",
-      ar: "ساحل سانتا بونسا عند غروب الشمس",
-      ru: "Побережье Санта-Понса на закате",
+      ar: "ساحل سانتا بونسا عند غروب الشمس"
     },
     category: "sunset",
     placement: "gallery",
     location: "Santa Ponça",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-010",
@@ -202,15 +175,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sant Elm village and bay at sunset",
       es: "Pueblo y bahía de Sant Elm al atardecer",
       de: "Dorf und Bucht von Sant Elm bei Sonnenuntergang",
-      fr: "Village et baie de Sant Elm au coucher du soleil",
-      it: "Villaggio e baia di Sant Elm al tramonto",
-      ar: "قرية وخليج سانت إلم عند غروب الشمس",
-      ru: "Деревня и бухта Сант-Эльм на закате",
+      ar: "قرية وخليج سانت إلم عند غروب الشمس"
     },
     category: "viewpoint",
     placement: "explore",
     location: "Sant Elm",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-011",
@@ -222,15 +192,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Dique del Oeste breakwater in Palma at sunset",
       es: "Dique del Oeste en Palma al atardecer",
       de: "Dique del Oeste Wellenbrecher in Palma bei Sonnenuntergang",
-      fr: "Digue del Oeste à Palma au coucher du soleil",
-      it: "Diga del Oeste a Palma al tramonto",
-      ar: "حاجز ديكي ديل أوستي في بالما عند غروب الشمس",
-      ru: "Волнорез Дике-дель-Оэсте в Пальме на закате",
+      ar: "حاجز ديكي ديل أوستي في بالما عند غروب الشمس"
     },
     category: "viewpoint",
     placement: "gallery",
     location: "Palma",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-012",
@@ -242,15 +209,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "El Toro coastline bathed in golden sunset light",
       es: "Costa de El Toro bañada en luz dorada del atardecer",
       de: "Küste von El Toro im goldenen Sonnenuntergangslicht",
-      fr: "Côte d'El Toro baignée de lumière dorée du coucher de soleil",
-      it: "Costa di El Toro immersa nella luce dorata del tramonto",
-      ar: "ساحل إل تورو مغموراً بضوء غروب الشمس الذهبي",
-      ru: "Побережье Эль-Торо в золотом свете заката",
+      ar: "ساحل إل تورو مغموراً بضوء غروب الشمس الذهبي"
     },
     category: "sunset",
     placement: "gallery",
     location: "El Toro",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-013",
@@ -262,14 +226,11 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sunset viewed from a Mallorca road with the coast in the distance",
       es: "Atardecer visto desde una carretera de Mallorca con la costa al fondo",
       de: "Sonnenuntergang von einer Straße auf Mallorca mit Küste im Hintergrund",
-      fr: "Coucher de soleil vu depuis une route de Majorque avec la côte au loin",
-      it: "Tramonto visto da una strada di Maiorca con la costa in lontananza",
-      ar: "غروب الشمس من طريق في مايوركا مع الساحل في الأفق",
-      ru: "Закат с дороги на Майорке с побережьем вдали",
+      ar: "غروب الشمس من طريق في مايوركا مع الساحل في الأفق"
     },
     category: "sunset",
     placement: "gallery",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-014",
@@ -281,15 +242,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Punta Negra near Son Caliu at sunset",
       es: "Punta Negra cerca de Son Caliu al atardecer",
       de: "Punta Negra bei Son Caliu im Sonnenuntergang",
-      fr: "Punta Negra près de Son Caliu au coucher du soleil",
-      it: "Punta Negra vicino a Son Caliu al tramonto",
-      ar: "بونتا نيغرا بالقرب من سون كاليو عند غروب الشمس",
-      ru: "Пунта-Негра у Сон-Калиу на закате",
+      ar: "بونتا نيغرا بالقرب من سون كاليو عند غروب الشمس"
     },
     category: "hidden-gem",
     placement: "explore",
     location: "Punta Negra",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-015",
@@ -301,15 +259,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Magaluf Beach under night sky with lights reflected on water",
       es: "Playa de Magaluf bajo el cielo nocturno con luces reflejadas",
       de: "Strand von Magaluf bei Nacht mit Lichtreflexionen im Wasser",
-      fr: "Plage de Magaluf sous le ciel nocturne avec reflets lumineux",
-      it: "Spiaggia di Magaluf sotto il cielo notturno con luci riflesse",
-      ar: "شاطئ ماغالوف تحت سماء الليل مع أضواء منعكسة على الماء",
-      ru: "Пляж Магалуф ночью с отражением огней в воде",
+      ar: "شاطئ ماغالوف تحت سماء الليل مع أضواء منعكسة على الماء"
     },
     category: "nightscape",
     placement: "gallery",
     location: "Magaluf",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-016",
@@ -321,15 +276,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sa Dragonera island silhouetted against a vivid sunset",
       es: "Isla de Sa Dragonera silueteada contra un atardecer vívido",
       de: "Sa Dragonera Insel als Silhouette vor einem lebhaften Sonnenuntergang",
-      fr: "L'île de Sa Dragonera en silhouette contre un coucher de soleil vif",
-      it: "L'isola di Sa Dragonera in controluce al tramonto",
-      ar: "جزيرة سا دراغونيرا كظلال أمام غروب شمس حيّ",
-      ru: "Остров Са-Драгонера силуэтом на фоне яркого заката",
+      ar: "جزيرة سا دراغونيرا كظلال أمام غروب شمس حيّ"
     },
     category: "viewpoint",
     placement: "explore",
     location: "Sa Dragonera",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-017",
@@ -341,15 +293,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Panoramic view from El Toro viewpoint at sunset",
       es: "Vista panorámica desde el mirador de El Toro al atardecer",
       de: "Panoramablick vom Aussichtspunkt El Toro bei Sonnenuntergang",
-      fr: "Vue panoramique depuis le point de vue d'El Toro au coucher du soleil",
-      it: "Vista panoramica dal punto panoramico di El Toro al tramonto",
-      ar: "منظر بانورامي من نقطة مراقبة إل تورو عند غروب الشمس",
-      ru: "Панорамный вид со смотровой площадки Эль-Торо на закате",
+      ar: "منظر بانورامي من نقطة مراقبة إل تورو عند غروب الشمس"
     },
     category: "viewpoint",
     placement: "explore",
     location: "El Toro",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-018",
@@ -361,15 +310,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Cala Major shoreline illuminated at night",
       es: "Costa de Cala Major iluminada de noche",
       de: "Küste von Cala Major nachts beleuchtet",
-      fr: "Littoral de Cala Major illuminé la nuit",
-      it: "Litorale di Cala Major illuminato di notte",
-      ar: "شاطئ كالا ماجور مضاء في الليل",
-      ru: "Берег Кала-Мажор, освещённый ночью",
+      ar: "شاطئ كالا ماجور مضاء في الليل"
     },
     category: "nightscape",
     placement: "gallery",
     location: "Cala Major",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-019",
@@ -381,15 +327,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Son Marroig Ionic temple silhouetted against the sunset",
       es: "Templete jónico de Son Marroig silueteado contra el atardecer",
       de: "Ionischer Tempel von Son Marroig als Silhouette vor dem Sonnenuntergang",
-      fr: "Temple ionique de Son Marroig en silhouette au coucher du soleil",
-      it: "Tempietto ionico di Son Marroig in controluce al tramonto",
-      ar: "معبد سون ماروج الأيوني كظلال أمام غروب الشمس",
-      ru: "Ионический храм Сон-Марроч силуэтом на фоне заката",
+      ar: "معبد سون ماروج الأيوني كظلال أمام غروب الشمس"
     },
     category: "viewpoint",
     placement: "explore",
     location: "Son Marroig",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-020",
@@ -401,15 +344,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Straw beach umbrellas on a wooden pier at dusk",
       es: "Sombrillas de paja en un muelle de madera al anochecer",
       de: "Strohschirme auf einem Holzsteg in der Abenddämmerung",
-      fr: "Parasols en paille sur une jetée en bois au crépuscule",
-      it: "Ombrelloni di paglia su un molo in legno al crepuscolo",
-      ar: "مظلات شاطئ من القش على رصيف خشبي عند الغسق",
-      ru: "Соломенные зонтики на деревянном пирсе в сумерках",
+      ar: "مظلات شاطئ من القش على رصيف خشبي عند الغسق"
     },
     category: "sunset",
     placement: "gallery",
     location: "Magaluf",
-    publicationStatus: "published",
+    publicationStatus: "published"
   },
   {
     id: "mal-img-021",
@@ -421,15 +361,12 @@ export const destinationPhotos: DestinationPhoto[] = [
       en: "Sa Dragonera island at sunset",
       es: "Isla de Sa Dragonera al atardecer",
       de: "Insel Sa Dragonera bei Sonnenuntergang",
-      fr: "Île de Sa Dragonera au coucher du soleil",
-      it: "Isola di Sa Dragonera al tramonto",
-      ar: "جزيرة سا دراغونيرا عند غروب الشمس",
-      ru: "Остров Са-Драгонера на закате",
+      ar: "جزيرة سا دراغونيرا عند غروب الشمس"
     },
     category: "viewpoint",
     placement: "gallery",
     publicationStatus: "pending-duplicate",
-    duplicateOf: "mal-img-016",
+    duplicateOf: "mal-img-016"
   },
 ];
 

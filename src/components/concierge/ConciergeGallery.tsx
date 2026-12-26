@@ -11,9 +11,8 @@ import {
 import { InView } from "@/components/motion-primitives/in-view";
 import { conciergeImg, CONCIERGE_GALLERY, type ConciergeImage } from "@/data/concierge-gallery";
 
-type ConciergeLocale = "en" | "es" | "de" | "ar";
-function localText(map: ConciergeImage["alt"], lang: string): string {
-  return map[lang as ConciergeLocale] ?? map.en;
+function localText(map: ConciergeImage["alt"], lang: Locale): string {
+  return map[lang] ?? map.en;
 }
 
 interface ConciergeGalleryProps {
