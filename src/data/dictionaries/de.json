@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "title": "Mallorca as Local — Entdecke Mallorca wie ein Einheimischer",
+    "description": "Ausgewählte Erlebnisse, versteckte Juwelen und Insider-Empfehlungen für Mallorca"
+  },
+  "nav": {
+    "home": "Startseite",
+    "explore": "Entdecken",
+    "thisWeek": "Diese Woche",
+    "myPlan": "Mein Plan",
+    "community": "Community"
+  },
+  "hero": {
+    "tagline": "Entdecke Mallorca",
+    "headline": "Erlebe die Insel wie ein Einheimischer",
+    "subtitle": "Ausgewählte Erlebnisse, versteckte Juwelen und Insider-Empfehlungen — zusammengestellt von Menschen, die hier leben.",
+    "cta": "Jetzt Entdecken",
+    "secondary": "Diese Woche ansehen"
+  },
+  "categories": {
+    "food-drinks": "Essen & Trinken",
+    "beach-clubs": "Beach Clubs",
+    "nightlife": "Nachtleben",
+    "experiences": "Erlebnisse",
+    "explore": "Mallorca Entdecken",
+    "events": "Veranstaltungen"
+  },
+  "sections": {
+    "featured": "Empfohlene Erlebnisse",
+    "featuredSubtitle": "Handverlesen von Einheimischen, die die Insel am besten kennen",
+    "categories": "Wonach suchst du?",
+    "categoriesSubtitle": "Entdecke unsere kuratierten Kategorien",
+    "howItWorks": "So funktioniert's",
+    "discover": "Entdecken",
+    "discoverDesc": "Stöbere durch unsere Auswahl an lokalen Erlebnissen, Locations und versteckten Juwelen.",
+    "select": "Auswählen",
+    "selectDesc": "Füge deine Favoriten zu Mein Plan hinzu — dein persönlicher Mallorca-Reiseplan.",
+    "request": "Anfragen",
+    "requestDesc": "Sende deinen Plan per WhatsApp und wir helfen dir, alles zu organisieren.",
+    "localApproved": "Von Einheimischen empfohlen",
+    "localApprovedSubtitle": "Jede Empfehlung wird von unserem lokalen Team geprüft"
+  },
+  "venue": {
+    "onRequest": "Auf Anfrage",
+    "addToPlan": "Zu Mein Plan hinzufügen",
+    "removeFromPlan": "Aus dem Plan entfernen",
+    "inYourPlan": "In deinem Plan",
+    "requestViaWhatsapp": "Per WhatsApp anfragen",
+    "viewDetails": "Details ansehen",
+    "location": "Standort",
+    "tags": "Tags"
+  },
+  "plan": {
+    "title": "Mein Plan",
+    "empty": "Dein Plan ist leer",
+    "emptyDesc": "Stöbere durch unsere Erlebnisse und füge deine Favoriten hier hinzu. Wenn du bereit bist, sende deinen Plan per WhatsApp.",
+    "startExploring": "Jetzt Entdecken",
+    "sendViaWhatsapp": "Plan per WhatsApp senden",
+    "disclaimer": "Eine per WhatsApp gesendete Anfrage stellt keine bestätigte Buchung dar. Unser Team wird dir Verfügbarkeit und Details mitteilen.",
+    "items": "Einträge",
+    "clear": "Plan leeren",
+    "note": "Notiz hinzufügen..."
+  },
+  "common": {
+    "viewAll": "Alle ansehen",
+    "learnMore": "Mehr erfahren",
+    "back": "Zurück",
+    "close": "Schließen",
+    "loading": "Wird geladen...",
+    "comingSoon": "Demnächst",
+    "share": "Teilen"
+  },
+  "footer": {
+    "tagline": "Dein lokaler Guide für die besten Erlebnisse auf Mallorca",
+    "contact": "Kontakt",
+    "legal": "Rechtliches",
+    "terms": "Allgemeine Geschäftsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "cookies": "Cookie-Richtlinie",
+    "booking": "Buchungsbedingungen",
+    "disclaimer": "Eine per WhatsApp gesendete Anfrage stellt keine bestätigte Buchung dar.",
+    "copyright": "© {year} Mallorca as Local. Alle Rechte vorbehalten."
+  },
+  "weekly": {
+    "title": "Mallorca Weekly",
+    "subtitle": "Dein wöchentlicher Guide für die Insel",
+    "featuredEpisode": "Aktuelle Folge",
+    "noEpisode": "Diese Woche noch keine Folge",
+    "noEpisodeDesc": "Unser Team bereitet die Empfehlungen dieser Woche vor. Schau bald wieder vorbei.",
+    "highlights": "Highlights der Woche",
+    "noHighlights": "Highlights folgen bald",
+    "whatsOn": "Was ist los",
+    "noEvents": "Keine Events diese Woche geplant",
+    "noEventsDesc": "Events werden wöchentlich von unserem lokalen Team kuratiert und verifiziert.",
+    "addToPlan": "Zum Plan hinzufügen",
+    "watchNow": "Jetzt ansehen",
+    "previousEpisodes": "Frühere Folgen",
+    "noPreviousEpisodes": "Noch keine früheren Folgen verfügbar",
+    "filmingLocation": "Gedreht in",
+    "duration": "Dauer",
+    "communities": "Tritt deiner Community bei",
+    "communitiesDesc": "Verbinde dich mit Besuchern die deine Sprache sprechen",
+    "buildPlan": "Erstelle deinen Mallorca Plan",
+    "buildPlanDesc": "Speichere Aktivitäten die du hier entdeckst in deinem persönlichen Plan",
+    "viewPlan": "Meinen Plan ansehen",
+    "min": "Min"
+  }
+}
