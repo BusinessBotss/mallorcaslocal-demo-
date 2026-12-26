@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# This site is a single static index.html. These values override the Next.js
+# build settings stored on the Netlify project.
+[build]
+  command = "echo 'Static site: nothing to build'"
+  publish = "."
+
+# The Next.js runtime is installed on the project and fails any build that has
+# no Next.js output. Remove this if the site is ever migrated to Next.js.
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
