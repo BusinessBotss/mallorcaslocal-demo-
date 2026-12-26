@@ -366,6 +366,55 @@ export function getHiddenGems(): HiddenGem[] {
   return HIDDEN_GEMS;
 }
 
+export interface Collection {
+  id: string;
+  name: string;
+  image: string;
+}
+
+export const COLLECTIONS: Collection[] = [
+  {
+    id: "hidden-beaches",
+    name: "Hidden Beaches",
+    image: "v1774300401/36_slsjr4.png",
+  },
+  {
+    id: "mountain",
+    name: "Mountain Spots",
+    image: "v1774372350/IMG_0865_2_e1vrii.heic",
+  },
+  {
+    id: "sunset",
+    name: "Sunset Spots",
+    image: "v1774372685/25C5332F-2027-4A9D-A685-912D9C01EAF7_lh7dna.jpg",
+  },
+  {
+    id: "palma",
+    name: "Palma City",
+    image: "v1774300268/52_tfltdz.jpg",
+  },
+  {
+    id: "restaurants",
+    name: "Restaurants",
+    image: "v1774300331/__-_2026-02-28T111918.026_syiynn.jpg",
+  },
+];
+
+export interface Partner {
+  name: string;
+  logo: string;
+}
+
+export const PARTNERS: Partner[] = [
+  { name: "MCP", logo: "v1774302013/44_ynjvv7.png" },
+  { name: "Sea Moments", logo: "v1774302017/45_t8pli3.png" },
+  { name: "Panama Jack", logo: "v1774302013/40_uhkdnr.png" },
+  { name: "Red Lion", logo: "v1774302013/41_aar27l.png" },
+  { name: "BCM", logo: "v1774302013/42_yb023k.png" },
+  { name: "Gringos", logo: "v1774302013/39_il5qvv.png" },
+  { name: "Social Club", logo: "v1774302014/43_vwzc9y.png" },
+];
+
 export interface ExpenseEntry {
   id: string;
   description: string;
