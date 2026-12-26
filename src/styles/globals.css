@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+html {
+  scroll-behavior: smooth;
+}
+
 /*
   Mallorca as Local — Soft Editorial Design System
   Apple-inspired dark layout with generous spacing,

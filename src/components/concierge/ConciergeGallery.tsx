@@ -38,7 +38,7 @@ export function ConciergeGallery({ lang, dict }: ConciergeGalleryProps) {
   const images = getGalleryImages();
 
   return (
-    <section className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)]">
+    <section id="experience" className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)]">
       <div className="max-w-6xl mx-auto px-[var(--gutter)]">
         <InView
           variants={{

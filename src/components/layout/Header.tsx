@@ -29,37 +29,31 @@ export function Header({ lang, dict }: HeaderProps) {
           <span className="text-[var(--text-lg)] font-bold text-[var(--color-gold)] font-[var(--font-display)] tracking-tight">
             Mallorca
           </span>
-          <span className="text-[var(--text-xs)] text-[var(--color-text-muted)] font-medium tracking-[0.15em] uppercase">
-            as Local
+          <span className="hidden sm:inline text-[var(--text-xs)] text-[var(--color-text-muted)] font-medium tracking-[0.15em] uppercase">
+            Private Concierge
           </span>
         </Link>
 
-        {/* Desktop nav — clean, spaced */}
+        {/* Desktop nav — concierge anchor links */}
         {discovery ? <ReviewNav lang={lang} dict={dict} /> : <nav className="hidden md:flex items-center gap-8">
-          <Link
-            href={`/${lang}`}
-            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+          <a
+            href="#services"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-xs)] tracking-[0.1em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
-            {dict.nav.home}
-          </Link>
-          <Link
-            href={`/${lang}/explore`}
-            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            {dict.concierge.services}
+          </a>
+          <a
+            href="#experience"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-xs)] tracking-[0.1em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
-            {dict.nav.explore}
-          </Link>
-          <Link
-            href={`/${lang}/this-week`}
-            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
+            {dict.concierge.experience}
+          </a>
+          <a
+            href="#contact"
+            className="py-2 min-h-[44px] flex items-center text-[var(--text-xs)] tracking-[0.1em] uppercase text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
           >
-            {dict.nav.thisWeek}
-          </Link>
-          <Link
-            href={`/${lang}/my-plan`}
-            className="py-2 min-h-[44px] flex items-center text-[var(--text-sm)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors duration-300 no-underline"
-          >
-            {dict.nav.myPlan}
-          </Link>
+            {dict.concierge.contactTitle}
+          </a>
         </nav>}
 
         {/* Language picker */}

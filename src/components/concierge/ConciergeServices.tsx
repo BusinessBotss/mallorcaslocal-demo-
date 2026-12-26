@@ -37,7 +37,7 @@ export function ConciergeServices({ dict }: ConciergeServicesProps) {
   const c = dict.concierge;
 
   return (
-    <section className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)] px-[var(--gutter)]">
+    <section id="services" className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)] px-[var(--gutter)]">
       <div className="max-w-6xl mx-auto">
         <InView
           variants={{

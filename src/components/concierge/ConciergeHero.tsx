@@ -18,7 +18,7 @@ interface ConciergeHeroProps {
 }
 
 const HERO_IMG = CONCIERGE_GALLERY.find(
-  (img) => img.id === "cg-016"
+  (img) => img.id === "cg-033"
 )!;
 
 export function ConciergeHero({ lang, dict }: ConciergeHeroProps) {

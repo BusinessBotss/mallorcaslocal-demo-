@@ -74,6 +74,9 @@ export function BottomNav({ lang, dict }: BottomNavProps) {
   const {active} = useReview();
   if (active) return <ReviewNav mobile lang={lang} dict={dict} />;
 
+  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
+  if (isHome) return null;
+
   function isActive(href: string): boolean {
     const fullPath = `/${lang}${href}`;
     if (href === "") return pathname === `/${lang}` || pathname === `/${lang}/`;

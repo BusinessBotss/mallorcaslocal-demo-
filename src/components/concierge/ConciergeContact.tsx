@@ -15,7 +15,7 @@ export function ConciergeContact({ lang, dict }: ConciergeContactProps) {
   const year = new Date().getFullYear();
 
   return (
-    <section className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)] px-[var(--gutter)]">
+    <section id="contact" className="py-[var(--section-gap)] md:py-[var(--section-gap-lg)] px-[var(--gutter)]">
       <div className="max-w-3xl mx-auto text-center">
         <InView
           variants={{
@@ -28,7 +28,7 @@ export function ConciergeContact({ lang, dict }: ConciergeContactProps) {
           <p className="text-[var(--text-xs)] tracking-[0.3em] uppercase text-[var(--color-gold)] mb-6 font-medium">
             {c.contactTitle}
           </p>
-          <h2 className="text-[var(--text-3xl)] md:text-[var(--text-5xl)] font-extralight leading-[1.05] tracking-[-0.03em] font-[var(--font-display)] text-[var(--color-text-primary)] mb-6">
+          <h2 className="text-[var(--text-2xl)] md:text-[var(--text-3xl)] font-light leading-[1.1] tracking-[-0.02em] font-[var(--font-display)] text-[var(--color-text-primary)] mb-6">
             {c.contactSubtitle}
           </h2>
           <p className="text-[var(--text-base)] text-[var(--color-text-secondary)] mb-10 max-w-lg mx-auto leading-relaxed">
