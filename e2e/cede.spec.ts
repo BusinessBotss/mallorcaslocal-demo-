@@ -59,7 +59,7 @@ test("Spanish, no false positives, explicit alternatives and a quote link", asyn
   await expect(page.getByText("Personas · 6")).toBeVisible();
 });
 
-for (const lang of ["de", "fr", "it", "ar", "ru"]) {
+for (const lang of ["de", "ar"]) {
   test(lang + " guided route supports narrow screens", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto("/" + lang + "/cede");

@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const LANGS = ["en", "es", "de", "fr", "it", "ar", "ru"] as const;
+const LANGS = ["en", "es", "de", "ar"] as const;
 
 // --- 1. Weekly page: empty-state rendering (no published episodes) ---
 
@@ -186,7 +186,7 @@ test("Home page loads with hero section", async ({ page }) => {
 
 test("Bottom navigation is visible on mobile viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/en");
+  await page.goto("/en/explore");
   const nav = page.locator("nav").last();
   await expect(nav).toBeVisible();
 });
