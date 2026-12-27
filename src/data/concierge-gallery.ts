@@ -50,8 +50,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-003",
     publicId: "IMG_1885_q7ogvb",
-    title: { en: "Nikki Beach Magaluf", es: "Nikki Beach Magaluf", de: "Nikki Beach Magaluf", ar: "Nikki Beach Magaluf" },
-    alt: { en: "Nikki Beach club atmosphere in Magaluf", es: "Nikki Beach Magaluf", de: "Strandclub in Magaluf", ar: "نادي شاطئي في Magaluf" },
+    title: { en: "Nikki Beach Magaluf", es: "Nikki Beach Magaluf", de: "Nikki Beach Magaluf", ar: "نيكي بيتش ماغالوف" },
+    alt: { en: "Nikki Beach club atmosphere in Magaluf", es: "Nikki Beach Magaluf", de: "Strandclub-Atmosphäre im Nikki Beach Magaluf", ar: "أجواء نادي الشاطئ في نيكي بيتش ماغالوف" },
     location: "Magaluf",
     category: "beach-club",
     use: "destination",
@@ -59,7 +59,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-004",
     publicId: "IMG_8606_2_isokvy",
-    title: { en: "Camp de Mar", es: "Camp de Mar", de: "Camp de Mar", ar: "Camp de Mar" },
+    title: { en: "Camp de Mar", es: "Camp de Mar", de: "Nikki Beach Magaluf", ar: "نيكي بيتش ماغالوف" },
     alt: { en: "Pristine beach at Camp de Mar", es: "Camp de Mar", de: "Strand in Camp de Mar", ar: "شاطئ في Camp de Mar" },
     location: "Camp de Mar",
     category: "beach",
@@ -122,8 +122,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-011",
     publicId: "IMG_2026_qnydo0",
-    title: { en: "Portals Vells Cove", es: "Cala de Portals Vells", de: "Portals Vells Cove", ar: "Portals Vells Cove" },
-    alt: { en: "Hidden cove at Portals Vells with turquoise water", es: "Cala de Portals Vells", de: "Geheimtipp in Portals Vells", ar: "جوهرة مخفية في Portals Vells" },
+    title: { en: "Portals Vells Cove", es: "Cala de Portals Vells", de: "Bucht von Portals Vells", ar: "خليج بورتالس فيلز" },
+    alt: { en: "Hidden cove at Portals Vells with turquoise water", es: "Cala de Portals Vells", de: "Versteckte Bucht in Portals Vells mit türkisfarbenem Wasser", ar: "خليج مخفي في بورتالس فيلز بمياه فيروزية" },
     location: "Portals Vells",
     category: "hidden-gem",
     use: "destination",
@@ -131,7 +131,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-012",
     publicId: "IMG_8456_dtgrxh",
-    title: { en: "Camp de Mar Bay", es: "Bahia de Camp de Mar", de: "Camp de Mar Bay", ar: "Camp de Mar Bay" },
+    title: { en: "Camp de Mar Bay", es: "Bahia de Camp de Mar", de: "Bucht von Portals Vells", ar: "خليج بورتالس فيلز" },
     alt: { en: "Bay view at Camp de Mar", es: "Bahia de Camp de Mar", de: "Strand in Camp de Mar", ar: "شاطئ في Camp de Mar" },
     location: "Camp de Mar",
     category: "beach",
@@ -320,8 +320,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-033",
     publicId: "0A4ADA45-5FD6-4F91-B399-715DD50F033B_2_fi4jbe",
-    title: { en: "Malgrats Sunset from Boat", es: "Atardecer en Malgrats desde Barco", de: "Malgrats Sunset from Boat", ar: "Malgrats Sunset from Boat" },
-    alt: { en: "Malgrats islands sunset viewed from a private boat", es: "Atardecer en Malgrats desde Barco", de: "Sonnenuntergang in Malgrats Islands", ar: "غروب في Malgrats Islands" },
+    title: { en: "Malgrats Sunset from Boat", es: "Atardecer en Malgrats desde Barco", de: "Sonnenuntergang bei Malgrats vom Boot", ar: "غروب مالغراتس من القارب" },
+    alt: { en: "Malgrats islands sunset viewed from a private boat", es: "Atardecer en Malgrats desde Barco", de: "Dramatischer Sonnenuntergang bei den Malgrats-Inseln vom Boot aus", ar: "غروب شمس مذهل عند جزر مالغراتس من القارب" },
     location: "Malgrats Islands",
     category: "sunset",
     use: "experience",
@@ -329,7 +329,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-034",
     publicId: "IMG_5714_bzorpo",
-    title: { en: "El Toro Golden Hour", es: "Hora Dorada en El Toro", de: "El Toro Golden Hour", ar: "El Toro Golden Hour" },
+    title: { en: "El Toro Golden Hour", es: "Hora Dorada en El Toro", de: "Sonnenuntergang bei Malgrats vom Boot", ar: "غروب مالغراتس من القارب" },
     alt: { en: "Golden hour light at El Toro coastline", es: "Hora Dorada en El Toro", de: "Sonnenuntergang in El Toro", ar: "غروب في El Toro" },
     location: "El Toro",
     category: "sunset",
@@ -338,8 +338,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-035",
     publicId: "IMG_8923_h3cxve",
-    title: { en: "El Toro Sunset", es: "Atardecer en El Toro", de: "El Toro Sunset", ar: "El Toro Sunset" },
-    alt: { en: "Dramatic sunset at El Toro", es: "Atardecer en El Toro", de: "Sonnenuntergang in El Toro", ar: "غروب في El Toro" },
+    title: { en: "El Toro Sunset", es: "Atardecer en El Toro", de: "Sonnenuntergang in El Toro", ar: "غروب الشمس في إل تورو" },
+    alt: { en: "Dramatic sunset at El Toro", es: "Atardecer en El Toro", de: "Goldener Sonnenuntergang über El Toro", ar: "غروب ذهبي فوق إل تورو" },
     location: "El Toro",
     category: "sunset",
     use: "destination",
@@ -347,8 +347,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-036",
     publicId: "IMG_3804_qothxd",
-    title: { en: "Palma Beach Sunrise", es: "Amanecer en Playa de Palma", de: "Palma Beach Sunrise", ar: "Palma Beach Sunrise" },
-    alt: { en: "Early morning sunrise over Palma beach", es: "Amanecer en Playa de Palma", de: "Sonnenuntergang in Playa de Palma", ar: "غروب في Playa de Palma" },
+    title: { en: "Palma Beach Sunrise", es: "Amanecer en Playa de Palma", de: "Sonnenaufgang an der Playa de Palma", ar: "شروق الشمس في بلايا دي بالما" },
+    alt: { en: "Early morning sunrise over Palma beach", es: "Amanecer en Playa de Palma", de: "Früher Sonnenaufgang am Strand von Palma", ar: "شروق مبكر على شاطئ بالما" },
     location: "Playa de Palma",
     category: "sunset",
     use: "destination",
@@ -356,7 +356,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-037",
     publicId: "IMG_7197_nqojv9",
-    title: { en: "Magaluf Sunset", es: "Atardecer en Magaluf", de: "Magaluf Sunset", ar: "Magaluf Sunset" },
+    title: { en: "Magaluf Sunset", es: "Atardecer en Magaluf", de: "Sonnenaufgang an der Playa de Palma", ar: "شروق الشمس في بلايا دي بالما" },
     alt: { en: "Sunset with beach umbrellas at Magaluf", es: "Atardecer en Magaluf", de: "Sonnenuntergang in Magaluf", ar: "غروب في Magaluf" },
     location: "Magaluf",
     category: "sunset",
@@ -383,8 +383,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-040",
     publicId: "IMG_9735_eupo6y",
-    title: { en: "Sant Elm Sunset", es: "Atardecer en Sant Elm", de: "Sant Elm Sunset", ar: "Sant Elm Sunset" },
-    alt: { en: "Sun setting over Sant Elm bay", es: "Atardecer en Sant Elm", de: "Sonnenuntergang in Sant Elm", ar: "غروب في Sant Elm" },
+    title: { en: "Sant Elm Sunset", es: "Atardecer en Sant Elm", de: "Sonnenuntergang in Sant Elm", ar: "غروب الشمس في سانت إلم" },
+    alt: { en: "Sun setting over Sant Elm bay", es: "Atardecer en Sant Elm", de: "Malerischer Sonnenuntergang über Sant Elm und Sa Dragonera", ar: "غروب خلاب فوق سانت إلم وسا دراغونيرا" },
     location: "Sant Elm",
     category: "sunset",
     use: "destination",
@@ -392,7 +392,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-041",
     publicId: "IMG_1768_ozw1hk",
-    title: { en: "Palmanova Sunrise", es: "Amanecer en Palmanova", de: "Palmanova Sunrise", ar: "Palmanova Sunrise" },
+    title: { en: "Palmanova Sunrise", es: "Amanecer en Palmanova", de: "Sonnenuntergang in Sant Elm", ar: "غروب الشمس في سانت إلم" },
     alt: { en: "Peaceful sunrise at Palmanova beach", es: "Amanecer en Palmanova", de: "Sonnenuntergang in Palmanova", ar: "غروب في Palmanova" },
     location: "Palmanova",
     category: "sunset",
@@ -419,8 +419,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-044",
     publicId: "IMG_8871_a6gdjv",
-    title: { en: "Magaluf Sunrise", es: "Amanecer en Magaluf", de: "Magaluf Sunrise", ar: "Magaluf Sunrise" },
-    alt: { en: "Tranquil sunrise at Magaluf beach", es: "Amanecer en Magaluf", de: "Sonnenuntergang in Magaluf", ar: "غروب في Magaluf" },
+    title: { en: "Magaluf Sunrise", es: "Amanecer en Magaluf", de: "Sonnenaufgang in Magaluf", ar: "شروق الشمس في ماغالوف" },
+    alt: { en: "Tranquil sunrise at Magaluf beach", es: "Amanecer en Magaluf", de: "Dramatischer Sonnenaufgang über dem Horizont von Magaluf", ar: "شروق مهيب فوق أفق ماغالوف" },
     location: "Magaluf",
     category: "sunset",
     use: "destination",
@@ -428,7 +428,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-045",
     publicId: "IMG_7285_nubj8m",
-    title: { en: "Arenal Sunset", es: "Atardecer en el Arenal", de: "Arenal Sunset", ar: "Arenal Sunset" },
+    title: { en: "Arenal Sunset", es: "Atardecer en el Arenal", de: "Sonnenaufgang in Magaluf", ar: "شروق الشمس في ماغالوف" },
     alt: { en: "Sunset colors at Arenal beach", es: "Atardecer en el Arenal", de: "Sonnenuntergang in Arenal", ar: "غروب في Arenal" },
     location: "Arenal",
     category: "sunset",
@@ -563,8 +563,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-060",
     publicId: "IMG_0370_alv0vk",
-    title: { en: "Deia Hidden Cove", es: "Cala Escondida de Deia", de: "Deia Hidden Cove", ar: "Deia Hidden Cove" },
-    alt: { en: "Hidden cove near the village of Deia", es: "Cala Escondida de Deia", de: "Geheimtipp in Deia", ar: "جوهرة مخفية في Deia" },
+    title: { en: "Deia Hidden Cove", es: "Cala Escondida de Deia", de: "Verborgene Bucht von Deià", ar: "خليج دييا المخفي" },
+    alt: { en: "Hidden cove near the village of Deia", es: "Cala Escondida de Deia", de: "Abgelegene Felsenbucht bei Deià mit kristallklarem Wasser", ar: "خليج صخري منعزل في دييا بمياه صافية كالكريستال" },
     location: "Deia",
     category: "hidden-gem",
     use: "destination",
@@ -572,7 +572,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-061",
     publicId: "IMG_5863_cw3uvy",
-    title: { en: "Malgrats Secret Beach", es: "Playa Secreta de Malgrats", de: "Malgrats Secret Beach", ar: "Malgrats Secret Beach" },
+    title: { en: "Malgrats Secret Beach", es: "Playa Secreta de Malgrats", de: "Verborgene Bucht von Deià", ar: "خليج دييا المخفي" },
     alt: { en: "Secret beach among the Malgrats rocks", es: "Playa Secreta de Malgrats", de: "Geheimtipp in Malgrats, Andratx", ar: "جوهرة مخفية في Malgrats, Andratx" },
     location: "Malgrats, Andratx",
     category: "hidden-gem",
@@ -653,8 +653,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-070",
     publicId: "IMG_7163_d0jl4d",
-    title: { en: "Sa Foradada Daylight", es: "Sa Foradada de Dia", de: "Sa Foradada Daylight", ar: "Sa Foradada Daylight" },
-    alt: { en: "Sa Foradada rock formation in daylight", es: "Sa Foradada de Dia", de: "Natur in Sa Foradada", ar: "طبيعة في Sa Foradada" },
+    title: { en: "Sa Foradada Daylight", es: "Sa Foradada de Dia", de: "Sa Foradada bei Tageslicht", ar: "سا فورادادا نهاراً" },
+    alt: { en: "Sa Foradada rock formation in daylight", es: "Sa Foradada de Dia", de: "Die markante Felsformation Sa Foradada bei Tageslicht", ar: "تكوين سا فورادادا الصخري المميز في وضح النهار" },
     location: "Sa Foradada",
     category: "nature",
     use: "destination",
@@ -662,7 +662,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-071",
     publicId: "IMG_9520_2_lu1fnv",
-    title: { en: "Tramuntana Routes", es: "Rutas de la Tramuntana", de: "Tramuntana Routes", ar: "Tramuntana Routes" },
+    title: { en: "Tramuntana Routes", es: "Rutas de la Tramuntana", de: "Sa Foradada bei Tageslicht", ar: "سا فورادادا نهاراً" },
     alt: { en: "Mountain hiking routes in the Tramuntana range", es: "Rutas de la Tramuntana", de: "Natur in Tramuntana", ar: "طبيعة في Tramuntana" },
     location: "Tramuntana",
     category: "nature",
@@ -698,8 +698,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-075",
     publicId: "IMG_9842_amruv0",
-    title: { en: "Cathedral de la Seu", es: "Catedral de la Seu", de: "Cathedral de la Seu", ar: "Cathedral de la Seu" },
-    alt: { en: "The iconic Cathedral de la Seu in Palma", es: "Catedral de la Seu", de: "Stadt in Palma", ar: "مدينة في Palma" },
+    title: { en: "Cathedral de la Seu", es: "Catedral de la Seu", de: "Kathedrale La Seu", ar: "كاتدرائية لا سيو" },
+    alt: { en: "The iconic Cathedral de la Seu in Palma", es: "Catedral de la Seu", de: "Die majestätische Kathedrale La Seu in Palma", ar: "كاتدرائية لا سيو المهيبة في بالما" },
     location: "Palma",
     category: "urban",
     use: "destination",
@@ -707,7 +707,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-076",
     publicId: "IMG_4071_pv6qka",
-    title: { en: "Gran Folies", es: "Gran Folies", de: "Gran Folies", ar: "Gran Folies" },
+    title: { en: "Gran Folies", es: "Gran Folies", de: "Kathedrale La Seu", ar: "كاتدرائية لا سيو" },
     alt: { en: "Gran Folies beach club and restaurant", es: "Gran Folies", de: "Gastronomie in Magaluf", ar: "مطاعم في Magaluf" },
     location: "Magaluf",
     category: "dining",
@@ -752,8 +752,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-081",
     publicId: "IMG_9258_pdl3if",
-    title: { en: "Turquoise Waters", es: "Aguas Turquesas", de: "Turquoise Waters", ar: "Turquoise Waters" },
-    alt: { en: "Turquoise Mediterranean waters of Mallorca", es: "Aguas Turquesas", de: "Segeln auf Mallorca", ar: "إبحار في مايوركا" },
+    title: { en: "Turquoise Waters", es: "Aguas Turquesas", de: "Türkisfarbenes Meer", ar: "مياه فيروزية" },
+    alt: { en: "Turquoise Mediterranean waters of Mallorca", es: "Aguas Turquesas", de: "Kristallklares türkisfarbenes Meer an Mallorcas Küste", ar: "مياه فيروزية صافية على ساحل مايوركا" },
     location: "Mallorca",
     category: "sailing",
     use: "experience",
@@ -761,8 +761,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-082",
     publicId: "IMG_1767_xskgw1",
-    title: { en: "Private Boat Charter", es: "Alquiler de Barco Privado", de: "Private Boat Charter", ar: "Private Boat Charter" },
-    alt: { en: "Private boat available for charter", es: "Alquiler de Barco Privado", de: "Segeln auf Mallorca", ar: "إبحار في مايوركا" },
+    title: { en: "Private Boat Charter", es: "Alquiler de Barco Privado", de: "Privater Bootscharter", ar: "استئجار قارب خاص" },
+    alt: { en: "Private boat available for charter", es: "Alquiler de Barco Privado", de: "Privater Bootscharter entlang der Küste Mallorcas", ar: "استئجار قارب خاص على طول ساحل مايوركا" },
     location: "Mallorca",
     category: "sailing",
     use: "service",
@@ -770,7 +770,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-083",
     publicId: "IMG_1612_2_mbj6wi",
-    title: { en: "Clear Waters", es: "Aguas Cristalinas", de: "Clear Waters", ar: "Clear Waters" },
+    title: { en: "Clear Waters", es: "Aguas Cristalinas", de: "Privater Bootscharter", ar: "استئجار قارب خاص" },
     alt: { en: "Crystal clear Mediterranean waters", es: "Aguas Cristalinas", de: "Segeln auf Mallorca", ar: "إبحار في مايوركا" },
     location: "Mallorca",
     category: "sailing",
@@ -779,8 +779,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-084",
     publicId: "C856CF2C-6315-4786-A5F9-7EB52C4FEB09_bzzzgq",
-    title: { en: "Shallow Crystal Water", es: "Agua Cristalina", de: "Shallow Crystal Water", ar: "Shallow Crystal Water" },
-    alt: { en: "Crystal clear shallow water with visible seabed", es: "Agua Cristalina", de: "Segeln auf Mallorca", ar: "إبحار في مايوركا" },
+    title: { en: "Shallow Crystal Water", es: "Agua Cristalina", de: "Kristallklares Flachwasser", ar: "مياه ضحلة صافية" },
+    alt: { en: "Crystal clear shallow water with visible seabed", es: "Agua Cristalina", de: "Atemberaubend klares Flachwasser an Mallorcas Geheimbuchten", ar: "مياه ضحلة بلورية الصفاء في خلجان مايوركا السرية" },
     location: "Mallorca",
     category: "sailing",
     use: "experience",
@@ -788,7 +788,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-085",
     publicId: "IMG_0047_p21vyc",
-    title: { en: "Event Atmosphere", es: "Ambiente de Eventos", de: "Event Atmosphere", ar: "Event Atmosphere" },
+    title: { en: "Event Atmosphere", es: "Ambiente de Eventos", de: "Kristallklares Flachwasser", ar: "مياه ضحلة صافية" },
     alt: { en: "Event atmosphere and entertainment", es: "Ambiente de Eventos", de: "Nachtleben auf Mallorca", ar: "حياة ليلية في مايوركا" },
     location: "Mallorca",
     category: "nightlife",
@@ -815,8 +815,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-088",
     publicId: "IMG_6372_uctuiq",
-    title: { en: "Nikki Beach Party", es: "Fiesta Nikki Beach", de: "Nikki Beach Party", ar: "Nikki Beach Party" },
-    alt: { en: "Red party event at Nikki Beach", es: "Fiesta Nikki Beach", de: "Nachtleben in Magaluf", ar: "حياة ليلية في Magaluf" },
+    title: { en: "Nikki Beach Party", es: "Fiesta Nikki Beach", de: "Nikki Beach Party", ar: "حفلة نيكي بيتش" },
+    alt: { en: "Red party event at Nikki Beach", es: "Fiesta Nikki Beach", de: "Lebhafte Partyatmosphäre im Nikki Beach", ar: "أجواء حفلات نابضة بالحياة في نيكي بيتش" },
     location: "Magaluf",
     category: "nightlife",
     use: "experience",
@@ -824,7 +824,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-089",
     publicId: "IMG_2770_ryyppf",
-    title: { en: "Bottle Service", es: "Servicio de Botellas", de: "Bottle Service", ar: "Bottle Service" },
+    title: { en: "Bottle Service", es: "Servicio de Botellas", de: "Nikki Beach Party", ar: "حفلة نيكي بيتش" },
     alt: { en: "Premium bottle service and presentation", es: "Servicio de Botellas", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
     location: "Mallorca",
     category: "service",
@@ -860,8 +860,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-093",
     publicId: "IMG_4876_jc1ziw",
-    title: { en: "Dinner Show", es: "Cena Espectaculo", de: "Dinner Show", ar: "Dinner Show" },
-    alt: { en: "Dinner and show experience reference", es: "Cena Espectaculo", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
+    title: { en: "Dinner Show", es: "Cena Espectaculo", de: "Dinner-Show", ar: "عشاء وعرض" },
+    alt: { en: "Dinner and show experience reference", es: "Cena Espectaculo", de: "Exklusive Dinner-Show-Atmosphäre auf Mallorca", ar: "أجواء عشاء وعرض حصرية في مايوركا" },
     location: "Mallorca",
     category: "service",
     use: "service",
@@ -869,7 +869,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-094",
     publicId: "IMG_5632_f3yxgx",
-    title: { en: "Rainy Days", es: "Dias de Lluvia", de: "Rainy Days", ar: "Rainy Days" },
+    title: { en: "Rainy Days", es: "Dias de Lluvia", de: "Dinner-Show", ar: "عشاء وعرض" },
     alt: { en: "Rainy day atmosphere in Mallorca", es: "Dias de Lluvia", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
     location: "Mallorca",
     category: "service",
@@ -878,8 +878,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-095",
     publicId: "IMG_2313_wd657x",
-    title: { en: "Private Chef", es: "Chef Privado", de: "Private Chef", ar: "Private Chef" },
-    alt: { en: "Private dining and chef experience", es: "Chef Privado", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
+    title: { en: "Private Chef", es: "Chef Privado", de: "Privatkoch", ar: "شيف خاص" },
+    alt: { en: "Private dining and chef experience", es: "Chef Privado", de: "Privater Kochservice in exklusivem Ambiente", ar: "خدمة طبخ خاصة في أجواء حصرية" },
     location: "Mallorca",
     category: "service",
     use: "service",
@@ -887,7 +887,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-096",
     publicId: "IMG_5706_sgsmrp",
-    title: { en: "Coffee Culture", es: "Cultura del Cafe", de: "Coffee Culture", ar: "Coffee Culture" },
+    title: { en: "Coffee Culture", es: "Cultura del Cafe", de: "Privatkoch", ar: "شيف خاص" },
     alt: { en: "Artisan coffee shop experience", es: "Cultura del Cafe", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
     location: "Mallorca",
     category: "service",
@@ -896,8 +896,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-097",
     publicId: "IMG_8782_g8tiky",
-    title: { en: "VIP Bottle Service", es: "Servicio VIP de Botellas", de: "VIP Bottle Service", ar: "VIP Bottle Service" },
-    alt: { en: "VIP bottle service and nightlife premium experience", es: "Servicio VIP de Botellas", de: "Service auf Mallorca", ar: "خدمة في مايوركا" },
+    title: { en: "VIP Bottle Service", es: "Servicio VIP de Botellas", de: "VIP-Flaschenservice", ar: "خدمة زجاجات VIP" },
+    alt: { en: "VIP bottle service and nightlife premium experience", es: "Servicio VIP de Botellas", de: "Exklusiver VIP-Flaschenservice im Nachtclub", ar: "خدمة زجاجات VIP حصرية في النادي الليلي" },
     location: "Mallorca",
     category: "service",
     use: "service",
@@ -905,7 +905,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-098",
     publicId: "IMG_9416_wscqpe",
-    title: { en: "Major Events", es: "Grandes Eventos", de: "Major Events", ar: "Major Events" },
+    title: { en: "Major Events", es: "Grandes Eventos", de: "VIP-Flaschenservice", ar: "خدمة زجاجات VIP" },
     alt: { en: "Large-scale event and festival atmosphere", es: "Grandes Eventos", de: "Nachtleben auf Mallorca", ar: "حياة ليلية في مايوركا" },
     location: "Mallorca",
     category: "nightlife",
@@ -932,8 +932,8 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-101",
     publicId: "IMG_9292_eysnfx",
-    title: { en: "Soller Garden Villa", es: "Villa con Jardin en Soller", de: "Soller Garden Villa", ar: "Soller Garden Villa" },
-    alt: { en: "Villa with garden in Soller", es: "Villa con Jardin en Soller", de: "Villa in Soller", ar: "فيلا في Soller" },
+    title: { en: "Soller Garden Villa", es: "Villa con Jardin en Soller", de: "Gartenvilla in Sóller", ar: "فيلا حديقة سوير" },
+    alt: { en: "Villa with garden in Soller", es: "Villa con Jardin en Soller", de: "Elegante Gartenvilla in Sóller mit mediterranem Flair", ar: "فيلا حديقة أنيقة في سوير بأجواء متوسطية" },
     location: "Soller",
     category: "villa",
     use: "service",
@@ -941,7 +941,7 @@ export const CONCIERGE_GALLERY: ConciergeImage[] = [
   {
     id: "cg-102",
     publicId: "IMG_7934_gfa2kr",
-    title: { en: "Residential Garden", es: "Jardin Residencial", de: "Residential Garden", ar: "Residential Garden" },
+    title: { en: "Residential Garden", es: "Jardin Residencial", de: "Gartenvilla in Sóller", ar: "فيلا حديقة سوير" },
     alt: { en: "Luxury residential garden", es: "Jardin Residencial", de: "Villa auf Mallorca", ar: "فيلا في مايوركا" },
     location: "Mallorca",
     category: "villa",

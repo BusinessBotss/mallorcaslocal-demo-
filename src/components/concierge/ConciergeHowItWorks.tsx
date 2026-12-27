@@ -11,7 +11,7 @@ interface ConciergeHowItWorksProps {
   dict: Dictionary;
 }
 
-const STEP_IMAGES = ["cg-045", "cg-030", "cg-070"];
+const STEP_IMAGES = ["cg-036", "cg-082", "cg-033"];
 
 export function ConciergeHowItWorks({ lang, dict }: ConciergeHowItWorksProps) {
   const c = dict.concierge;
