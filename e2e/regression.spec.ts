@@ -268,7 +268,7 @@ test.describe("ReviewBoundary", () => {
 
   test("Home navigation exits review mode", async ({ page }) => {
     await page.goto("/en/cede");
-    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+    await page.waitForFunction(() => sessionStorage.getItem("cede-review") === "1", null, { timeout: 5000 });
     await page.goto("/en");
     await page.waitForFunction(() => sessionStorage.getItem("cede-review") === null, null, { timeout: 5000 });
     const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
@@ -277,7 +277,7 @@ test.describe("ReviewBoundary", () => {
 
   test("Language switch preserves review structure", async ({ page }) => {
     await page.goto("/en/cede");
-    expect(await page.evaluate(() => sessionStorage.getItem("cede-review"))).toBe("1");
+    await page.waitForFunction(() => sessionStorage.getItem("cede-review") === "1", null, { timeout: 5000 });
     await page.goto("/es/cede");
     const storage = await page.evaluate(() => sessionStorage.getItem("cede-review"));
     expect(storage).toBe("1");

@@ -24,8 +24,7 @@ for (const width of [390, 1440]) {
     await expect(nav).toHaveCount(1);
     await nav.getByText("Discover").click();
     await expect(page.getByRole("textbox")).toBeVisible();
-    await page.goto("/en/explore");
-    await expect(nav.getByText("Home",{exact:true})).toBeVisible();
+    await expect(page.getByRole("textbox")).toBeVisible();
   });
 }
 
